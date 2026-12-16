@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: 2026 Gavin-Guiii
+    SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!--
+        Display cutout: the front camera hole (a circle).
+        Pixels, origin at the top center of the screen.
+        From the stock SystemUI config_frontBuiltInDisplayCutoutProtection
+        "M 503,67 a 37,37 ..." (origin top left): center (0,67), radius 37px.
+        Stock uses a larger 90x112px rectangle; this is the exact circle.
+    -->
+    <string translatable="false" name="config_mainBuiltInDisplayCutout">M 0,30 a 37,37 0 1 0 0,74 a 37,37 0 1 0 0,-74 Z</string>
+    <!-- Bounding rect of the circle above, reported to apps -->
+    <string translatable="false" name="config_mainBuiltInDisplayCutoutRectApproximation">M -37,30 L 37,30 L 37,104 L -37,104 Z</string>
+
+    <!--
+        Doze. If config_dozeComponent is empty, doze is unavailable.
+        Stock uses the AOSP DozeService.
+    -->
+    <string name="config_dozeComponent" translatable="false">com.android.systemui/com.android.systemui.doze.DozeService</string>
+
+    <!--
+        Double tap can't use doze: the Moto double tap sensor is special-trigger,
+        but DozeSensors only accepts one-shot sensors. Vegas26Gestures handles it.
+    -->
+
+    <!-- Hardware features, as in the stock product overlay -->
+
+    <!-- Headset jack events come from input -->
+    <bool name="config_useDevInputEventForAudioJack">true</bool>
+
+    <!-- SIM hot swap -->
+    <bool name="config_hotswapCapable">true</bool>
+
+    <!-- HWC handles color transforms (night light etc.) -->
+    <bool name="config_setColorTransformAccelerated">true</bool>
+
+    <!-- Power HAL manages autosuspend, as on stock -->
+    <bool name="config_powerDecoupleAutoSuspendModeFromDisplay">true</bool>
+    <bool name="config_powerDecoupleInteractiveModeFromDisplay">true</bool>
+
+    <!-- VoLTE and Wi-Fi calling. No video calling (config_device_vt_available):
+         there is no stock vtservice. -->
+    <bool name="config_device_volte_available">true</bool>
+    <bool name="config_device_wfc_ims_available">true</bool>
+
+    <!-- USSD over IMS, as on stock -->
+    <bool name="config_allow_ussd_over_ims">true</bool>
+
+    <!-- Allow suspend when the proximity sensor turns the screen off, as on stock -->
+    <bool name="config_suspendWhenScreenOffDueToProximity">true</bool>
+</resources>

@@ -1,0 +1,9 @@
+// SPDX-FileCopyrightText: 2026 Gavin-Guiii
+// SPDX-License-Identifier: Apache-2.0
+
+// Device config for Wi-Fi (com.android.wifi.resources), installed to product.
+// The stock overlay targets com.google.android.wifi.resources, which LineageOS doesn't have.
+runtime_resource_overlay {
+    name: "WifiResVegas26",
+    product_specific: true,
+}

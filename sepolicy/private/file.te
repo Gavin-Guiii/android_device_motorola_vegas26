@@ -1,0 +1,4 @@
+# Touch gesture switch (/sys/class/touchscreen/primary/gesture).
+# Stock labels the whole touch directory sysfs_touchclass, a vendor type we
+# can't use here, so this one file gets its own type. See genfs_contexts.
+type sysfs_vegas26_tap_gesture, fs_type, sysfs_type;

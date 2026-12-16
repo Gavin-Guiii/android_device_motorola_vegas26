@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: 2026 Gavin-Guiii
+    SPDX-License-Identifier: Apache-2.0
+-->
+<permissions>
+    <library name="moto-telephony"
+        file="/system_ext/framework/moto-telephony.jar" />
+</permissions>

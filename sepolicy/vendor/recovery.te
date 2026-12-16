@@ -1,0 +1,6 @@
+# Battery level
+allow recovery sysfs_batteryinfo:dir r_dir_perms;
+
+# fsck reads /sys/fs/f2fs/features/ before /metadata is mounted
+allow recovery sysfs_fs_f2fs:dir r_dir_perms;
+allow recovery sysfs_fs_f2fs:file r_file_perms;

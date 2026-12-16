@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: 2026 Gavin-Guiii
+    SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="app_name">Vegas26 Carrier Overrides</string>
+
+    <!-- Entry in Settings > Network & internet, also the page title -->
+    <string name="overrides_title">Carrier config overrides</string>
+    <string name="overrides_summary">VoLTE, Wi-Fi calling and other carrier settings per SIM</string>
+
+    <string name="no_sim">No active SIM</string>
+    <!-- e.g. "SIM 2 · Fizz" -->
+    <string name="sim_title">SIM <xliff:g id="slot" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">%1$d</xliff:g> · <xliff:g id="name" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">%2$s</xliff:g></string>
+
+    <string name="volte_available_title">VoLTE available</string>
+    <string name="volte_available_summary">Allow voice calls over LTE (IMS)</string>
+    <string name="hide_volte_title">Hide VoLTE switch</string>
+    <string name="hide_volte_summary">Hide the VoLTE switch in SIM settings; VoLTE then stays at its default</string>
+    <string name="editable_volte_title">VoLTE switch editable</string>
+    <string name="editable_volte_summary">Let the user turn VoLTE on or off</string>
+    <string name="volte_default_on_title">VoLTE on by default</string>
+    <string name="volte_default_on_summary">VoLTE is on until the user turns it off</string>
+
+    <string name="wfc_available_title">Wi-Fi calling available</string>
+    <string name="wfc_available_summary">Allow calls over Wi-Fi (IWLAN)</string>
+    <string name="wfc_default_on_title">Wi-Fi calling on by default</string>
+    <string name="wfc_default_on_summary">Wi-Fi calling is on until the user turns it off</string>
+    <string name="editable_wfc_mode_title">Wi-Fi calling preference editable</string>
+    <string name="editable_wfc_mode_summary">Let the user choose between Wi-Fi preferred and mobile preferred</string>
+    <string name="wfc_wifi_only_title">Wi-Fi only mode</string>
+    <string name="wfc_wifi_only_summary">Offer "Wi-Fi only" as a Wi-Fi calling preference</string>
+
+    <string name="vonr_enabled_title">VoNR available</string>
+    <string name="vonr_enabled_summary">Allow voice calls over 5G standalone (needs network support)</string>
+    <string name="vonr_visible_title">Show VoNR switch</string>
+    <string name="vonr_visible_summary">Show the VoNR switch in SIM settings</string>
+    <string name="vonr_default_on_title">VoNR on by default</string>
+    <string name="vonr_default_on_summary">VoNR is on until the user turns it off</string>
+
+    <string name="ss_over_ut_title">Call settings over IMS (UT)</string>
+    <string name="ss_over_ut_summary">Call forwarding, call waiting and caller ID go over IMS instead of the legacy network</string>
+    <string name="show_ims_status_title">Show IMS registration status</string>
+    <string name="show_ims_status_summary">Show whether IMS is registered in SIM status</string>
+    <string name="show_4g_title">Show 4G instead of LTE</string>
+    <string name="show_4g_summary">Use the 4G icon for LTE data</string>
+
+    <string name="reset_title">Reset to carrier defaults</string>
+    <string name="reset_summary">Remove all overrides for this SIM</string>
+</resources>

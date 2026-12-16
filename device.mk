@@ -1,0 +1,125 @@
+#
+# SPDX-FileCopyrightText: 2026 Gavin-Guiii
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Virtual A/B with compression and userspace snapshots, as on stock.
+# Note: PRODUCT_VENDOR_PROPERTIES only reach the vendor partition, which is
+# stock, so they don't apply on the system (only in recovery).
+$(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/android_t_baseline.mk)
+# fsck.f2fs, e2fsck and linker64 in vendor_boot, needed before /metadata is mounted
+$(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/launch_with_vendor_ramdisk.mk)
+
+# Generic ramdisk (init_boot): first-stage init, snapuserd, toolbox, build.prop.
+# Matches the stock init_boot ramdisk; see device/google/cuttlefish/shared/device.mk
+$(call inherit-product, $(SRC_TARGET_DIR)/product/generic_ramdisk.mk)
+
+# Dynamic partitions (super)
+PRODUCT_USE_DYNAMIC_PARTITIONS := true
+
+# Shipping API level 33, as Motorola builds it (stock overrides it to 36 at
+# the end of vendor build.prop). At 34 or lower the build includes the HIDL
+# base packages (hwservicemanager, hidl.allocator, ...) that the Android 13
+# vendor requires.
+PRODUCT_SHIPPING_API_LEVEL := 33
+
+# The stock vendor uses VNDK 33, provided by com.android.vndk.v33.apex in
+# system_ext. VNDK is deprecated since Android 15, so request it explicitly
+# (as gsi_release.mk does). Without it the boot HAL fails to link and boot
+# hangs at the Moto logo (init waits on vdc checkpoint needsCheckpoint).
+PRODUCT_EXTRA_VNDK_VERSIONS := 33
+
+# vendor_boot: first-stage fstab, plus USB setup and HALs for recovery.
+# The AOSP boot HAL only touches the slot metadata in misc, not preloader.
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/fstab.mt6835:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.mt6835 \
+    $(LOCAL_PATH)/recovery/init.recovery.mt6835.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.mt6835.rc
+
+# A/B updates. update_engine_sideload installs packages in recovery.
+# update_engine installs updates in the system and marks the new slot as
+# successful after boot (Android 17 no longer starts update_verifier).
+PRODUCT_PACKAGES += \
+    update_engine \
+    update_engine_sideload
+
+PRODUCT_PACKAGES += \
+    android.hardware.boot-service.default_recovery \
+    android.hardware.fastboot-service.example_recovery \
+    android.hardware.health-service.example_recovery
+
+# Recovery pixel format, as on stock
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.minui.pixel_format=BGRA_8888
+
+# Overlays. Stock keeps these in product, which is replaced. The overlays in
+# the stock vendor (brightness curve etc.) still apply.
+PRODUCT_PACKAGES += \
+    FrameworksResVegas26 \
+    SystemUIResVegas26 \
+    SettingsResVegas26 \
+    WifiResVegas26 \
+    ApertureResVegas26
+
+# IMS (VoLTE / VoWiFi). The stock MTK ImsService is in vendor/motorola/vegas26.
+# What it needs to run on LineageOS:
+#   - telephony-common-stub: TelephonyMetrics stub (removed in Android 17)
+#   - moto-telephony: stub of the Moto telephony library, see ims/Android.bp
+#   - mediatek-common: MTK carrier plugin loader stub, on the boot classpath
+#   - libhidltransport: needed by libmtk_vt_wrapper
+#   - TeleServiceVegas26: points telephony to com.mediatek.ims
+#   - init.vegas26.ims.rc: disables video calling (no stock vtservice)
+$(call inherit-product, hardware/lineage/compat/frameworks/compat.mk)
+PRODUCT_PACKAGES += \
+    moto-telephony \
+    moto-telephony.xml \
+    mediatek-common \
+    compat_framework_overrides.xml \
+    libhidltransport \
+    TeleServiceVegas26 \
+    init.vegas26.ims.rc
+
+PRODUCT_BOOT_JARS += \
+    system_ext:mediatek-common
+
+# Per-SIM VoLTE / Wi-Fi calling switches in Settings, see carrieroverrides/
+PRODUCT_PACKAGES += \
+    Vegas26CarrierOverrides
+
+# Charge limit (80-95%) in Settings > Battery, via the Moto health HAL, see battery/
+PRODUCT_PACKAGES += \
+    Vegas26Battery
+
+# Tap / double tap to wake. SystemUI doze can't use the Moto gesture sensor,
+# so a small service handles it. The rc enables the touch gesture mode.
+PRODUCT_PACKAGES += \
+    Vegas26Gestures \
+    init.vegas26.gestures.rc
+
+# USB accessory (AOA) IDs, needed by Android Auto. Stock sets them in system.
+PRODUCT_PACKAGES += \
+    init.vegas26.usb.rc
+
+# Preferred network 26 (NR/LTE/GSM/WCDMA) for both SIM slots. Stock sets it in
+# product; without it the default is 0 (WCDMA preferred).
+PRODUCT_PRODUCT_PROPERTIES += \
+    ro.telephony.default_network=26,26
+
+# Bluetooth profiles. Since Android 13 each one is off unless enabled.
+# Stock sets them in system. Same list as stock.
+PRODUCT_PRODUCT_PROPERTIES += \
+    bluetooth.profile.a2dp.source.enabled=true \
+    bluetooth.profile.asha.central.enabled=true \
+    bluetooth.profile.avrcp.target.enabled=true \
+    bluetooth.profile.bas.client.enabled=true \
+    bluetooth.profile.gatt.enabled=true \
+    bluetooth.profile.hfp.ag.enabled=true \
+    bluetooth.profile.hid.host.enabled=true \
+    bluetooth.profile.map.server.enabled=true \
+    bluetooth.profile.opp.enabled=true \
+    bluetooth.profile.pan.nap.enabled=true \
+    bluetooth.profile.pan.panu.enabled=true \
+    bluetooth.profile.pbap.server.enabled=true \
+    bluetooth.profile.sap.server.enabled=true
+
+# Proprietary files (stock camera, IMS, eSIM, ...). Optional for building.
+$(call inherit-product-if-exists, vendor/motorola/vegas26/vegas26-vendor.mk)

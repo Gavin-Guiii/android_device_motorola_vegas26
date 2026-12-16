@@ -1,0 +1,4 @@
+# Services registered by the stock MTK ImsService, labeled as in stock
+# system_ext_service_contexts
+mtkIms                                  u:object_r:radio_service:s0
+mwis                                    u:object_r:radio_service:s0

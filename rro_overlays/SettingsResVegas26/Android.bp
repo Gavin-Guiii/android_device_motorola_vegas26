@@ -1,0 +1,8 @@
+// SPDX-FileCopyrightText: 2026 Gavin-Guiii
+// SPDX-License-Identifier: Apache-2.0
+
+// Device config for Settings (com.android.settings), installed to product.
+runtime_resource_overlay {
+    name: "SettingsResVegas26",
+    product_specific: true,
+}

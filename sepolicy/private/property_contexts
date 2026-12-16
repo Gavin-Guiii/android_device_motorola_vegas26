@@ -1,0 +1,4 @@
+persist.vegas26.gesture.tap_mode        u:object_r:vegas26_gesture_prop:s0 exact enum 0 1 2
+persist.vegas26.gesture.lift_to_wake    u:object_r:vegas26_gesture_prop:s0 exact bool
+persist.moto.vt.timegap                 u:object_r:system_moto_ims_vt_prop:s0 exact
+persist.moto.vt.sequencegap             u:object_r:system_moto_ims_vt_prop:s0 exact

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: 2026 Gavin-Guiii
+    SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!--
+        The camera HAL has 3 separate cameras, no logical multi-camera:
+          0 rear main, about 30mm equivalent
+          1 front
+          2 rear ultra wide, about 16mm equivalent (0.5x), also used for macro
+        Aperture hides cameras other than 0 and 1 by default.
+    -->
+    <bool name="config_enableAuxCameras">true</bool>
+</resources>

@@ -1,0 +1,52 @@
+// SPDX-FileCopyrightText: 2026 Gavin-Guiii
+// SPDX-License-Identifier: Apache-2.0
+
+// The stock MTK ImsService (com.mediatek.ims) requires the moto-telephony
+// library. The stock library is only a client for the Moto telephony service,
+// which LineageOS doesn't have, so it would return defaults anyway. This stub
+// does the same, with only the methods ImsService uses.
+java_library {
+    name: "moto-telephony",
+    srcs: ["moto-telephony/src/**/*.java"],
+    sdk_version: "current",
+    installable: true,
+    system_ext_specific: true,
+}
+
+// Registers the jar above as the moto-telephony shared library
+prebuilt_etc {
+    name: "moto-telephony.xml",
+    src: "moto-telephony.xml",
+    sub_dir: "permissions",
+    system_ext_specific: true,
+}
+
+// ImsService calls registerReceiver without RECEIVER_EXPORTED/NOT_EXPORTED,
+// which throws on Android 14+ (change 161145287). Disable it for com.mediatek.ims.
+prebuilt_etc {
+    name: "compat_framework_overrides.xml",
+    src: "compat_framework_overrides.xml",
+    sub_dir: "appcompat",
+    product_specific: true,
+}
+
+// The Wi-Fi calling module of ImsService loads carrier plugins with
+// OperatorCustomizationFactoryLoader from mediatek-common.jar, else it crashes.
+// Source from LineageOS hardware/mediatek (lineage-24.0, d900d41) frameworks/common.
+// It returns null (no plugin), so ImsService uses the defaults.
+java_library {
+    name: "mediatek-common",
+    srcs: ["mediatek-common/src/**/*.java"],
+    installable: true,
+    system_ext_specific: true,
+    // Required for system_ext boot jars, as in LineageOS
+    use_generic_config: true,
+}
+
+// Disables video calling (no vtservice), see the rc file
+prebuilt_etc {
+    name: "init.vegas26.ims.rc",
+    src: "init.vegas26.ims.rc",
+    sub_dir: "init",
+    system_ext_specific: true,
+}

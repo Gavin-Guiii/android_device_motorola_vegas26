@@ -1,0 +1,4 @@
+# Backlight
+genfscon sysfs /devices/platform/soc/soc:mtk_leds/leds/lcd-backlight u:object_r:sysfs_leds:s0
+# Battery (checked before installing updates)
+genfscon sysfs /devices/platform/soc/1c804000.spmi/spmi-0/0-04/mt6377-gauge/power_supply/battery u:object_r:sysfs_batteryinfo:s0

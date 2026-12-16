@@ -1,0 +1,9 @@
+// SPDX-FileCopyrightText: 2026 Gavin-Guiii
+// SPDX-License-Identifier: Apache-2.0
+
+// Device config for framework-res (package android).
+// Installed to product, since vendor is the stock image.
+runtime_resource_overlay {
+    name: "FrameworksResVegas26",
+    product_specific: true,
+}

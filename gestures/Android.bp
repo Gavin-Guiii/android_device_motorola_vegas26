@@ -1,0 +1,39 @@
+// SPDX-FileCopyrightText: 2026 Gavin-Guiii
+// SPDX-License-Identifier: Apache-2.0
+
+// Screen-off gestures: listens to the Moto gesture sensors and wakes the screen.
+// SystemUI doze can't use them (special-trigger, doze only takes one-shot),
+// so this system app uses registerListener().
+android_app {
+    name: "Vegas26Gestures",
+
+    srcs: ["src/**/*.java"],
+
+    // LineageOS library for device settings apps: SettingsLib theme,
+    // collapsing toolbar and androidx.preference
+    static_libs: [
+        "org.lineageos.settings.resources",
+    ],
+
+    // Platform key: DEVICE_POWER is a signature permission and
+    // sharedUserId="android.uid.system" needs it
+    certificate: "platform",
+
+    // @hide APIs, e.g. PowerManager.wakeUp(long, int, String)
+    platform_apis: true,
+
+    system_ext_specific: true,
+
+    // Optimize but don't obfuscate, for readable stack traces
+    optimize: {
+        obfuscate: false,
+    },
+}
+
+// Enables the touch gesture mode at boot, see the rc file
+prebuilt_etc {
+    name: "init.vegas26.gestures.rc",
+    src: "init.vegas26.gestures.rc",
+    sub_dir: "init",
+    system_ext_specific: true,
+}

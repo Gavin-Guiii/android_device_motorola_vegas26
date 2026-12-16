@@ -1,0 +1,8 @@
+// SPDX-FileCopyrightText: 2026 Gavin-Guiii
+// SPDX-License-Identifier: Apache-2.0
+
+// Device config for the LineageOS camera app (Aperture)
+runtime_resource_overlay {
+    name: "ApertureResVegas26",
+    product_specific: true,
+}

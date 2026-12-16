@@ -1,0 +1,18 @@
+# SPDX-FileCopyrightText: 2026 Gavin-Guiii
+# SPDX-License-Identifier: Apache-2.0
+
+# Disable video calling (ViLTE / ViWiFi). Stock enables both, but the
+# vtservice it needs (media.VTS) lives in stock system_ext, which we don't ship.
+#
+# When enabled, the VT library waits forever for media.VTS and blocks
+# ImsService's ConnectivityThread. After airplane mode or a network drop,
+# VoLTE stays down until reboot.
+#
+# Property triggers instead of on boot, so it is reset whenever something
+# sets 1. Both are persist properties, so 0 stays in /data.
+# Based on init.jellystar.ims.rc in the LineageOS unihertz/jellystar tree.
+on property:persist.vendor.vilte_support=1
+    setprop persist.vendor.vilte_support 0
+
+on property:persist.vendor.viwifi_support=1
+    setprop persist.vendor.viwifi_support 0

@@ -1,0 +1,27 @@
+# Tap to wake, hardware switch
+#
+# With the screen off, the ilitek touch driver (ilitek_v3_mmi.ko) stays in
+# gesture mode if a gesture is enabled, else it sleeps. The flags are set
+# by writing decimal values to /sys/class/touchscreen/primary/gesture:
+#   33 / 32 = single tap on / off (reports 1)
+#   49 / 48 = double tap on / off (reports 4)
+# This isn't persistent and system_app can't write it, so init sets it
+# from a property, which the settings page changes.
+#
+# persist.vegas26.gesture.tap_mode: 0 = off, 1 = single tap, 2 = double tap
+
+on boot
+    # Off by default on first boot
+    setprop persist.vegas26.gesture.tap_mode ${persist.vegas26.gesture.tap_mode:-0}
+
+on property:persist.vegas26.gesture.tap_mode=0
+    write /sys/class/touchscreen/primary/gesture 32
+    write /sys/class/touchscreen/primary/gesture 48
+
+on property:persist.vegas26.gesture.tap_mode=1
+    write /sys/class/touchscreen/primary/gesture 48
+    write /sys/class/touchscreen/primary/gesture 33
+
+on property:persist.vegas26.gesture.tap_mode=2
+    write /sys/class/touchscreen/primary/gesture 32
+    write /sys/class/touchscreen/primary/gesture 49

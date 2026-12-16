@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: 2026 Gavin-Guiii
+    SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="app_name">Vegas26 Gestures</string>
+
+    <!-- Entry in Settings > System > Gestures, also the page title -->
+    <string name="gestures_title">Screen-off gestures</string>
+    <string name="gestures_summary">Tap or lift to wake the screen</string>
+
+    <string name="tap_to_wake_title">Tap to wake</string>
+
+    <!-- Same order as tap_to_wake_values -->
+    <string name="tap_to_wake_off">Off</string>
+    <string name="tap_to_wake_single">Single tap</string>
+    <string name="tap_to_wake_double">Double tap</string>
+    <string-array name="tap_to_wake_entries" translatable="false">
+        <item>@string/tap_to_wake_off</item>
+        <item>@string/tap_to_wake_single</item>
+        <item>@string/tap_to_wake_double</item>
+    </string-array>
+    <!-- Values for persist.vegas26.gesture.tap_mode, see the enum in property_contexts -->
+    <string-array name="tap_to_wake_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+
+    <string name="lift_to_wake_title">Lift to wake</string>
+    <string name="lift_to_wake_summary">Wake the screen when you pick up the phone</string>
+</resources>

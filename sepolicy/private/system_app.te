@@ -1,0 +1,3 @@
+# Vegas26Gestures: the settings page sets the gesture properties and
+# GestureService reads them (set_prop includes read)
+set_prop(system_app, vegas26_gesture_prop)

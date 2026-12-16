@@ -1,0 +1,4 @@
+# USB controller name, needed by adb and fastbootd in recovery
+on init
+    setprop sys.usb.configfs 1
+    setprop sys.usb.controller "11201000.usb0"

@@ -1,0 +1,7 @@
+# Screen-off gesture settings: tap_mode (see gestures/init.vegas26.gestures.rc) and lift_to_wake
+system_internal_prop(vegas26_gesture_prop)
+
+# The stock MTK ImsService writes persist.moto.vt.* after each call.
+# Same type and rules as stock system_ext. Without a label the write fails
+# and ImsService crashes.
+system_internal_prop(system_moto_ims_vt_prop)

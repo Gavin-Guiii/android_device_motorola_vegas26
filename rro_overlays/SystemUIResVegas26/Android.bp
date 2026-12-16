@@ -1,0 +1,8 @@
+// SPDX-FileCopyrightText: 2026 Gavin-Guiii
+// SPDX-License-Identifier: Apache-2.0
+
+// Device config for SystemUI (com.android.systemui), installed to product.
+runtime_resource_overlay {
+    name: "SystemUIResVegas26",
+    product_specific: true,
+}

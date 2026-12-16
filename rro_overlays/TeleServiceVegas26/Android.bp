@@ -1,0 +1,8 @@
+// SPDX-FileCopyrightText: 2026 Gavin-Guiii
+// SPDX-License-Identifier: Apache-2.0
+
+// Device config for TeleService (com.android.phone).
+runtime_resource_overlay {
+    name: "TeleServiceVegas26",
+    product_specific: true,
+}

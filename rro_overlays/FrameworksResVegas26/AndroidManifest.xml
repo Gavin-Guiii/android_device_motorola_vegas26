@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: 2026 Gavin-Guiii
+    SPDX-License-Identifier: Apache-2.0
+-->
+<!--
+    targetPackage: android = framework-res
+    isStatic: always enabled
+    priority: higher wins
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="vegas26.overlay.frameworkres">
+    <overlay
+        android:targetPackage="android"
+        android:isStatic="true"
+        android:priority="100" />
+    <application android:hasCode="false" />
+</manifest>

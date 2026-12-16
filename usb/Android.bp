@@ -1,0 +1,9 @@
+// SPDX-FileCopyrightText: 2026 Gavin-Guiii
+// SPDX-License-Identifier: Apache-2.0
+
+prebuilt_etc {
+    name: "init.vegas26.usb.rc",
+    src: "init.vegas26.usb.rc",
+    sub_dir: "init",
+    system_ext_specific: true,
+}

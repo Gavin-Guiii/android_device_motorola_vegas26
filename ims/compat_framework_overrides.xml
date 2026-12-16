@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: 2026 Gavin-Guiii
+    SPDX-License-Identifier: Apache-2.0
+-->
+<!--
+    161145287 = DYNAMIC_RECEIVER_EXPLICIT_EXPORT_REQUIRED.
+    The stock ImsService (targetSdk 36) registers receivers without
+    RECEIVER_EXPORTED/NOT_EXPORTED and crashes unless this check is off.
+    Based on the LineageOS unihertz/jellystar device tree.
+-->
+<overrides>
+    <change-overrides changeId="161145287">
+        <validated>
+            <override-value packageName="com.mediatek.ims" enabled="false" />
+        </validated>
+        <raw>
+            <raw-override-value packageName="com.mediatek.ims"
+                minVersionCode="-9223372036854775808"
+                maxVersionCode="9223372036854775807"
+                enabled="false" />
+        </raw>
+    </change-overrides>
+</overrides>

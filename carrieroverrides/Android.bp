@@ -1,0 +1,29 @@
+// SPDX-FileCopyrightText: 2026 Gavin-Guiii
+// SPDX-License-Identifier: Apache-2.0
+
+// Carrier config overrides: per-SIM VoLTE, Wi-Fi calling etc. in Settings >
+// Network & internet. Uses CarrierConfigManager.overrideConfig (like
+// "cmd phone cc set-value -p"); overrides are saved per SIM in /data.
+android_app {
+    name: "Vegas26CarrierOverrides",
+
+    srcs: ["src/**/*.java"],
+
+    // Settings theme and library, same as the gestures app
+    static_libs: [
+        "org.lineageos.settings.resources",
+    ],
+
+    // Platform key, for the signature permissions MODIFY_PHONE_STATE and
+    // READ_PRIVILEGED_PHONE_STATE
+    certificate: "platform",
+
+    // The persistent overrideConfig variant is @hide
+    platform_apis: true,
+
+    system_ext_specific: true,
+
+    optimize: {
+        obfuscate: false,
+    },
+}

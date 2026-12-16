@@ -1,0 +1,17 @@
+diff --git a/packages/SettingsLib/src/com/android/settingslib/bluetooth/devicesettings/data/repository/DeviceSettingServiceConnection.kt b/packages/SettingsLib/src/com/android/settingslib/bluetooth/devicesettings/data/repository/DeviceSettingServiceConnection.kt
+index 10631399c87c..5bf594a3fff3 100644
+--- a/packages/SettingsLib/src/com/android/settingslib/bluetooth/devicesettings/data/repository/DeviceSettingServiceConnection.kt
++++ b/packages/SettingsLib/src/com/android/settingslib/bluetooth/devicesettings/data/repository/DeviceSettingServiceConnection.kt
+@@ -217,6 +217,12 @@ class DeviceSettingServiceConnection(
+         } catch (e: RemoteException) {
+             Log.i(TAG, "Fail to get config", e)
+             continuation.resume(null)
++        } catch (e: RuntimeException) {
++            // The provider (e.g. GMS Fast Pair) may throw a non-RemoteException such as a
++            // SecurityException across binder. Letting it escape fails the `config` async in
++            // SystemUI's application scope and silently cancels the whole scope.
++            Log.w(TAG, "Fail to get config", e)
++            continuation.resume(null)
+         }
+     }
+ 

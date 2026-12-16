@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: 2026 Gavin-Guiii
+    SPDX-License-Identifier: Apache-2.0
+-->
+<!--
+    sharedUserId="android.uid.system": runs as system (uid 1000, system_app),
+    so the service isn't killed in the background and has DEVICE_POWER.
+    Keep this app small.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="vegas26.gestures"
+    android:sharedUserId="android.uid.system">
+
+    <!-- Boot broadcast -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- PowerManager.wakeUp() -->
+    <uses-permission android:name="android.permission.DEVICE_POWER" />
+
+    <!--
+        directBootAware: works before the first unlock. The app stores
+        no user data.
+    -->
+    <application
+        android:label="@string/app_name"
+        android:directBootAware="true"
+        android:persistent="false"
+        android:theme="@style/Theme.SubSettingsBase.Expressive">
+
+        <!--
+            Starts the service at boot. LOCKED_BOOT_COMPLETED comes before
+            unlock. Exported to receive system broadcasts.
+        -->
+        <receiver
+            android:name=".BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Listens to the gesture sensors. Not exported. -->
+        <service
+            android:name=".GestureService"
+            android:exported="false" />
+
+        <!--
+            Settings page, shown in Settings > System > Gestures
+            (IA_SETTINGS + category.ia.gestures). Exported because
+            Settings starts it.
+        -->
+        <activity
+            android:name=".TapGestureSettingsActivity"
+            android:label="@string/gestures_title"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+            </intent-filter>
+            <meta-data
+                android:name="com.android.settings.category"
+                android:value="com.android.settings.category.ia.gestures" />
+            <meta-data
+                android:name="com.android.settings.summary"
+                android:resource="@string/gestures_summary" />
+        </activity>
+    </application>
+</manifest>

@@ -1,0 +1,2 @@
+# init.vegas26.gestures.rc writes the gesture switch from persist.vegas26.gesture.tap_mode
+allow init sysfs_vegas26_tap_gesture:file w_file_perms;

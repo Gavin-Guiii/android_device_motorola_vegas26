@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: 2026 Gavin-Guiii
+    SPDX-License-Identifier: Apache-2.0
+-->
+<!-- Same values as the stock WifiResCommonOverlay -->
+<resources>
+    <!-- MAC randomization -->
+    <bool name="config_wifi_connected_mac_randomization_supported">true</bool>
+    <bool name="config_wifi_p2p_mac_randomization_supported">true</bool>
+
+    <!-- Client: WPA3 H2E, 802.11r, background scan offload -->
+    <bool name="config_wifiSaeH2eSupported">true</bool>
+    <bool name="config_wifi_fast_bss_transition_enabled">true</bool>
+    <bool name="config_wifi_background_scan_support">true</bool>
+
+    <!-- Hotspot: 802.11ac, ACS, WPA3, 5 GHz channels -->
+    <bool name="config_wifi_softap_ieee80211ac_supported">true</bool>
+    <bool name="config_wifi_softap_acs_supported">true</bool>
+    <bool name="config_wifi_softap_sae_supported">true</bool>
+    <string name="config_wifiSoftap5gChannelList" translatable="false">36-161</string>
+
+    <!-- Wi-Fi calling: wait 1s after IMS is lost before disconnecting -->
+    <integer name="config_wifiDelayDisconnectOnImsLostMs">1000</integer>
+</resources>

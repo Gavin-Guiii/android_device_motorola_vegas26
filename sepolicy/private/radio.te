@@ -1,0 +1,2 @@
+# The stock ImsService (com.mediatek.ims) runs as radio. Same rule as stock.
+set_prop(radio, system_moto_ims_vt_prop)

@@ -1,0 +1,18 @@
+// SPDX-FileCopyrightText: 2026 Gavin-Guiii
+// SPDX-License-Identifier: Apache-2.0
+
+// crDroid-only SystemUI config, installed to product.
+runtime_resource_overlay {
+    name: "SystemUIResVegas26crDroid",
+    resource_dirs: ["SystemUIResVegas26crDroid/res"],
+    manifest: "SystemUIResVegas26crDroid/AndroidManifest.xml",
+    product_specific: true,
+}
+
+// Lets SystemUI's CPU info read the cpu0-5 governor, see the rc file
+prebuilt_etc {
+    name: "init.vegas26.crdroid.rc",
+    src: "init.vegas26.crdroid.rc",
+    sub_dir: "init",
+    system_ext_specific: true,
+}

@@ -123,3 +123,6 @@ PRODUCT_PRODUCT_PROPERTIES += \
 
 # Proprietary files (stock camera, IMS, eSIM, ...). Optional for building.
 $(call inherit-product-if-exists, vendor/motorola/vegas26/vegas26-vendor.mk)
+
+# crDroid-only config, see crdroid/crdroid.mk
+$(call inherit-product, device/motorola/vegas26/crdroid/crdroid.mk)

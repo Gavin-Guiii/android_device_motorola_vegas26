@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Gavin-Guiii
+# SPDX-License-Identifier: Apache-2.0
+
+# The stock init.mt6835.rc makes the cpu0-5 governor system:system 0660 "on
+# boot", so SystemUI's CPU info can't read it and stops. Add read for others
+# after boot (writing stays system only).
+on property:sys.boot_completed=1
+    chmod 0664 /sys/devices/system/cpu/cpufreq/policy0/scaling_governor

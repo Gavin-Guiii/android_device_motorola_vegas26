@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: 2026 Gavin-Guiii
+    SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- CPU info: the sensor (thermal_zone0 = soc_max) reports millidegrees -->
+    <integer name="config_cpuTempDivider">1000</integer>
+</resources>

@@ -1,0 +1,17 @@
+diff --git a/tools/releasetools/common.py b/tools/releasetools/common.py
+index 816cf59963..b85e1cd0d7 100644
+--- a/tools/releasetools/common.py
++++ b/tools/releasetools/common.py
+@@ -1115,8 +1115,10 @@ class PartitionBuildProps(object):
+     """
+     data = ''
+     partition_map = PartitionMapFromTargetFiles(input_file)
+-    for prop_file in ['{}/etc/build.prop'.format(partition_map[name]),
+-                      '{}/build.prop'.format(partition_map[name])]:
++    # vegas26: prebuilt partitions (stock vendor.img) have no folder here.
++    subdir = partition_map.get(name, name.upper())
++    for prop_file in ['{}/etc/build.prop'.format(subdir),
++                      '{}/build.prop'.format(subdir)]:
+       try:
+         data = ReadFromInputFile(input_file, prop_file)
+         break

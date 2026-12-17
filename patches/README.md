@@ -1,4 +1,4 @@
-# Patches for other LineageOS repos
+# Patches for other crDroid repos (branch crdroid-17.0)
 
 These are not applied by the build. Apply them by hand after every `repo sync`:
 
@@ -6,7 +6,13 @@ These are not applied by the build. Apply them by hand after every `repo sync`:
 |---|---|---|
 | `device_lineage_sepolicy/` | `device/lineage/sepolicy` | in order: `git -C device/lineage/sepolicy apply <patch>` |
 | `packages_modules_Bluetooth/` | `packages/modules/Bluetooth` | `git -C packages/modules/Bluetooth apply <patch>` |
-| `frameworks_base/` | `frameworks/base` | `git -C frameworks/base apply <patch>` |
+| `build_make/` | `build/make` | `git -C build/make apply <patch>` |
+| `vendor_gapps/` | `vendor/gapps` | **only when building with Google apps**: `git -C vendor/gapps apply <patch>` |
+
+Compared with the `lineage-24.0` branch: the sepolicy patches are the same
+changes, rebased on crDroid's file. `frameworks_base` is gone: crDroid already
+catches the exception (`catch (e: Exception)` in
+`DeviceSettingServiceConnection.kt`). `build_make` and `vendor_gapps` are new.
 
 ## device_lineage_sepolicy
 
@@ -45,14 +51,35 @@ the same properties differently. The common sepolicy is included last by
   audible. LE Audio and hearing aid sessions are not handled (not enabled on
   stock either).
 
-## frameworks_base
+## build_make
 
-**0001-catch-bt-device-settings-config-exceptions**
-- Problem: with Bluetooth headphones connected, opening the volume panel
-  breaks SystemUI (panel closes, quick settings and lock screen clock
-  disappear, can't unlock). See LineageOS/issues#972.
-- Cause: GMS Fast Pair rejects our signature with a `SecurityException`.
-  SettingsLib only catches `RemoteException`, so the exception cancels
-  SystemUI's application coroutine scope.
-- Fix: `DeviceSettingServiceConnection.kt` also catches `RuntimeException`
-  and treats it as no config.
+**0001-releasetools-fall-back-for-prebuilt-partitions**
+- Problem: `m otapackage` fails at the end (`add_img_to_target_files`,
+  `KeyError: 'vendor'` in `_ReadPartitionPropFile`).
+- Cause: crDroid's commit d0c224ae92 ("Fix reading build props on devices
+  with legacy partition layout") finds partitions by their folder in
+  target_files. Our vendor is the prebuilt stock `vendor.img`, so there is
+  no `VENDOR/` folder, only `IMAGES/vendor.img`.
+- Fix: fall back to the upper-case name, as in LineageOS, which then only
+  logs a warning.
+
+## vendor_gapps
+
+**Only needed when building with Google apps** (MindTheGapps `cinnamonbun` in
+`vendor/gapps`). Without Google apps, skip it; the eSIM app works without
+them.
+
+**0001-drop-modules-that-crdroid-addons-provide**
+- Problem: the build stops at three files that both MindTheGapps and crDroid
+  install:
+  - `product/lib64/libjni_latinimegoogle.so`: crDroid's LatinIME brings its
+    own for swipe typing (`packages_conflict` in soong, then
+    `already defined` in make).
+  - `product/etc/sysconfig/google.xml` and
+    `product/etc/security/fsverity/gms_fsverity_cert.der`: crDroid's
+    `vendor/addons` copies its own (`overriding commands for target`).
+- Fix: remove these three modules from MindTheGapps (from
+  `PRODUCT_PACKAGES` and from `Android.bp`; soong makes install rules for
+  every module, listed or not). crDroid's copies are used. The certificate is
+  identical; `google.xml` differs only in a few power save / location
+  allowlist entries.

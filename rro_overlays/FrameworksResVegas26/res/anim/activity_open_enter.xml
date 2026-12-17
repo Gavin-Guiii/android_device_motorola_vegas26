@@ -16,9 +16,12 @@
 */
 -->
 
-<!-- vegas26: same as AOSP without <extend> (edge extension). Edge extension
-     forces GPU composition and drops frames on this device. -->
+<!-- vegas26: same as crDroid without <extend> (edge extension). Edge extension
+     forces GPU composition and drops frames on this device. crDroid adds
+     rounded corners (hasRoundedCorners, a private attribute, hence androidprv). -->
 <set xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:androidprv="http://schemas.android.com/apk/prv/res/android"
+    androidprv:hasRoundedCorners="true"
     android:shareInterpolator="false">
 
     <alpha

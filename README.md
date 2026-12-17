@@ -29,25 +29,33 @@ orlando. Based on stock firmware `W1WEOS36.48-22-3-3-4-7`.
    <?xml version="1.0" encoding="UTF-8"?>
    <manifest>
      <remote name="vegas26" fetch="https://github.com/Gavin-Guiii" revision="lineage-24.0" />
-     <remote name="mindthegapps" fetch="https://gitlab.com/MindTheGapps" revision="cinnamonbun" />
 
      <project path="device/motorola/vegas26" name="android_device_motorola_vegas26" remote="vegas26" />
      <project path="kernel/motorola/vegas26" name="android_kernel_motorola_vegas26" remote="vegas26" clone-depth="1" />
      <project path="kernel/motorola/vegas26-modules" name="android_kernel_motorola_vegas26-modules" remote="vegas26" />
      <project path="vendor/motorola/vegas26" name="android_vendor_motorola_vegas26" remote="vegas26" />
-
-     <!-- Optional: Google apps (Play Store, Android Auto). Leave out for a build without them. -->
-     <project path="vendor/gapps" name="vendor_gapps" remote="mindthegapps" />
    </manifest>
    ```
 
 3. Sync: `repo sync -c -j8`
 
-4. Generate your own release keys in `vendor/lineage-priv/keys`
+4. Optional: Google apps (Play Store, Android Auto). Not needed for eSIM: the
+   eSIM app (EuiccGoogle) comes with the vendor repo and was tested to work
+   without Google apps. To include them, add to the local manifest:
+
+   ```xml
+   <remote name="mindthegapps" fetch="https://gitlab.com/MindTheGapps" revision="cinnamonbun" />
+   <project path="vendor/gapps" name="vendor_gapps" remote="mindthegapps" />
+   ```
+
+   then run `repo sync -c vendor/gapps`. They are picked up automatically when
+   `vendor/gapps` exists.
+
+5. Generate your own release keys in `vendor/lineage-priv/keys`
    (see the LineageOS wiki, "Generating the keys"). With the default
    test-keys the lock screen PIN doesn't work on this phone.
 
-5. Apply the patches in `patches/` (see `patches/README.md`):
+6. Apply the patches in `patches/` (see `patches/README.md`):
 
    ```sh
    P=$PWD/device/motorola/vegas26/patches
@@ -56,7 +64,7 @@ orlando. Based on stock firmware `W1WEOS36.48-22-3-3-4-7`.
    git -C frameworks/base            apply $P/frameworks_base/*.patch
    ```
 
-6. Build:
+7. Build:
 
    ```sh
    source build/envsetup.sh

@@ -1,11 +1,8 @@
 # crDroid-only device config (branch crdroid-17.0).
 # Included from device.mk.
 
-# Blur. crDroid 16 turned it on for every device (TARGET_SUPPORTS_BLUR);
-# crDroid 17 leaves it to the device. On by default, users can turn it off
-# (Accessibility > Color and motion, or the Blur quick settings tile).
-PRODUCT_PRODUCT_PROPERTIES += \
-    ro.surface_flinger.supports_background_blur=1
+# No blur: ro.surface_flinger.supports_background_blur is not set (default 0).
+# Tested 2026-12-17: the GPU can't keep up, the UI stutters with blur on.
 
 # crDroid face unlock (camera based). Users choose whether to enroll a face.
 TARGET_FACE_UNLOCK_SUPPORTED := true

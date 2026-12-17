@@ -36,7 +36,7 @@ orlando. Based on stock firmware `W1WEOS36.48-22-3-3-4-7`.
      <project path="kernel/motorola/vegas26-modules" name="android_kernel_motorola_vegas26-modules" remote="vegas26" />
      <project path="vendor/motorola/vegas26" name="android_vendor_motorola_vegas26" remote="vegas26" />
 
-     <!-- Google apps, required: the eSIM app needs them -->
+     <!-- Optional: Google apps (Play Store, Android Auto). Leave out for a build without them. -->
      <project path="vendor/gapps" name="vendor_gapps" remote="mindthegapps" />
    </manifest>
    ```

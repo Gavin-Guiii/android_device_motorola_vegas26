@@ -121,6 +121,14 @@ PRODUCT_PRODUCT_PROPERTIES += \
     bluetooth.profile.pbap.server.enabled=true \
     bluetooth.profile.sap.server.enabled=true
 
+# Remote key provisioning: the TEE has no factory attestation keybox, keys
+# come from Google's RKP server (registered at the factory). Stock sets these
+# in product; without them keystore2 skips RKP and key attestation fails
+# (KeyMint error -38).
+PRODUCT_PRODUCT_PROPERTIES += \
+    remote_provisioning.hostname=remoteprovisioning.googleapis.com \
+    remote_provisioning.tee.rkp_only=1
+
 # Proprietary files (stock camera, IMS, eSIM, ...). Optional for building.
 $(call inherit-product-if-exists, vendor/motorola/vegas26/vegas26-vendor.mk)
 

@@ -9,4 +9,11 @@
         Same as the stock SystemUI overlay.
     -->
     <dimen name="physical_power_button_center_screen_location_y">1040px</dimen>
+
+    <!--
+        Status bar side padding (AOSP: 4dp each): 4dp more on the left,
+        4dp less on the right, picked by eye on the device.
+    -->
+    <dimen name="status_bar_padding_start">8dp</dimen>
+    <dimen name="status_bar_padding_end">0dp</dimen>
 </resources>

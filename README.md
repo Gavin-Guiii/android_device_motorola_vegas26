@@ -80,25 +80,31 @@ the result on my own phone every day.
    source vendor/lineage/vars/aosp_target_release
    lunch lineage_vegas26-$aosp_target_release-user
    m kernel        # alone first: the LTO link needs about 16 GB of RAM
-   m otapackage
+   m bacon
    ```
 
-   Output: the OTA zip (`<ota>.zip`) in `out/target/product/vegas26/` and
-   `vendor_boot.img`.
+   Output in `out/target/product/vegas26/`: the OTA zip
+   (`lineage-24.0-<date>-UNOFFICIAL-vegas26.zip`) and `vendor_boot.img`.
 
 ## Before flashing
 
-1. **The phone must run stock `W1WEOS36.48-22-3-3-4-7`.** Get it here:
+1. **The phone must run stock `W1WEOS36.48-22-3-3-4-7`.**
+
+   Get it here:
    <https://mirrors.lolinet.com/firmware/lenomola/2026/vegas26/official/RETUS/>
    Some `fastboot` versions don't work with Motorola's bootloader; I recommend
    [lmnflash](https://github.com/HikariCalyx/lmnflash) for the complete
    package and for single partitions.
-2. **Make sure slot B has the stock firmware too. On some phones the `_b`
-   firmware partitions are empty, and flashing the complete 4-7 package only
-   writes slot A, so slot B stays empty. If slot B is empty, you will brick
-   your phone.** Check your phone and flash the 4-7 images to `_b` yourself
-   where needed.
-3. Unlock the bootloader.
+
+2. **Make sure slot B has the stock firmware too.**
+
+   On some phones the `_b` firmware partitions are empty, and flashing the
+   complete 4-7 package only writes slot A, so slot B stays empty.
+
+   **If slot B is empty, you will brick your phone. Check your phone and flash
+   the 4-7 images to `_b` yourself where needed.**
+
+3. **Unlock the bootloader.**
 
 For reference, my phone: XT2617V, shipped with `W1WEOS36.48-22-3-3-4-2`,
 bootloader unlocked with val-unlock. After that I flashed the complete 4-7

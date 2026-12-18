@@ -1,22 +1,15 @@
 # crDroid 17.0 device tree for the Moto G Power 2026 (vegas26)
 
-Moto G Power 2026, XT2617, MediaTek MT6835 (Dimensity 6300), hardware variant
-orlando. Based on stock firmware `W1WEOS36.48-22-3-3-4-7`.
-
 This is the `crdroid-17.0` branch: the `lineage-24.0` branch plus crDroid
-config (`crdroid/`), crDroid patches (`patches/`) and rounded corners in the
-activity animations. For LineageOS, use the `lineage-24.0` branch.
+config (`crdroid/`) and crDroid patches (`patches/`).
 
-## What is built
+**Read the [`lineage-24.0` README](https://github.com/Gavin-Guiii/android_device_motorola_vegas26/blob/lineage-24.0/README.md)
+first** (warnings, what is built, preparation, install, VoLTE, updates). This
+page only covers building crDroid.
 
-| Partition | Source |
-|---|---|
-| `boot`, `vendor_dlkm`, `system_dlkm` | kernel and modules built from source |
-| `init_boot` | generic ramdisk |
-| `vendor_boot` | DTB, modules, first-stage fstab, crDroid recovery |
-| `system`, `system_ext`, `product` | crDroid 17.0 (based on LineageOS 24.0) |
-| `vendor` | stock image (Android 13, VNDK 33) |
-| `dtbo`, `vbmeta`, firmware | stock, not touched |
+> [!WARNING]
+> **You can brick your phone.** Read the warnings in the `lineage-24.0`
+> README before you flash anything.
 
 ## Build
 
@@ -81,29 +74,5 @@ activity animations. For LineageOS, use the `lineage-24.0` branch.
    m otapackage
    ```
 
-   Output: `out/target/product/vegas26/lineage_vegas26-ota.zip` and
+   Output: the OTA zip (`<ota>.zip`) in `out/target/product/vegas26/` and
    `vendor_boot.img`.
-
-## Install
-
-1. Unlock the bootloader. The phone must run stock `W1WEOS36.48-22-3-3-4-7`.
-2. **Both slots need the stock firmware.** If the phone never installed an
-   official update, slot B may be empty: flash the partitions of the stock
-   firmware package to `_b` as well (`fastboot flash <partition>_b <image>`).
-3. Disable verification on both slots with the stock vbmeta:
-
-   ```sh
-   fastboot --disable-verity --disable-verification flash vbmeta_a vbmeta.img
-   fastboot --disable-verity --disable-verification flash vbmeta_b vbmeta.img
-   ```
-
-4. Flash crDroid recovery: `fastboot flash vendor_boot vendor_boot.img`
-5. `fastboot reboot recovery`, choose **Apply update > Apply from ADB**,
-   then `adb sideload lineage_vegas26-ota.zip`.
-6. First install only: **Factory reset > Format data**, then reboot.
-
-Coming from LineageOS (or switching between builds with and without Google
-apps): Format data as well.
-
-Updates: sideload the new OTA the same way, or use
-**Settings > System > Updater > Local update**.

@@ -71,8 +71,8 @@ page only covers building crDroid.
    source vendor/lineage/vars/aosp_target_release
    lunch lineage_vegas26-$aosp_target_release-user
    m kernel        # alone first: the LTO link needs about 16 GB of RAM
-   m otapackage
+   m bacon
    ```
 
-   Output: the OTA zip (`<ota>.zip`) in `out/target/product/vegas26/` and
-   `vendor_boot.img`.
+   Output in `out/target/product/vegas26/`: the OTA zip
+   (`crDroidAndroid-17.0-<date>-vegas26-v<version>.zip`) and `vendor_boot.img`.

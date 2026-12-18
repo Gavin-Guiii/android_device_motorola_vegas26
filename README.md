@@ -3,6 +3,15 @@
 Moto G Power 2026, XT2617, MediaTek MT6835 (Dimensity 6300), hardware variant
 orlando. Based on stock firmware `W1WEOS36.48-22-3-3-4-7`.
 
+This project was written with AI assistance. I reviewed the changes and run
+the result on my own phone every day.
+
+> [!WARNING]
+> **You can brick your phone.** As far as I know there is currently no way to
+> recover this phone from a hard brick. Be careful with every step, double
+> check every command, and only continue if you accept that risk. You are
+> responsible for what you do to your device.
+
 ## What is built
 
 | Partition | Source |
@@ -74,26 +83,62 @@ orlando. Based on stock firmware `W1WEOS36.48-22-3-3-4-7`.
    m otapackage
    ```
 
-   Output: `out/target/product/vegas26/lineage_vegas26-ota.zip` and
+   Output: the OTA zip (`<ota>.zip`) in `out/target/product/vegas26/` and
    `vendor_boot.img`.
+
+## Before flashing
+
+1. **The phone must run stock `W1WEOS36.48-22-3-3-4-7`.** Get it here:
+   <https://mirrors.lolinet.com/firmware/lenomola/2026/vegas26/official/RETUS/>
+   Some `fastboot` versions don't work with Motorola's bootloader; I recommend
+   [lmnflash](https://github.com/HikariCalyx/lmnflash) for the complete
+   package and for single partitions.
+2. **Make sure slot B has the stock firmware too. On some phones the `_b`
+   firmware partitions are empty, and flashing the complete 4-7 package only
+   writes slot A, so slot B stays empty. If slot B is empty, you will brick
+   your phone.** Check your phone and flash the 4-7 images to `_b` yourself
+   where needed.
+3. Unlock the bootloader.
+
+For reference, my phone: XT2617V, shipped with `W1WEOS36.48-22-3-3-4-2`,
+bootloader unlocked with val-unlock. After that I flashed the complete 4-7
+firmware, including the stock `lk.img`. It boots normally and the bootloader
+stays unlocked. On 4-7 I also patched `md1img` with
+[vegas-freedom](https://github.com/andrewwm/vegas-freedom) using
+`--experimental-relocate`; it works with both eSIM and a physical SIM. This
+worked for me; it does not mean it will not brick yours.
 
 ## Install
 
-1. Unlock the bootloader. The phone must run stock `W1WEOS36.48-22-3-3-4-7`.
-2. **Both slots need the stock firmware.** If the phone never installed an
-   official update, slot B may be empty: flash the partitions of the stock
-   firmware package to `_b` as well (`fastboot flash <partition>_b <image>`).
-3. Disable verification on both slots with the stock vbmeta:
+1. Check "Before flashing" above.
+2. Disable verification on both slots with the stock vbmeta:
 
    ```sh
    fastboot --disable-verity --disable-verification flash vbmeta_a vbmeta.img
    fastboot --disable-verity --disable-verification flash vbmeta_b vbmeta.img
    ```
 
-4. Flash Lineage recovery: `fastboot flash vendor_boot vendor_boot.img`
-5. `fastboot reboot recovery`, choose **Apply update > Apply from ADB**,
-   then `adb sideload lineage_vegas26-ota.zip`.
-6. First install only: **Factory reset > Format data**, then reboot.
+3. Flash Lineage recovery: `fastboot flash vendor_boot vendor_boot.img`
+4. `fastboot reboot recovery`, choose **Apply update > Apply from ADB**,
+   then `adb sideload <ota>.zip`.
+5. First install only: **Factory reset > Format data**, then reboot.
 
 Updates: sideload the new OTA the same way, or use
 **Settings > System > Updater > Local update**.
+
+## VoLTE and Wi-Fi calling
+
+I tried to fix VoLTE and Wi-Fi calling. They should work, but I haven't
+tested them in depth. If the settings have no VoLTE or Wi-Fi calling switch
+for your carrier, turn them on in
+**Settings > Network & internet > Carrier config overrides**. If it still
+doesn't work, please let me know.
+
+## Updates and support
+
+I will most likely not move to newer stock firmware. I try to merge the
+system and kernel security updates, but `vendor` stays at the stock
+2026-08-01 security patch level.
+
+If you find a bug, please let me know (open an issue). I don't know of any
+open problems right now.

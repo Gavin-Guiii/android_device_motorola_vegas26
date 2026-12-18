@@ -6,7 +6,8 @@
 <resources>
     <!--
         In landscape the camera hole is on the side, so keep the status bar
-        at the landscape height instead of the portrait 134px.
+        low instead of the portrait 134px. 30dp, a bit taller than stock
+        (28dp), looks better on the device.
     -->
-    <dimen name="status_bar_height_default">28dp</dimen>
+    <dimen name="status_bar_height_default">30dp</dimen>
 </resources>

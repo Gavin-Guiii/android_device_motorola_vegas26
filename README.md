@@ -79,7 +79,6 @@ the result on my own phone every day.
    source build/envsetup.sh
    source vendor/lineage/vars/aosp_target_release
    lunch lineage_vegas26-$aosp_target_release-user
-   m kernel        # alone first: the LTO link needs about 16 GB of RAM
    m bacon
    ```
 
@@ -92,6 +91,7 @@ the result on my own phone every day.
 
    Get it here:
    <https://mirrors.lolinet.com/firmware/lenomola/2026/vegas26/official/RETUS/>
+
    Some `fastboot` versions don't work with Motorola's bootloader; I recommend
    [lmnflash](https://github.com/HikariCalyx/lmnflash) for the complete
    package and for single partitions.

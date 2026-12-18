@@ -39,6 +39,10 @@
             <meta-data
                 android:name="com.android.settings.summary"
                 android:resource="@string/overrides_summary" />
+            <!-- crDroid Settings draws a colored circle behind it, like the other entries -->
+            <meta-data
+                android:name="com.android.settings.icon"
+                android:resource="@drawable/ic_carrier_overrides" />
         </activity>
     </application>
 </manifest>

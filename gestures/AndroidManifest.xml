@@ -4,9 +4,8 @@
     SPDX-License-Identifier: Apache-2.0
 -->
 <!--
-    sharedUserId="android.uid.system": runs as system (uid 1000, system_app),
-    so the service isn't killed in the background and has DEVICE_POWER.
-    Keep this app small.
+    sharedUserId="android.uid.system": runs as system (uid 1000, system_app)
+    and has DEVICE_POWER. Keep this app small.
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="vegas26.gestures"
@@ -24,7 +23,7 @@
     <application
         android:label="@string/app_name"
         android:directBootAware="true"
-        android:persistent="false"
+        android:persistent="true"
         android:theme="@style/Theme.SubSettingsBase.Expressive">
 
         <!--

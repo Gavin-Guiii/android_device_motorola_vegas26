@@ -70,7 +70,6 @@ page only covers building crDroid.
    source build/envsetup.sh
    source vendor/lineage/vars/aosp_target_release
    lunch lineage_vegas26-$aosp_target_release-user
-   m kernel        # alone first: the LTO link needs about 16 GB of RAM
    m bacon
    ```
 

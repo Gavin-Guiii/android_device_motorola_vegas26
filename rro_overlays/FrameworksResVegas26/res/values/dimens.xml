@@ -5,12 +5,21 @@
 -->
 <resources>
     <!--
-        Status bar height. Portrait uses the cutout bottom (104px, about 43dp),
-        so the expanded shade header lines up with the status bar.
-        Landscape uses the stock value (35dp).
+        Legacy status bar heights, still read by some apps. Portrait uses the
+        cutout bottom (104px, about 43dp); landscape is the stock value (28dp).
+        The real status bar height is status_bar_height_default, below.
     -->
     <dimen name="status_bar_height_portrait">43dp</dimen>
     <dimen name="status_bar_height_landscape">28dp</dimen>
+
+    <!--
+        Status bar height used by SystemUI and window insets
+        (SystemBarUtils: max(cutout safe inset top, status_bar_height_default)).
+        Without it the bar is as tall as the cutout bottom (104px), so the camera
+        hole (y 30-104px, center 67px) sits at the bottom edge. 134px = 2 x 67px
+        puts the hole in the middle. Landscape: see values-land.
+    -->
+    <dimen name="status_bar_height_default">134px</dimen>
 
     <!--
         Rounded corner radius. Stock SystemUI sets it as real_rounded_corner_radius

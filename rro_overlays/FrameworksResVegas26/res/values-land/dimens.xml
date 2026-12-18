@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: 2026 Gavin-Guiii
+    SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!--
+        In landscape the camera hole is on the side, so keep the status bar
+        at the landscape height instead of the portrait 134px.
+    -->
+    <dimen name="status_bar_height_default">28dp</dimen>
+</resources>

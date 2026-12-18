@@ -83,7 +83,8 @@ the result on my own phone every day.
    ```
 
    Output in `out/target/product/vegas26/`: the OTA zip
-   (`lineage-24.0-<date>-UNOFFICIAL-vegas26.zip`) and `vendor_boot.img`.
+   (`lineage-24.0-<date>-UNOFFICIAL-vegas26.zip`). `vendor_boot.img` is in
+   `obj/PACKAGING/target_files_intermediates/lineage_vegas26-target_files/IMAGES/`.
 
 ## Before flashing
 

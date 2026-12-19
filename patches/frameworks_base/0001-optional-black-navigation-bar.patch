@@ -34,7 +34,7 @@ index e49614b4b6bf..c53a77b31e86 100644
      public void dump(@NonNull PrintWriter pw, @NonNull String[] args) {
          pw.println("NavbarTaskbarFriendster");
 diff --git a/packages/SystemUI/src/com/android/systemui/navigationbar/TaskbarDelegate.java b/packages/SystemUI/src/com/android/systemui/navigationbar/TaskbarDelegate.java
-index bbc25af3925c..79893e676f5b 100644
+index bbc25af3925c..b3aeb42d6bb5 100644
 --- a/packages/SystemUI/src/com/android/systemui/navigationbar/TaskbarDelegate.java
 +++ b/packages/SystemUI/src/com/android/systemui/navigationbar/TaskbarDelegate.java
 @@ -24,6 +24,9 @@ import static android.app.StatusBarManager.WINDOW_STATE_SHOWING;
@@ -103,7 +103,7 @@ index bbc25af3925c..79893e676f5b 100644
          }
          mLightBarController.onNavigationBarAppearanceChanged(appearance, nbModeChanged,
                  mTransitionMode, navbarColorManagedByIme);
-@@ -760,12 +780,29 @@ public class TaskbarDelegate implements CommandQueue.Callbacks,
+@@ -760,12 +780,38 @@ public class TaskbarDelegate implements CommandQueue.Callbacks,
      private void onTransientStateChanged() {
          mEdgeBackGestureHandler.onNavBarTransientStateChanged(mTaskbarTransientShowing);
  
@@ -114,6 +114,15 @@ index bbc25af3925c..79893e676f5b 100644
          }
      }
  
++    @Override
++    public void onConnectionChanged(boolean isConnected) {
++        // A restarted launcher starts with the default bar mode, and updateTransitionMode()
++        // only sends changes: send the current mode again (e.g. the black nav bar).
++        if (isConnected && mInitialized) {
++            onTransitionModeUpdated(mTransitionMode, true);
++        }
++    }
++
 +    private void updateBlackNavBar() {
 +        mBlackNavBar = isBlackNavBarEnabled(mContext);
 +        if (!mInitialized) {
@@ -134,7 +143,7 @@ index bbc25af3925c..79893e676f5b 100644
      private boolean updateTransitionMode(int barMode) {
          if (mTransitionMode != barMode) {
              mTransitionMode = barMode;
-@@ -783,6 +820,7 @@ public class TaskbarDelegate implements CommandQueue.Callbacks,
+@@ -783,6 +829,7 @@ public class TaskbarDelegate implements CommandQueue.Callbacks,
      public void onNavigationModeChanged(int mode) {
          mNavigationMode = mode;
          mEdgeBackGestureHandler.onNavigationModeChanged(mode);

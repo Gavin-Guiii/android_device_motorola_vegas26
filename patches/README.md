@@ -127,6 +127,9 @@ them.
   (`enable_taskbar_on_phones` is on), and SystemUI's `TaskbarDelegate` sends
   it the bar mode. So both `TaskbarDelegate` (used here) and the old
   `NavigationBar` use the shared `NavBarHelper.blackNavBarMode()`.
+- `TaskbarDelegate` only sends the bar mode when it changes, and a restarted
+  launcher starts with the default (transparent) mode. So it sends the
+  current mode again when the launcher connects (`onConnectionChanged`).
 - Applied live, no reboot. Apps still draw behind the bar (edge-to-edge),
   the bottom of the content is covered by the black bar, as with any opaque
   nav bar.

@@ -1,0 +1,428 @@
+diff --git a/AndroidManifest.xml b/AndroidManifest.xml
+index b5176fd..f554ccf 100644
+--- a/AndroidManifest.xml
++++ b/AndroidManifest.xml
+@@ -17,7 +17,6 @@
+ 
+ <manifest xmlns:android="http://schemas.android.com/apk/res/android"
+     package="com.android.fmradio"
+-    android:sharedUserId="android.uid.system"
+     android:versionCode="2"
+     android:versionName="2.0" >
+ 
+diff --git a/jni/fmr/Android.bp b/jni/fmr/Android.bp
+index 07bb401..21ce59e 100644
+--- a/jni/fmr/Android.bp
++++ b/jni/fmr/Android.bp
+@@ -25,6 +25,11 @@ cc_library_shared {
+     srcs: select(soong_config_variable("libfmjni", "vendor"), {
+         "qcom": [":libfmjni-qcom-srcs"],
+         "slsi": [":libfmjni-slsi-srcs"],
++        "motorola": [
++            "fmr_err.cpp",
++            "fmr_hal.cpp",
++            "libfm_jni.cpp",
++        ],
+         default: [
+             "fmr_core.cpp",
+             "fmr_err.cpp",
+@@ -48,5 +53,13 @@ cc_library_shared {
+         "liblog",
+         "libmedia",
+         "libnativehelper",
+-    ],
++    ] + select(soong_config_variable("libfmjni", "vendor"), {
++        "motorola": ["libbinder_ndk"],
++        default: [],
++    }),
++
++    static_libs: select(soong_config_variable("libfmjni", "vendor"), {
++        "motorola": ["motorola.hardware.mtk.fm-V1-ndk"],
++        default: [],
++    }),
+ }
+diff --git a/jni/fmr/fmr_hal.cpp b/jni/fmr/fmr_hal.cpp
+new file mode 100644
+index 0000000..05c4bdf
+--- /dev/null
++++ b/jni/fmr/fmr_hal.cpp
+@@ -0,0 +1,305 @@
++/*
++ * Copyright (C) 2026 The LineageOS Project
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *      http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++
++/*
++ * FMR_* backend for Motorola MediaTek devices. The stock vendor runs
++ * MediaTek's fmr_core in motorola.hardware.mtk.fm-service and only that
++ * service may open /dev/fm, so forward every call to it over binder.
++ */
++
++#include "fmr.h"
++
++#include <aidl/motorola/hardware/mtk/fm/BnFMScanCallback.h>
++#include <aidl/motorola/hardware/mtk/fm/IFM.h>
++#include <android/binder_manager.h>
++
++#include <algorithm>
++#include <mutex>
++#include <string>
++#include <vector>
++
++#ifdef LOG_TAG
++#undef LOG_TAG
++#endif
++#define LOG_TAG "FMLIB_HAL"
++
++using aidl::motorola::hardware::mtk::fm::BnFMScanCallback;
++using aidl::motorola::hardware::mtk::fm::IFM;
++
++struct fmr_ds fmr_data;
++
++namespace {
++
++std::shared_ptr<IFM> gHal;
++uint8_t gPs[9];
++uint8_t gRt[65];
++
++// Called for every station found during a scan, in kHz.
++class ScanCallback : public BnFMScanCallback {
++  public:
++    ndk::ScopedAStatus onScan(int32_t freq) override {
++        LOGD("scan: found %d\n", freq);
++        std::lock_guard<std::mutex> lock(mLock);
++        mFound.push_back(freq);
++        return ndk::ScopedAStatus::ok();
++    }
++
++    std::vector<int32_t> found() {
++        std::lock_guard<std::mutex> lock(mLock);
++        return mFound;
++    }
++
++  private:
++    std::mutex mLock;
++    std::vector<int32_t> mFound;
++};
++
++// The JNI uses 100 kHz units for power up / tune / scan / AF (875-1080)
++// and 10 kHz units for seek (8750-10800). The HAL takes 10 kHz, but
++// returns scan and seek results in kHz (e.g. 88100).
++// fmr_data.cur_freq is kept in 100 kHz units.
++int to_hal(int freq) {
++    return freq * 10;
++}
++
++// Any HAL frequency to 10 kHz units.
++int to_10khz(int freq) {
++    if (freq >= 76000) return freq / 10;
++    if (freq >= 7600) return freq;
++    return freq * 10;
++}
++
++int from_hal(int freq) {
++    return to_10khz(freq) / 10;
++}
++
++// The HAL appends its results to the out arrays, so pass them empty and
++// read the last element.
++template <typename T>
++std::vector<T> out_vec() {
++    return std::vector<T>();
++}
++
++template <typename T>
++T last(const std::vector<T>& v, T def = T()) {
++    return v.empty() ? def : v.back();
++}
++
++// Binder errors become -1, otherwise the HAL's own return value.
++int result(const char* name, const ndk::ScopedAStatus& status, int ret) {
++    if (!status.isOk()) {
++        LOGE("%s: %s\n", name, status.getDescription().c_str());
++        return -1;
++    }
++    LOGD("%s: [ret=%d]\n", name, ret);
++    return ret;
++}
++
++}  // namespace
++
++int FMR_init() {
++    const std::string name = std::string(IFM::descriptor) + "/default";
++    gHal = IFM::fromBinder(ndk::SpAIBinder(AServiceManager_waitForService(name.c_str())));
++    if (!gHal) {
++        LOGE("%s: %s not available\n", __func__, name.c_str());
++        return -1;
++    }
++    memset(&fmr_data, 0, sizeof(fmr_data));
++
++    int idx = -1;
++    return result(__func__, gHal->FM_init(&idx), idx);
++}
++
++int FMR_open_dev(int idx) {
++    int ret = -1;
++    return result(__func__, gHal->FM_open_dev(idx, &ret), ret);
++}
++
++int FMR_close_dev(int idx) {
++    int ret = -1;
++    return result(__func__, gHal->FM_close_dev(idx, &ret), ret);
++}
++
++int FMR_pwr_up(int idx, int freq) {
++    int ret = -1;
++    ret = result(__func__, gHal->FM_pwr_up(idx, to_hal(freq), &ret), ret);
++    if (ret == 0) fmr_data.cur_freq = freq;
++    return ret;
++}
++
++int FMR_pwr_down(int idx, int type) {
++    int ret = -1;
++    return result(__func__, gHal->FM_pwr_down(idx, type, &ret), ret);
++}
++
++int FMR_tune(int idx, int freq) {
++    int ret = -1;
++    ret = result(__func__, gHal->FM_tune(idx, to_hal(freq), &ret), ret);
++    if (ret == 0) fmr_data.cur_freq = freq;
++    return ret;
++}
++
++int FMR_seek(int idx, int start_freq, int dir, int* ret_freq) {
++    auto freq = out_vec<int32_t>();
++    auto valid = out_vec<bool>();
++    int ret = -1;
++    ret = result(__func__, gHal->FM_seek(idx, start_freq, dir, &freq, &valid, &ret), ret);
++    LOGD("%s: [start=%d] [dir=%d] -> [freq=%d] [valid=%d] [n=%zu]\n", __func__, start_freq, dir,
++         last(freq, -1), static_cast<int>(last(valid, false)), freq.size());
++    if (ret == 0 && last(freq) > 0) {
++        *ret_freq = to_10khz(last(freq));
++        fmr_data.cur_freq = from_hal(last(freq));
++    }
++    return ret;
++}
++
++int FMR_set_mute(int idx, int mute) {
++    int ret = -1;
++    return result(__func__, gHal->FM_set_mute(idx, mute, &ret), ret);
++}
++
++int FMR_is_rdsrx_support(int idx, int* supt) {
++    auto out = out_vec<int32_t>();
++    int ret = -1;
++    ret = result(__func__, gHal->FM_is_rdsrx_support(idx, &out, &ret), ret);
++    *supt = ret == 0 ? last(out) : 0;
++    return ret;
++}
++
++int FMR_Pre_Search(int idx) {
++    auto out = out_vec<bool>();
++    int ret = -1;
++    return result(__func__, gHal->FM_Pre_Search(idx, &out, &ret), ret);
++}
++
++int FMR_Restore_Search(int idx) {
++    int ret = -1;
++    return result(__func__, gHal->FM_Restore_Search(idx, &ret), ret);
++}
++
++int FMR_scan(int idx, uint16_t* scan_tbl, int* max_cnt) {
++    auto tbl = out_vec<char16_t>();
++    auto num = out_vec<int32_t>();
++    int ret = -1;
++
++    fmr_data.scan_stop = fm_false;
++    auto cb = ndk::SharedRefBase::make<ScanCallback>();
++    ret = result(__func__, gHal->FM_scan(idx, &tbl, &num, cb, &ret), ret);
++    if (ret < 0) {
++        *max_cnt = 0;
++        return ret;
++    }
++
++    // Skip zero entries, keep the order, drop repeats. Fall back to the
++    // stations reported through the callback if the table is empty.
++    std::vector<int32_t> freqs(tbl.begin(), tbl.end());
++    freqs.erase(std::remove(freqs.begin(), freqs.end(), 0), freqs.end());
++    if (freqs.empty()) freqs = cb->found();
++    size_t cnt = 0;
++    for (int32_t f : freqs) {
++        if (f == 0 || cnt >= static_cast<size_t>(*max_cnt)) continue;
++        uint16_t st = static_cast<uint16_t>(from_hal(f));
++        if (cnt > 0 && scan_tbl[cnt - 1] == st) continue;
++        scan_tbl[cnt++] = st;
++    }
++    LOGD("%s: [num=%d] [tbl size=%zu] [raw first=%d] [stations=%zu] [first=%d] [last=%d]\n",
++         __func__, last(num, -1), tbl.size(), freqs.empty() ? -1 : freqs[0], cnt,
++         cnt ? scan_tbl[0] : -1, cnt ? scan_tbl[cnt - 1] : -1);
++    *max_cnt = static_cast<int>(cnt);
++    return ret;
++}
++
++int FMR_stop_scan(int idx) {
++    auto out = out_vec<bool>();
++    int ret = -1;
++    fmr_data.scan_stop = fm_true;
++    return result(__func__, gHal->FM_stop_scan(idx, &out, &ret), ret);
++}
++
++int FMR_turn_on_off_rds(int idx, int onoff) {
++    int ret = -1;
++    return result(__func__, gHal->FM_turn_on_off_rds(idx, onoff, &ret), ret);
++}
++
++int FMR_read_rds_data(int idx, uint16_t* rds_status) {
++    auto out = out_vec<char16_t>();
++    int ret = -1;
++    const ndk::ScopedAStatus status = gHal->FM_read_rds_data(idx, &out, &ret);
++    if (!status.isOk()) return -1;
++    *rds_status = ret == 0 ? last(out) : 0;
++    return ret;
++}
++
++static int copy_text(const std::vector<std::string>& text, const std::vector<int32_t>& len,
++                     uint8_t* buf, size_t size, uint8_t** out, int* out_len) {
++    if (text.empty()) {
++        *out = NULL;
++        *out_len = 0;
++        return -ERR_RDS_NO_DATA;
++    }
++    const std::string& t = text.back();
++    size_t n = std::min(t.size(), size - 1);
++    if (!len.empty() && len.back() >= 0) n = std::min(n, static_cast<size_t>(len.back()));
++    memset(buf, 0, size);
++    memcpy(buf, t.data(), n);
++    *out = buf;
++    *out_len = static_cast<int>(n);
++    return 0;
++}
++
++int FMR_get_ps(int idx, uint8_t** ps, int* ps_len) {
++    auto text = out_vec<std::string>();
++    auto len = out_vec<int32_t>();
++    int ret = -1;
++    ret = result(__func__, gHal->FM_get_ps(idx, &text, &len, &ret), ret);
++    if (ret != 0) {
++        *ps = NULL;
++        *ps_len = 0;
++        return ret;
++    }
++    return copy_text(text, len, gPs, sizeof(gPs), ps, ps_len);
++}
++
++int FMR_get_rt(int idx, uint8_t** rt, int* rt_len) {
++    auto text = out_vec<std::string>();
++    auto len = out_vec<int32_t>();
++    int ret = -1;
++    ret = result(__func__, gHal->FM_get_rt(idx, &text, &len, &ret), ret);
++    if (ret != 0) {
++        *rt = NULL;
++        *rt_len = 0;
++        return ret;
++    }
++    return copy_text(text, len, gRt, sizeof(gRt), rt, rt_len);
++}
++
++int FMR_active_af(int idx, uint16_t* ret_freq) {
++    auto out = out_vec<char16_t>();
++    int ret = -1;
++    ret = result(__func__, gHal->FM_active_af(idx, to_hal(fmr_data.cur_freq), &out, &ret), ret);
++    if (ret == 0 && last(out) != 0) {
++        *ret_freq = from_hal(last(out));
++        fmr_data.cur_freq = *ret_freq;
++    } else {
++        *ret_freq = fmr_data.cur_freq;
++    }
++    return ret;
++}
++
++int FMR_ana_switch(int idx, int antenna) {
++    int ret = -1;
++    return result(__func__, gHal->FM_ana_switch(idx, antenna, &ret), ret);
++}
+diff --git a/res/values/config.xml b/res/values/config.xml
+index b587355..1aeabae 100644
+--- a/res/values/config.xml
++++ b/res/values/config.xml
+@@ -16,4 +16,6 @@
+ 
+ <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+     <bool name="config_useSoftwareRenderingForAudio" translatable="false">true</bool>
++    <!-- Whether the device has a built-in FM antenna, so FM works without wired headphones -->
++    <bool name="config_builtInFmAntenna" translatable="false">false</bool>
+ </resources>
+diff --git a/src/com/android/fmradio/FmFavoriteActivity.java b/src/com/android/fmradio/FmFavoriteActivity.java
+index a7883bc..a9aac2e 100644
+--- a/src/com/android/fmradio/FmFavoriteActivity.java
++++ b/src/com/android/fmradio/FmFavoriteActivity.java
+@@ -514,7 +514,7 @@ public class FmFavoriteActivity extends Activity {
+                     bundle = msg.getData();
+                     boolean isHeadset = bundle.getBoolean(FmListener.KEY_IS_SWITCH_ANTENNA);
+                     // if receive headset plugout, need set headset mode on ui
+-                    if (!isHeadset && !FmUtils.hasBuiltInFmAntennaSupport()) {
++                    if (!isHeadset && !FmUtils.hasBuiltInFmAntennaSupport(mContext)) {
+                         finish();
+                     }
+                     break;
+diff --git a/src/com/android/fmradio/FmMainActivity.java b/src/com/android/fmradio/FmMainActivity.java
+index 0fab6ec..15e76fb 100644
+--- a/src/com/android/fmradio/FmMainActivity.java
++++ b/src/com/android/fmradio/FmMainActivity.java
+@@ -249,7 +249,7 @@ public class FmMainActivity extends Activity implements FmFavoriteEditDialog.Edi
+                 case FmListener.MSGID_SWITCH_ANTENNA:
+                     bundle = msg.getData();
+                     boolean hasAntenna = bundle.getBoolean(FmListener.KEY_IS_SWITCH_ANTENNA) ||
+-                            FmUtils.hasBuiltInFmAntennaSupport();
++                            FmUtils.hasBuiltInFmAntennaSupport(FmMainActivity.this);
+                     // if receive headset plug out, need set headset mode on ui
+                     if (hasAntenna) {
+                         if (mIsActivityForeground) {
+@@ -860,7 +860,7 @@ public class FmMainActivity extends Activity implements FmFavoriteEditDialog.Edi
+      * @return true or false indicate antenna available or not
+      */
+     private boolean isAntennaAvailable() {
+-        if (FmUtils.hasBuiltInFmAntennaSupport()) {
++        if (FmUtils.hasBuiltInFmAntennaSupport(this)) {
+             return true;
+         }
+         return mAudioManager.isWiredHeadsetOn();
+diff --git a/src/com/android/fmradio/FmService.java b/src/com/android/fmradio/FmService.java
+index 4025310..9f96ec8 100644
+--- a/src/com/android/fmradio/FmService.java
++++ b/src/com/android/fmradio/FmService.java
+@@ -456,7 +456,7 @@ public class FmService extends Service implements FmRecorder.OnRecorderStateChan
+      * @return true, antenna available; false, antenna not available
+      */
+     public boolean isAntennaAvailable() {
+-        if (FmUtils.hasBuiltInFmAntennaSupport()) {
++        if (FmUtils.hasBuiltInFmAntennaSupport(this)) {
+             return true;
+         }
+         return mAudioManager.isWiredHeadsetOn();
+diff --git a/src/com/android/fmradio/FmUtils.java b/src/com/android/fmradio/FmUtils.java
+index a24f9f8..7f728fb 100644
+--- a/src/com/android/fmradio/FmUtils.java
++++ b/src/com/android/fmradio/FmUtils.java
+@@ -290,7 +290,8 @@ public class FmUtils {
+         editor.commit();
+     }
+ 
+-    public static boolean hasBuiltInFmAntennaSupport() {
+-        return SystemProperties.get("ro.vendor.builtin_fm_antenna_support").equals("1");
++    public static boolean hasBuiltInFmAntennaSupport(Context context) {
++        return SystemProperties.get("ro.vendor.builtin_fm_antenna_support").equals("1")
++                || context.getResources().getBoolean(R.bool.config_builtInFmAntenna);
+     }
+ }

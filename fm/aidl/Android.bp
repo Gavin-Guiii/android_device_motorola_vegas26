@@ -1,0 +1,36 @@
+//
+// SPDX-FileCopyrightText: 2026 Gavin-Guiii
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// Moto FM HAL AIDL (motorola.hardware.mtk.fm).
+//
+// The stock vendor runs motorola.hardware.mtk.fm-service, which owns /dev/fm
+// (only vendor domains may open it). The FMRadio patch in
+// patches/packages_apps_FMRadio talks to this HAL with the NDK library built
+// here. The .aidl files were reconstructed from the stock
+// motorola.hardware.mtk.fm-V1-ndk.so: method order = transaction code.
+aidl_interface {
+    name: "motorola.hardware.mtk.fm",
+    srcs: ["motorola/hardware/mtk/fm/*.aidl"],
+    stability: "vintf",
+    owner: "motorola",
+    backend: {
+        cpp: {
+            enabled: false,
+        },
+        java: {
+            enabled: false,
+        },
+        ndk: {
+            enabled: true,
+        },
+    },
+    versions_with_info: [
+        {
+            version: "1",
+            imports: [],
+        },
+    ],
+    frozen: true,
+}

@@ -104,6 +104,22 @@ the result on my own phone every day.
    **If slot B is empty, you will brick your phone. Check your phone and flash
    the 4-7 images to `_b` yourself where needed.**
 
+   On my phone, these 20 `_b` partitions were still empty after flashing the
+   complete 4-7 package:
+
+   `boot`, `connsys_bt`, `dpm`, `dtbo`, `gz`, `init_boot`, `lk`, `logo`,
+   `mcf_ota`, `mcupm`, `md1img`, `pi_img`, `scp`, `spmfw`, `sspm`, `tee`,
+   `vbmeta`, `vbmeta_system`, `vcp`, `vendor_boot`
+
+   Other phones may be different, so check both `_a` and `_b` of every
+   partition yourself before you go on.
+
+   `super` can be skipped: it has no `_b`, the system images inside it are
+   written by the install.
+
+   **Also make sure the `_a` and `_b` preloader partitions both have the same
+   4-7 preloader.**
+
 3. **Unlock the bootloader.**
 
 For reference, my phone: XT2617V, shipped with `W1WEOS36.48-22-3-3-4-2`,

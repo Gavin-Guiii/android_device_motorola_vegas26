@@ -1,4 +1,4 @@
-crDroid13.2-20261219-2
+crDroid-13.2-gapps-20261219-2
 - Add a "Black navigation bar" switch in the three-button navigation settings (black background, white buttons)
 
-Magisk / KernelSU: after the update, tap "Install to inactive slot", then reboot.
+Magisk/KernelSU: don't forget to tap "Install to inactive slot" before rebooting.

@@ -60,6 +60,7 @@ page only covers building crDroid.
    git -C device/lineage/sepolicy    apply $P/device_lineage_sepolicy/*.patch
    git -C packages/modules/Bluetooth apply $P/packages_modules_Bluetooth/*.patch
    git -C build/make                 apply $P/build_make/*.patch
+   git -C packages/apps/FMRadio      apply $P/packages_apps_FMRadio/*.patch
    # only with Google apps:
    git -C vendor/gapps               apply $P/vendor_gapps/*.patch
    ```

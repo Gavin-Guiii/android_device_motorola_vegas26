@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: 2026 Gavin-Guiii
+    SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- The phone has a built-in FM antenna: FM also works without wired
+         headphones (weaker signal). Tested on vegas26. -->
+    <bool name="config_builtInFmAntenna">true</bool>
+</resources>

@@ -107,9 +107,10 @@ the result on my own phone every day.
    On my phone, these 20 `_b` partitions were still empty after flashing the
    complete 4-7 package:
 
-   `boot`, `connsys_bt`, `dpm`, `dtbo`, `gz`, `init_boot`, `lk`, `logo`,
-   `mcf_ota`, `mcupm`, `md1img`, `pi_img`, `scp`, `spmfw`, `sspm`, `tee`,
-   `vbmeta`, `vbmeta_system`, `vcp`, `vendor_boot`
+   `boot_b`, `connsys_bt_b`, `dpm_b`, `dtbo_b`, `gz_b`, `init_boot_b`, `lk_b`,
+   `logo_b`, `mcf_ota_b`, `mcupm_b`, `md1img_b`, `pi_img_b`, `scp_b`,
+   `spmfw_b`, `sspm_b`, `tee_b`, `vbmeta_b`, `vbmeta_system_b`, `vcp_b`,
+   `vendor_boot_b`
 
    Other phones may be different, so check both `_a` and `_b` of every
    partition yourself before you go on.

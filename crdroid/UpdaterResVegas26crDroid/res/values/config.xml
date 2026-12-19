@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: 2026 Gavin-Guiii
+    SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- OTA updates: the ota branch of this repo. It must not redirect
+         (the Updater doesn't follow redirects for these two). -->
+    <string name="updater_server_url" translatable="false">https://raw.githubusercontent.com/Gavin-Guiii/android_device_motorola_vegas26/ota/vegas26-crdroid.json</string>
+    <string name="updater_changelog_url" translatable="false">https://raw.githubusercontent.com/Gavin-Guiii/android_device_motorola_vegas26/ota/vegas26-crdroid_changelog.txt</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: 2026 Gavin-Guiii
+    SPDX-License-Identifier: Apache-2.0
+-->
+<!-- Hides Display > Colors > Reality display engine. Most of its modes add an
+     offset to the color matrix (for contrast), which the MediaTek display
+     driver shows as a white screen. -->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" />

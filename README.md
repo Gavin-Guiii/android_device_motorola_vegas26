@@ -74,5 +74,4 @@ page only covers building crDroid.
    ```
 
    Output in `out/target/product/vegas26/`: the OTA zip
-   (`crDroidAndroid-17.0-<date>-vegas26-v<version>.zip`). `vendor_boot.img` is in
-   `obj/PACKAGING/target_files_intermediates/lineage_vegas26-target_files/IMAGES/`.
+   (`crDroidAndroid-17.0-<date>-vegas26-v<version>.zip`) and `vendor_boot.img`.

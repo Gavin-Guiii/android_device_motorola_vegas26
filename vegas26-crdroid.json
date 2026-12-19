@@ -1,0 +1,26 @@
+{
+  "response": [
+    {
+      "maintainer": "Gavin-Guiii",
+      "oem": "Motorola",
+      "device": "Moto G Power 2026",
+      "filename": "crDroidAndroid-17.0-20261219-vegas26-v13.2-gapps.zip",
+      "download": "https://github.com/Gavin-Guiii/android_device_motorola_vegas26/releases/download/crDroid-17.0-gapps-20261219/crDroidAndroid-17.0-20261219-vegas26-v13.2-gapps.zip",
+      "timestamp": 1797659488,
+      "sha256": "50d71d636f696d3f0df909a6515d07b0ef9a7aa7fcacd780ce83d87364c563d1",
+      "size": 2063201003,
+      "version": "13.2",
+      "buildtype": "Unofficial",
+      "gapps": "",
+      "forum": "https://github.com/Gavin-Guiii/android_device_motorola_vegas26/issues",
+      "firmware": "",
+      "modem": "",
+      "bootloader": "",
+      "recovery": "",
+      "paypal": "",
+      "telegram": "",
+      "os_patch_level": "2026-12-01",
+      "os_sdk_level": 37
+    }
+  ]
+}

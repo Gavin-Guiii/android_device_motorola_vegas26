@@ -1,10 +1,11 @@
 # LineageOS 24.0 device tree for the Moto G Power 2026 (vegas26)
 
-Moto G Power 2026, XT2617, MediaTek MT6835 (Dimensity 6300), hardware variant
-orlando. Based on stock firmware `W1WEOS36.48-22-3-3-4-7`.
+Moto G Power 2026, XT2617, MediaTek MT6835 (Dimensity 6300).
 
-This project was written with AI assistance. I reviewed the changes and run
-the result on my own phone every day.
+Based on stock firmware `W1WEOS36.48-22-3-3-4-7`.
+
+This project was implemented with AI assistance. I have reviewed the code and
+run the result on my own phone.
 
 > [!WARNING]
 > **You can brick your phone.** As far as I know there is currently no way to
@@ -98,38 +99,37 @@ the result on my own phone every day.
 
 2. **Make sure slot B has the stock firmware too.**
 
-   On some phones the `_b` firmware partitions are empty, and flashing the
-   complete 4-7 package only writes slot A, so slot B stays empty.
+   Flashing the stock 4-7 firmware only writes slot A, so slot B stays empty.
 
    **If slot B is empty, you will brick your phone. Check your phone and flash
    the 4-7 images to `_b` yourself where needed.**
 
    On my phone, these 20 `_b` partitions were still empty after flashing the
-   complete 4-7 package:
+   stock 4-7 firmware:
 
    `boot_b`, `connsys_bt_b`, `dpm_b`, `dtbo_b`, `gz_b`, `init_boot_b`, `lk_b`,
    `logo_b`, `mcf_ota_b`, `mcupm_b`, `md1img_b`, `pi_img_b`, `scp_b`,
    `spmfw_b`, `sspm_b`, `tee_b`, `vbmeta_b`, `vbmeta_system_b`, `vcp_b`,
    `vendor_boot_b`
 
-   Other phones may be different, so check both `_a` and `_b` of every
-   partition yourself before you go on.
-
    `super` can be skipped: it has no `_b`, the system images inside it are
    written by the install.
 
-   **Also make sure the `_a` and `_b` preloader partitions both have the same
-   4-7 preloader.**
+   **Also make sure both slots of `preloader` have the same preloader from 4-7
+   as well.**
 
 3. **Unlock the bootloader.**
 
 For reference, my phone: XT2617V, shipped with `W1WEOS36.48-22-3-3-4-2`,
-bootloader unlocked with val-unlock. After that I flashed the complete 4-7
+bootloader unlocked with val-unlock. After that I flashed the stock 4-7
 firmware, including the stock `lk.img`. It boots normally and the bootloader
-stays unlocked. On 4-7 I also patched `md1img` with
+stays unlocked.
+
+On 4-7 I also patched `md1img` with
 [vegas-freedom](https://github.com/andrewwm/vegas-freedom) using
-`--experimental-relocate`; it works with both eSIM and a physical SIM. This
-worked for me; it does not mean it will not brick yours.
+`--experimental-relocate`; it works with both eSIM and a physical SIM.
+
+This worked for me; it does not mean it will not brick yours.
 
 ## Install
 
@@ -159,9 +159,8 @@ doesn't work, please let me know.
 
 ## Updates and support
 
-I will most likely not move to newer stock firmware. I try to merge the
-system and kernel security updates, but `vendor` stays at the stock
+I will most likely not move to newer stock firmware. I will try to keep up
+with the system and kernel security updates, but `vendor` stays at the stock
 2026-08-01 security patch level.
 
-If you find a bug, please let me know (open an issue). I don't know of any
-open problems right now.
+If you find a bug, please let me know (open an issue).

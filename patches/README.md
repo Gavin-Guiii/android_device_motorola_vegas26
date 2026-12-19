@@ -9,11 +9,14 @@ These are not applied by the build. Apply them by hand after every `repo sync`:
 | `build_make/` | `build/make` | `git -C build/make apply <patch>` |
 | `vendor_gapps/` | `vendor/gapps` | **only when building with Google apps**: `git -C vendor/gapps apply <patch>` |
 | `packages_apps_FMRadio/` | `packages/apps/FMRadio` | `git -C packages/apps/FMRadio apply <patch>` |
+| `frameworks_base/` | `frameworks/base` | `git -C frameworks/base apply <patch>` |
+| `packages_apps_Settings/` | `packages/apps/Settings` | `git -C packages/apps/Settings apply <patch>` |
 
 Compared with the `lineage-24.0` branch: the sepolicy patches are the same
-changes, rebased on crDroid's file. `frameworks_base` is gone: crDroid already
+changes, rebased on crDroid's file. The `lineage-24.0` `frameworks_base` patch is gone: crDroid already
 catches the exception (`catch (e: Exception)` in
-`DeviceSettingServiceConnection.kt`). `build_make` and `vendor_gapps` are new.
+`DeviceSettingServiceConnection.kt`). `build_make`, `vendor_gapps` and the
+black navigation bar patches (`frameworks_base`, `packages_apps_Settings`) are new.
 
 ## device_lineage_sepolicy
 
@@ -107,3 +110,20 @@ them.
   `ro.vendor.builtin_fm_antenna_support` can't be used: it is a vendor
   property and the stock vendor sepolicy doesn't let `platform_app` read it.
 - Receive only: the MT6631 has no FM transmitter.
+
+## frameworks_base, packages_apps_Settings
+
+**0001-optional-black-navigation-bar** (frameworks/base) and
+**0001-black-navigation-bar-switch** (packages/apps/Settings)
+- A switch "Black navigation bar" on the three-button navigation settings
+  page (under Navbar Style / Invert Layout). It writes the Secure
+  setting `navbar_black_background` (0/1, default 0).
+- SystemUI `NavigationBar` watches the setting. When it is on and the nav
+  bar is in 3-button mode, transparent / semi-transparent bar modes become
+  `MODE_OPAQUE_DARK`: black background, and `LightBarController` keeps the
+  buttons white (light buttons only on transparent bars). Lights-out stays
+  lights-out (opaque). Gesture navigation is not changed.
+- Applied live, no reboot. Apps still draw behind the bar (edge-to-edge),
+  the bottom of the content is covered by the black bar, as with any opaque
+  nav bar.
+- Test: `adb shell settings put secure navbar_black_background 1` (or 0).

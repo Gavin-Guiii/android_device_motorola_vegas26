@@ -118,11 +118,15 @@ them.
 - A switch "Black navigation bar" on the three-button navigation settings
   page (under Navbar Style / Invert Layout). It writes the Secure
   setting `navbar_black_background` (0/1, default 0).
-- SystemUI `NavigationBar` watches the setting. When it is on and the nav
-  bar is in 3-button mode, transparent / semi-transparent bar modes become
+- SystemUI watches the setting. When it is on and the nav bar is in
+  3-button mode, transparent / semi-transparent bar modes become
   `MODE_OPAQUE_DARK`: black background, and `LightBarController` keeps the
   buttons white (light buttons only on transparent bars). Lights-out stays
   lights-out (opaque). Gesture navigation is not changed.
+- On phones the 3-button bar is drawn by Launcher3's taskbar
+  (`enable_taskbar_on_phones` is on), and SystemUI's `TaskbarDelegate` sends
+  it the bar mode. So both `TaskbarDelegate` (used here) and the old
+  `NavigationBar` use the shared `NavBarHelper.blackNavBarMode()`.
 - Applied live, no reboot. Apps still draw behind the bar (edge-to-edge),
   the bottom of the content is covered by the black bar, as with any opaque
   nav bar.

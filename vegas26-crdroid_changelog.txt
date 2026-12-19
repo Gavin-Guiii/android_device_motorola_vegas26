@@ -1,4 +1,6 @@
-crDroid-13.2-gapps-20261219-2
-- Add a "Black navigation bar" switch in the three-button navigation settings (black background, white buttons)
+crDroid-13.2-gapps-20261219
+- Hide the Reality display engine (most of its modes turn the screen white on this phone)
+- Add FM radio (works with or without wired headphones)
+- Test: OTA updates in Settings > System > Updater
 
 Magisk/KernelSU: don't forget to tap "Install to inactive slot" before rebooting.

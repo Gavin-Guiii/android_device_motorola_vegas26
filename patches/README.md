@@ -9,16 +9,11 @@ These are not applied by the build. Apply them by hand after every `repo sync`:
 | `build_make/` | `build/make` | `git -C build/make apply <patch>` |
 | `vendor_gapps/` | `vendor/gapps` | **only when building with Google apps**: `git -C vendor/gapps apply <patch>` |
 | `packages_apps_FMRadio/` | `packages/apps/FMRadio` | `git -C packages/apps/FMRadio apply <patch>` |
-| `frameworks_base/` | `frameworks/base` | `git -C frameworks/base apply <patch>` |
-| `packages_apps_Settings/` | `packages/apps/Settings` | `git -C packages/apps/Settings apply <patch>` |
-| `packages_apps_Launcher3/` | `packages/apps/Launcher3` | `git -C packages/apps/Launcher3 apply <patch>` |
 
 Compared with the `lineage-24.0` branch: the sepolicy patches are the same
-changes, rebased on crDroid's file. The `lineage-24.0` `frameworks_base` patch is gone: crDroid already
+changes, rebased on crDroid's file. `frameworks_base` is gone: crDroid already
 catches the exception (`catch (e: Exception)` in
-`DeviceSettingServiceConnection.kt`). `build_make`, `vendor_gapps` and the
-black navigation bar patches (`frameworks_base`, `packages_apps_Settings`,
-`packages_apps_Launcher3`) are new.
+`DeviceSettingServiceConnection.kt`). `build_make` and `vendor_gapps` are new.
 
 ## device_lineage_sepolicy
 
@@ -112,43 +107,3 @@ them.
   `ro.vendor.builtin_fm_antenna_support` can't be used: it is a vendor
   property and the stock vendor sepolicy doesn't let `platform_app` read it.
 - Receive only: the MT6631 has no FM transmitter.
-
-## frameworks_base, packages_apps_Settings
-
-**0001-optional-black-navigation-bar** (frameworks/base) and
-**0001-black-navigation-bar-switch** (packages/apps/Settings)
-- A switch "Black navigation bar" on the three-button navigation settings
-  page (under Navbar Style / Invert Layout). It writes the Secure
-  setting `navbar_black_background` (0/1, default 0).
-- SystemUI watches the setting. When it is on and the nav bar is in
-  3-button mode, transparent / semi-transparent bar modes become
-  `MODE_OPAQUE_DARK`: black background, and `LightBarController` keeps the
-  buttons white (light buttons only on transparent bars). Lights-out stays
-  lights-out (opaque). Gesture navigation is not changed.
-- On phones the 3-button bar is drawn by Launcher3's taskbar
-  (`enable_taskbar_on_phones` is on), and SystemUI's `TaskbarDelegate` sends
-  it the bar mode. So both `TaskbarDelegate` (used here) and the old
-  `NavigationBar` use the shared `NavBarHelper.blackNavBarMode()`.
-- `TaskbarDelegate` only sends the bar mode when it changes, and a restarted
-  launcher starts with the default (transparent) mode. So it sends the
-  current mode again when the launcher connects (`onConnectionChanged`).
-- Applied live, no reboot. Apps still draw behind the bar (edge-to-edge),
-  the bottom of the content is covered by the black bar, as with any opaque
-  nav bar.
-- Test: `adb shell settings put secure navbar_black_background 1` (or 0).
-
-## packages_apps_Launcher3
-
-**0001-hotseat-height-without-qsb**
-- crDroid has no QSB below the hotseat. Launcher3 then sizes the hotseat
-  bar as icon size + bottom space (the nav bar inset), but the hotseat cell
-  is taller than the icon (`getIconSizeWithOverlap()`, icon × 1.125) and is
-  laid out from the bottom. So the bottom of the cell sits inside the
-  bottom space: with 3-button navigation, about 21 px of it (161 px icons)
-  is behind the nav bar. Hidden with a transparent bar, cut off by the
-  black nav bar.
-- Fix: without a QSB (and not vertical / inline), use the cell height for
-  the hotseat bar size, in `HotseatProfile` and in the copy of that
-  calculation in `WorkspaceProfile` (workspace bottom padding). The hotseat
-  and the workspace move up by the difference. Always on, not tied to the
-  switch.

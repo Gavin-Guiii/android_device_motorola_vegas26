@@ -11,12 +11,14 @@ These are not applied by the build. Apply them by hand after every `repo sync`:
 | `packages_apps_FMRadio/` | `packages/apps/FMRadio` | `git -C packages/apps/FMRadio apply <patch>` |
 | `frameworks_base/` | `frameworks/base` | `git -C frameworks/base apply <patch>` |
 | `packages_apps_Settings/` | `packages/apps/Settings` | `git -C packages/apps/Settings apply <patch>` |
+| `packages_apps_Launcher3/` | `packages/apps/Launcher3` | `git -C packages/apps/Launcher3 apply <patch>` |
 
 Compared with the `lineage-24.0` branch: the sepolicy patches are the same
 changes, rebased on crDroid's file. The `lineage-24.0` `frameworks_base` patch is gone: crDroid already
 catches the exception (`catch (e: Exception)` in
 `DeviceSettingServiceConnection.kt`). `build_make`, `vendor_gapps` and the
-black navigation bar patches (`frameworks_base`, `packages_apps_Settings`) are new.
+black navigation bar patches (`frameworks_base`, `packages_apps_Settings`,
+`packages_apps_Launcher3`) are new.
 
 ## device_lineage_sepolicy
 
@@ -134,3 +136,19 @@ them.
   the bottom of the content is covered by the black bar, as with any opaque
   nav bar.
 - Test: `adb shell settings put secure navbar_black_background 1` (or 0).
+
+## packages_apps_Launcher3
+
+**0001-hotseat-height-without-qsb**
+- crDroid has no QSB below the hotseat. Launcher3 then sizes the hotseat
+  bar as icon size + bottom space (the nav bar inset), but the hotseat cell
+  is taller than the icon (`getIconSizeWithOverlap()`, icon × 1.125) and is
+  laid out from the bottom. So the bottom of the cell sits inside the
+  bottom space: with 3-button navigation, about 21 px of it (161 px icons)
+  is behind the nav bar. Hidden with a transparent bar, cut off by the
+  black nav bar.
+- Fix: without a QSB (and not vertical / inline), use the cell height for
+  the hotseat bar size, in `HotseatProfile` and in the copy of that
+  calculation in `WorkspaceProfile` (workspace bottom padding). The hotseat
+  and the workspace move up by the difference. Always on, not tied to the
+  switch.

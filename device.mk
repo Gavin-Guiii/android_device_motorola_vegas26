@@ -137,5 +137,11 @@ PRODUCT_PRODUCT_PROPERTIES += \
     remote_provisioning.hostname=remoteprovisioning.googleapis.com \
     remote_provisioning.tee.rkp_only=1
 
+# App UI rendering (HWUI) with Vulkan instead of OpenGL (stock: skiagl).
+# SurfaceFlinger stays on OpenGL: Vulkan there soft-rebooted the phone while
+# scrolling many videos.
+PRODUCT_PRODUCT_PROPERTIES += \
+    debug.hwui.renderer=skiavk
+
 # Proprietary files (stock camera, IMS, eSIM, ...). Optional for building.
 $(call inherit-product-if-exists, vendor/motorola/vegas26/vegas26-vendor.mk)

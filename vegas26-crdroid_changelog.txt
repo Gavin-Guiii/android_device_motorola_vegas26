@@ -1,5 +1,7 @@
-crDroid-13.2-gapps-20261220
-- Use Vulkan for app UI rendering (HWUI)
+crDroid-13.2-gapps-20261221
+- Show live charging info on the lock screen
+- Fix fast charging with some PPS chargers
+- Switch app UI rendering back to OpenGL
 - Merge the latest crDroid changes
 
 Magisk/KernelSU: don't forget to tap "Install to inactive slot" before rebooting.

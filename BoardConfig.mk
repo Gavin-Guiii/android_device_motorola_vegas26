@@ -46,12 +46,17 @@ TARGET_COPY_OUT_ODM := vendor/odm
 BOARD_SYSTEMIMAGE_FILE_SYSTEM_TYPE := erofs
 BOARD_SYSTEM_EXTIMAGE_FILE_SYSTEM_TYPE := erofs
 BOARD_PRODUCTIMAGE_FILE_SYSTEM_TYPE := erofs
+BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := erofs
 BOARD_VENDOR_DLKMIMAGE_FILE_SYSTEM_TYPE := erofs
 BOARD_SYSTEM_DLKMIMAGE_FILE_SYSTEM_TYPE := erofs
 
-# The stock vendor image is used as is
-VEGAS26_PREBUILT_IMAGES := vendor/motorola/vegas26/images
-BOARD_PREBUILT_VENDORIMAGE := $(VEGAS26_PREBUILT_IMAGES)/vendor.img
+# The vendor blobs are copied as they are, not built as Soong modules (see
+# extract-files.py)
+BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
+# About 240 of them have the same path as an AOSP module (HAL interfaces,
+# default HALs, ...). The rules of PRODUCT_COPY_FILES come last and win, so the
+# stock file is used. TODO: use the AOSP module where possible and drop this.
+BUILD_BROKEN_DUP_RULES := true
 
 # Boot images, header v4, values from the stock images:
 #   boot         kernel only (see bootimg.mk)

@@ -1,4 +1,26 @@
-# Unpinned blobs from the stock vendor image, W1WEOS36.48-22-3-3-4-7
+# Unpinned blobs from the stock firmware, W1WEOS36.48-22-3-3-4-7
+
+# Product - Moto camera
+product/etc/permissions/com.motorola.camera5.vegas.xml
+product/etc/permissions/com.motorola.camera5.xml
+product/etc/permissions/privapp-permissions-com.motorola.camera5.xml
+product/etc/sysconfig/hiddenapi-whitelist-com.motorola.camera5.xml
+system/framework/com.motorola.motosignature.jar:product/framework/com.motorola.motosignature.jar
+product/priv-app/MotCamera5/MotCamera5.apk;PRESIGNED
+
+# System_ext - IMS (sharedUserId android.uid.phone, re-signed with the platform key)
+system_ext/etc/sysconfig/com.mediatek.ims.config.xml
+system_ext/framework/mediatek-ims-base.jar;BOOT_JAR
+system_ext/lib64/libmtk_vt_wrapper.so;DISABLE_DEPS
+system_ext/lib64/libvcodec_cap.so;DISABLE_DEPS
+system_ext/lib64/libvcodec_capenc.so;DISABLE_DEPS
+system_ext/lib64/vendor.mediatek.hardware.videotelephony-V1-ndk.so;DISABLE_DEPS
+system_ext/lib64/vendor.mediatek.hardware.videotelephony@1.0.so;DISABLE_DEPS
+system_ext/priv-app/ImsService/ImsService.apk
+system_ext/priv-app/MtkTelephonyAssist/MtkTelephonyAssist.apk
+
+# Vendor_dlkm - fpsgo, linked into the kernel module build (fpsgo/Makefile)
+vendor_dlkm/lib/modules/fpsgo.ko;EXTRACT_ONLY
 
 # AOSP HAL interfaces
 vendor/lib64/android.frameworks.cameraservice.common@2.0.so
@@ -2492,22 +2514,22 @@ vendor/lib64/libstorage_otp.so
 vendor/lib64/vendor.mediatek.hardware.nvram@1.0.so
 vendor/lib64/vendor.mediatek.hardware.nvram@1.1.so
 
-# Overlays
+# Overlays (vendor/overlay: see extract-files.py)
 vendor/app/GoogleNetworkStackResOverlay/GoogleNetworkStackResOverlay.apk;PRESIGNED
 vendor/app/GoogleTetheringResOverlay/GoogleTetheringResOverlay.apk;PRESIGNED
 vendor/app/InProcessTetheringResOverlay/InProcessTetheringResOverlay.apk;PRESIGNED
 vendor/app/NetworkStackInProcessResOverlay/NetworkStackInProcessResOverlay.apk;PRESIGNED
 vendor/app/NetworkStackResOverlay/NetworkStackResOverlay.apk;PRESIGNED
 vendor/app/TetheringResOverlay/TetheringResOverlay.apk;PRESIGNED
-vendor/overlay/FrameworkResOverlay/FrameworkResOverlay.apk;PRESIGNED
-vendor/overlay/FrameworkResOverlayExt/FrameworkResOverlayExt.apk;PRESIGNED
-vendor/overlay/MotoFrameworkResOverlayDeviceConfigOrlando.apk;PRESIGNED
-vendor/overlay/MotoFrameworkResOverlayHWDualSim.apk;PRESIGNED
-vendor/overlay/MtkSettingsResOverlay/MtkSettingsResOverlay.apk;PRESIGNED
-vendor/overlay/SettingsProviderResOverlay/SettingsProviderResOverlay.apk;PRESIGNED
-vendor/overlay/WifiResMainlineOverlay/WifiResMainlineOverlay.apk;PRESIGNED
-vendor/overlay/WifiResOverlay/WifiResOverlay.apk;PRESIGNED
-vendor/overlay/framework-res__auto_generated_rro_vendor.apk;PRESIGNED
+vendor/overlay/FrameworkResOverlay/FrameworkResOverlay.apk;EXTRACT_ONLY
+vendor/overlay/FrameworkResOverlayExt/FrameworkResOverlayExt.apk;EXTRACT_ONLY
+vendor/overlay/MotoFrameworkResOverlayDeviceConfigOrlando.apk;EXTRACT_ONLY
+vendor/overlay/MotoFrameworkResOverlayHWDualSim.apk;EXTRACT_ONLY
+vendor/overlay/MtkSettingsResOverlay/MtkSettingsResOverlay.apk;EXTRACT_ONLY
+vendor/overlay/SettingsProviderResOverlay/SettingsProviderResOverlay.apk;EXTRACT_ONLY
+vendor/overlay/WifiResMainlineOverlay/WifiResMainlineOverlay.apk;EXTRACT_ONLY
+vendor/overlay/WifiResOverlay/WifiResOverlay.apk;EXTRACT_ONLY
+vendor/overlay/framework-res__auto_generated_rro_vendor.apk;EXTRACT_ONLY
 
 # Permissions
 vendor/etc/permissions/android.hardware.audio.low_latency.prebuilt.xml
@@ -2724,7 +2746,7 @@ vendor/lib64/vendor.mediatek.hardware.mtkradioex.sim-V1-ndk.so
 vendor/lib64/vendor.mediatek.hardware.mtkradioex.smartratswitch-V1-ndk.so
 vendor/lib64/vendor.mediatek.hardware.mtkradioex.voice-V1-ndk.so
 vendor/lib64/vendor.mediatek.hardware.rcs@2.0.so
-vendor/lib64/vendor.mediatek.hardware.videotelephony@1.0.so
+vendor/lib64/vendor.mediatek.hardware.videotelephony@1.0.so;MODULE_SUFFIX=_vendor
 
 # Sensors
 vendor/bin/capsense_reset
@@ -2958,8 +2980,8 @@ vendor/lib64/vendor.awinic.hardware.tiktap.vibrator-V1-ndk.so
 
 # VINTF
 vendor/etc/vintf/manifest/manifest_IMoto_Fingerprint.xml
-vendor/odm/etc/vintf/manifest_dn.xml
-vendor/odm/etc/vintf/manifest_n.xml
+odm/etc/vintf/manifest_dn.xml
+odm/etc/vintf/manifest_n.xml
 
 # Wi-Fi and connectivity
 vendor/bin/conninfra_loader

@@ -1,0 +1,184 @@
+diff --git a/packages/SystemUI/src/com/android/systemui/axdynamicbar/ui/AxDynamicBarChipViewModel.kt b/packages/SystemUI/src/com/android/systemui/axdynamicbar/ui/AxDynamicBarChipViewModel.kt
+index af9c3c99efe8..378a24915a2f 100644
+--- a/packages/SystemUI/src/com/android/systemui/axdynamicbar/ui/AxDynamicBarChipViewModel.kt
++++ b/packages/SystemUI/src/com/android/systemui/axdynamicbar/ui/AxDynamicBarChipViewModel.kt
+@@ -186,16 +186,13 @@ constructor(
+         }
+     }
+ 
+-    // Re-compute charging string only when battery state changes. Polling this while idle is costly
+-    // because KeyguardIndicationController formats through Resources on the main thread.
++    // The charging string is computed and refreshed by KeyguardIndicationController.
+     val batteryString: StateFlow<String> =
+-        keyguardBatteryInfo
+-            .map {
+-                if (it.isCharging) {
+-                    formatChargingString(keyguardIndicationController.powerChargingString)
+-                } else {
+-                    ""
+-                }
++        combine(
++                keyguardBatteryInfo,
++                keyguardIndicationController.powerChargingStringFlow,
++            ) { info, text ->
++                if (info.isCharging) formatChargingString(text) else ""
+             }
+             .distinctUntilChanged()
+             .stateIn(applicationScope, SharingStarted.Lazily, "")
+diff --git a/packages/SystemUI/src/com/android/systemui/statusbar/KeyguardIndicationController.java b/packages/SystemUI/src/com/android/systemui/statusbar/KeyguardIndicationController.java
+index b90d1ddae186..d5515b977e79 100644
+--- a/packages/SystemUI/src/com/android/systemui/statusbar/KeyguardIndicationController.java
++++ b/packages/SystemUI/src/com/android/systemui/statusbar/KeyguardIndicationController.java
+@@ -150,6 +150,10 @@ import java.util.function.Consumer;
+ 
+ import javax.inject.Inject;
+ 
++import kotlinx.coroutines.flow.MutableStateFlow;
++import kotlinx.coroutines.flow.StateFlow;
++import kotlinx.coroutines.flow.StateFlowKt;
++
+ /**
+  * Controls the indications and error messages shown on the Keyguard
+  * <p>
+@@ -172,7 +176,7 @@ public class KeyguardIndicationController {
+     private static final int MSG_RESET_ERROR_MESSAGE_ON_SCREEN_ON = 2;
+     private static final int MSG_SHOW_RECOGNIZING_FACE = 3;
+     private static final int MSG_HIDE_RECOGNIZING_FACE = 4;
+-    private static final long BATTERY_INFO_UPDATE_INTERVAL_MS = 1000;
++    private static final long BATTERY_INFO_UPDATE_INTERVAL_MS = 5000;
+     private static final long TRANSIENT_BIOMETRIC_ERROR_TIMEOUT = 1300;
+     public static final long DEFAULT_MESSAGE_TIME = 3500;
+     public static final long DEFAULT_HIDE_DELAY_MS =
+@@ -269,6 +273,10 @@ public class KeyguardIndicationController {
+     @Nullable
+     private IBatteryPropertiesRegistrar mBatteryPropertiesRegistrar;
+     private boolean mBatteryInfoPolling;
++    @Nullable
++    private BatteryManager mBatteryManager;
++    private final MutableStateFlow<String> mPowerChargingStringFlow =
++            StateFlowKt.MutableStateFlow("");
+ 
+     private boolean mFaceDetectionRunning;
+ 
+@@ -493,6 +501,8 @@ public class KeyguardIndicationController {
+ 
+         mCurrentDivider = mContext.getResources().getInteger(R.integer.config_currentInfoDivider);
+ 
++        mBatteryManager = mContext.getSystemService(BatteryManager.class);
++
+         mAlternateFastchargeInfoUpdate = mContext.getResources().getBoolean(
+                 R.bool.config_alternateFastchargeInfoUpdate);
+         if (mAlternateFastchargeInfoUpdate) {
+@@ -597,6 +607,16 @@ public class KeyguardIndicationController {
+         return computePowerChargingStringIndication();
+     }
+ 
++    /** Charging string with live readings, updated while it is polled on the lock screen. */
++    public StateFlow<String> getPowerChargingStringFlow() {
++        return mPowerChargingStringFlow;
++    }
++
++    private void updatePowerChargingStringFlow() {
++        mPowerChargingStringFlow.setValue(
++                mPowerPluggedIn ? computePowerChargingStringIndication() : "");
++    }
++
+     private void handleAlignStateChanged(int alignState) {
+         String alignmentIndication = "";
+         if (alignState == DockManager.ALIGN_STATE_POOR) {
+@@ -1626,15 +1646,16 @@ public class KeyguardIndicationController {
+                 return;
+             }
+             final IBatteryPropertiesRegistrar registrar = mBatteryPropertiesRegistrar;
+-            if (registrar != null) {
+-                mBackgroundExecutor.execute(() -> {
++            mBackgroundExecutor.execute(() -> {
++                if (registrar != null) {
+                     try {
+                         registrar.scheduleUpdate();
+                     } catch (RemoteException | RuntimeException e) {
+                         mKeyguardLogger.log(TAG, ERROR, "Error scheduling battery update", e);
+                     }
+-                });
+-            }
++                }
++                readLiveChargingInfo();
++            });
+             final long now = SystemClock.uptimeMillis();
+             mHandler.postAtTime(this,
+                     now + BATTERY_INFO_UPDATE_INTERVAL_MS
+@@ -1642,10 +1663,40 @@ public class KeyguardIndicationController {
+         }
+     };
+ 
++    // Runs on the background executor.
++    private void readLiveChargingInfo() {
++        final int currentUa = mBatteryManager != null
++                ? mBatteryManager.getIntProperty(BatteryManager.BATTERY_PROPERTY_CURRENT_NOW)
++                : Integer.MIN_VALUE;
++        final Intent battery = mContext.registerReceiver(null,
++                new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
++        final int voltageMv = battery != null
++                ? battery.getIntExtra(BatteryManager.EXTRA_VOLTAGE, -1) : -1;
++        mHandler.post(() -> updateLiveChargingInfo(currentUa, voltageMv));
++    }
++
++    // Show what goes into the battery right now instead of the charger's max capability.
++    private void updateLiveChargingInfo(int currentUa, int voltageMv) {
++        if (!mBatteryInfoPolling) {
++            return;
++        }
++        final float current = currentUa == Integer.MIN_VALUE ? 0 : Math.abs(currentUa);
++        final float voltage = voltageMv > 0 ? voltageMv * 1000f : 0;
++        final float wattage = current * 0.001f * voltage * 0.001f;
++        if (current == mChargingCurrent && voltage == mChargingVoltage) {
++            return;
++        }
++        mChargingCurrent = current;
++        mChargingVoltage = voltage;
++        mChargingWattage = wattage;
++        updatePowerChargingStringFlow();
++        if (ScrimUtils.get().isKeyguardShowing()) {
++            updateDeviceEntryIndication(false);
++        }
++    }
++
+     private boolean shouldPollBatteryInfo() {
+-        return mAlternateFastchargeInfoUpdate
+-                && mBatteryPropertiesRegistrar != null
+-                && mPowerPluggedIn
++        return mPowerPluggedIn
+                 && !mPowerCharged
+                 && (mDozing || mKeyguardStateController.isShowing())
+                 && mScreenLifecycle.getScreenState() == SCREEN_ON;
+@@ -1660,6 +1711,12 @@ public class KeyguardIndicationController {
+         mHandler.removeCallbacks(mBatteryInfoUpdateRunnable);
+         if (shouldPoll) {
+             mBatteryInfoUpdateRunnable.run();
++        } else {
++            // Don't show stale readings the next time polling starts.
++            mChargingCurrent = 0;
++            mChargingVoltage = 0;
++            mChargingWattage = 0;
++            updatePowerChargingStringFlow();
+         }
+     }
+ 
+@@ -1687,9 +1744,6 @@ public class KeyguardIndicationController {
+             mPowerPluggedInDock = status.isPluggedInDock() && isChargingOrFull;
+             mPowerPluggedIn = isPowerPluggedIn(status, isChargingOrFull);
+             mPowerCharged = status.isCharged();
+-            mChargingCurrent = status.maxChargingCurrent;
+-            mChargingVoltage = status.maxChargingVoltage;
+-            mChargingWattage = status.maxChargingWattage;
+             mChargingSpeed = status.getChargingSpeed(mContext);
+             mChargingStatus = status.chargingStatus;
+             mBatteryLevel = status.level;
+@@ -1719,6 +1773,7 @@ public class KeyguardIndicationController {
+             }
+ 
+             updateBatteryInfoPolling();
++            updatePowerChargingStringFlow();
+ 
+             mKeyguardLogger.logRefreshBatteryInfo(isChargingOrFull, mPowerPluggedIn, mBatteryLevel,
+                     mBatteryDefender);

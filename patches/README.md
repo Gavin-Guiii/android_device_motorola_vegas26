@@ -9,11 +9,13 @@ These are not applied by the build. Apply them by hand after every `repo sync`:
 | `build_make/` | `build/make` | `git -C build/make apply <patch>` |
 | `vendor_gapps/` | `vendor/gapps` | **only when building with Google apps**: `git -C vendor/gapps apply <patch>` |
 | `packages_apps_FMRadio/` | `packages/apps/FMRadio` | `git -C packages/apps/FMRadio apply <patch>` |
+| `frameworks_base/` | `frameworks/base` | `git -C frameworks/base apply <patch>` |
 
 Compared with the `lineage-24.0` branch: the sepolicy patches are the same
-changes, rebased on crDroid's file. `frameworks_base` is gone: crDroid already
-catches the exception (`catch (e: Exception)` in
-`DeviceSettingServiceConnection.kt`). `build_make` and `vendor_gapps` are new.
+changes, rebased on crDroid's file. Lineage's `frameworks_base` patch is not
+needed: crDroid already catches the exception (`catch (e: Exception)` in
+`DeviceSettingServiceConnection.kt`). `frameworks_base` here is a different,
+crDroid-only patch. `build_make` and `vendor_gapps` are new.
 
 ## device_lineage_sepolicy
 
@@ -107,3 +109,19 @@ them.
   `ro.vendor.builtin_fm_antenna_support` can't be used: it is a vendor
   property and the stock vendor sepolicy doesn't let `platform_app` read it.
 - Receive only: the MT6631 has no FM transmitter.
+
+## frameworks_base
+
+**0001-show-live-charging-info-on-lock-screen**
+- Problem: the lock screen charging info (current, W, V) shows the charger's
+  max capability (`EXTRA_MAX_CHARGING_CURRENT/VOLTAGE`), not the real power.
+  A charger that only gives 6 W can show 19 W or 29 W. The Dynamic Bar chip
+  only refreshed when the battery level changed, so it showed older values.
+- Fix, in `KeyguardIndicationController.java`:
+  - current from `BATTERY_PROPERTY_CURRENT_NOW` and battery voltage from
+    `EXTRA_VOLTAGE`, W = current × voltage (power into the battery, so 1-2 W
+    less than a USB meter shows);
+  - read every 5 s, using crDroid's existing poll (lock screen or AOD on,
+    plugged, not full), without `config_alternateFastchargeInfoUpdate`;
+  - the charging string is published as `powerChargingStringFlow`, and
+    `AxDynamicBarChipViewModel.kt` uses it, so the chip and the text match.

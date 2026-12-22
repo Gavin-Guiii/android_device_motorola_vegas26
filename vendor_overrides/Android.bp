@@ -1,0 +1,22 @@
+//
+// SPDX-FileCopyrightText: 2026 Gavin-Guiii
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// base_vendor.mk adds these to every device
+prebuilt_etc {
+    name: "vegas26_vendor_overrides",
+    src: "README",
+    filename: "vegas26_vendor_overrides",
+    soc_specific: true,
+    overrides: [
+        // Reference RIL, would run next to the MTK one (mtkfusionrild)
+        "libreference-ril",
+        "libril",
+        "rild",
+
+        // The stock policy files are used. TODO: remove with the policy source
+        "selinux_policy_odm",
+        "selinux_policy_vendor",
+    ],
+}

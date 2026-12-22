@@ -566,7 +566,6 @@ ro.virtual_ab.compression.enabled=true
 ro.virtual_ab.enabled=true
 ro.virtual_ab.io_uring.enabled=true
 ro.virtual_ab.userspace.snapshots.enabled=true
-ro.vndk.version=33
 ro.zygote=zygote64
 telephony.active_modems.max_count=2
 vendor.audio.deep_buffer.ringtone=true

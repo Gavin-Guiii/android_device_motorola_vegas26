@@ -1,8 +1,5 @@
 # Unpinned blobs from the stock firmware, W1WEOS36.48-22-3-3-4-7
 #
-# Init scripts with a leading "-" name HIDL interfaces the build doesn't know,
-# which PRODUCT_COPY_FILES rejects. They are installed as modules instead.
-
 # Product - Moto camera
 product/etc/permissions/com.motorola.camera5.vegas.xml
 product/etc/permissions/com.motorola.camera5.xml
@@ -25,136 +22,15 @@ system_ext/priv-app/MtkTelephonyAssist/MtkTelephonyAssist.apk
 # Vendor_dlkm - fpsgo, linked into the kernel module build (fpsgo/Makefile)
 vendor_dlkm/lib/modules/fpsgo.ko;EXTRACT_ONLY
 
-# AOSP HAL interfaces
-vendor/lib64/android.frameworks.cameraservice.common@2.0.so
-vendor/lib64/android.frameworks.cameraservice.device@2.0.so
-vendor/lib64/android.frameworks.cameraservice.device@2.1.so
-vendor/lib64/android.frameworks.cameraservice.service@2.0.so
-vendor/lib64/android.frameworks.cameraservice.service@2.1.so
-vendor/lib64/android.frameworks.cameraservice.service@2.2.so
-vendor/lib64/android.frameworks.sensorservice@1.0.so
-vendor/lib64/android.hardware.audio.common@5.0.so
-vendor/lib64/android.hardware.audio.common@6.0.so
-vendor/lib64/android.hardware.audio.common@7.0-enums.so
-vendor/lib64/android.hardware.audio.common@7.0.so
-vendor/lib64/android.hardware.audio.common@7.1-enums.so
-vendor/lib64/android.hardware.audio.effect@6.0.so
-vendor/lib64/android.hardware.audio.effect@7.0.so
-vendor/lib64/android.hardware.audio@6.0.so
-vendor/lib64/android.hardware.audio@7.0.so
-vendor/lib64/android.hardware.audio@7.1.so
-vendor/lib64/android.hardware.biometrics.common-V2-ndk.so
-vendor/lib64/android.hardware.biometrics.face-V2-ndk.so
-vendor/lib64/android.hardware.biometrics.fingerprint@2.1.so
-vendor/lib64/android.hardware.bluetooth.audio@2.0.so
-vendor/lib64/android.hardware.bluetooth.audio@2.1.so
-vendor/lib64/android.hardware.bluetooth@1.0.so
-vendor/lib64/android.hardware.bluetooth@1.1.so
-vendor/lib64/android.hardware.boot@1.0.so
-vendor/lib64/android.hardware.boot@1.1.so
-vendor/lib64/android.hardware.camera.common@1.0.so
-vendor/lib64/android.hardware.camera.device@1.0.so
-vendor/lib64/android.hardware.camera.device@3.2.so
-vendor/lib64/android.hardware.camera.device@3.3.so
-vendor/lib64/android.hardware.camera.device@3.4.so
-vendor/lib64/android.hardware.camera.device@3.5.so
-vendor/lib64/android.hardware.camera.device@3.6.so
-vendor/lib64/android.hardware.camera.provider@2.4.so
-vendor/lib64/android.hardware.camera.provider@2.5.so
-vendor/lib64/android.hardware.camera.provider@2.6.so
-vendor/lib64/android.hardware.cas.native@1.0.so
-vendor/lib64/android.hardware.cas@1.0.so
-vendor/lib64/android.hardware.cas@1.1.so
-vendor/lib64/android.hardware.cas@1.2.so
-vendor/lib64/android.hardware.gatekeeper@1.0.so
-vendor/lib64/android.hardware.gnss.measurement_corrections@1.0.so
-vendor/lib64/android.hardware.gnss.measurement_corrections@1.1.so
-vendor/lib64/android.hardware.gnss.visibility_control@1.0.so
-vendor/lib64/android.hardware.gnss@1.0.so
-vendor/lib64/android.hardware.gnss@1.1.so
-vendor/lib64/android.hardware.gnss@2.0.so
-vendor/lib64/android.hardware.gnss@2.1.so
-vendor/lib64/android.hardware.graphics.composer@2.1-resources.so
-vendor/lib64/android.hardware.graphics.composer@2.1.so
-vendor/lib64/android.hardware.graphics.composer@2.2-resources.so
-vendor/lib64/android.hardware.graphics.composer@2.2.so
-vendor/lib64/android.hardware.graphics.composer@2.3.so
-vendor/lib64/android.hardware.graphics.composer@2.4.so
-vendor/lib64/android.hardware.light-V1-ndk.so
-vendor/lib64/android.hardware.light@2.0.so
-vendor/lib64/android.hardware.media.c2@1.0.so
-vendor/lib64/android.hardware.media.c2@1.1.so
-vendor/lib64/android.hardware.media.c2@1.2.so
-vendor/lib64/android.hardware.nfc@1.0.so
-vendor/lib64/android.hardware.nfc@1.1.so
-vendor/lib64/android.hardware.nfc@1.2.so
-vendor/lib64/android.hardware.power@1.0.so
-vendor/lib64/android.hardware.power@1.1.so
-vendor/lib64/android.hardware.power@1.2.so
-vendor/lib64/android.hardware.radio.config-V1-ndk.so
-vendor/lib64/android.hardware.radio.config-V2-ndk.so
-vendor/lib64/android.hardware.radio.sim-V1-ndk.so
-vendor/lib64/android.hardware.radio.sim-V2-ndk.so
-vendor/lib64/android.hardware.radio@1.0.so
-vendor/lib64/android.hardware.radio@1.1.so
-vendor/lib64/android.hardware.radio@1.2.so
-vendor/lib64/android.hardware.secure_element@1.0.so
-vendor/lib64/android.hardware.secure_element@1.1.so
-vendor/lib64/android.hardware.secure_element@1.2.so
-vendor/lib64/android.hardware.security.keymint-V1-ndk.so
-vendor/lib64/android.hardware.sensors@1.0.so
-vendor/lib64/android.hardware.sensors@2.0-ScopedWakelock.so
-vendor/lib64/android.hardware.sensors@2.0.so
-vendor/lib64/android.hardware.sensors@2.1.so
-vendor/lib64/android.hardware.soundtrigger@2.1.so
-vendor/lib64/android.hardware.soundtrigger@2.2.so
-vendor/lib64/android.hardware.soundtrigger@2.3.so
-vendor/lib64/android.hardware.tetheroffload.config@1.0.so
-vendor/lib64/android.hardware.tetheroffload.control@1.0.so
-vendor/lib64/android.hardware.tetheroffload.control@1.1.so
-vendor/lib64/android.hardware.thermal@1.0.so
-vendor/lib64/android.hardware.thermal@2.0.so
-vendor/lib64/android.hardware.usb.gadget@1.0.so
-vendor/lib64/android.hardware.usb.gadget@1.1.so
-vendor/lib64/android.hardware.wifi@1.0.so
-vendor/lib64/android.hardware.wifi@1.1.so
-vendor/lib64/android.hardware.wifi@1.2.so
-vendor/lib64/android.hardware.wifi@1.3.so
-vendor/lib64/android.hardware.wifi@1.4.so
-vendor/lib64/android.hardware.wifi@1.5.so
-vendor/lib64/android.hardware.wifi@1.6.so
-vendor/lib64/android.hidl.allocator@1.0.so
-vendor/lib64/android.media.audio.common.types-V1-cpp.so
-vendor/lib64/android.system.keystore2-V1-ndk.so
-vendor/lib64/android.system.wifi.keystore@1.0.so
-
-# AOSP base files of the vendor partition. Used instead of the Android 17 ones,
-# which need Android 17 libraries (see extra/Android.bp in the vendor repo)
-vendor/bin/awk
-vendor/bin/boringssl_self_test64
-vendor/bin/dumpsys
-vendor/bin/logwrapper
-vendor/bin/sh
-vendor/bin/toolbox
-vendor/bin/toybox_vendor
-vendor/etc/init/boringssl_self_test.rc
-vendor/etc/mkshrc
-vendor/lib64/hw/gralloc.default.so
-vendor/lib64/libeffects.so
-vendor/lib64/libreference-ril.so
-vendor/lib64/libril.so
-vendor/lib64/mediacas/libclearkeycasplugin.so
-vendor/lib64/mediadrm/libdrmclearkeyplugin.so
-vendor/lib64/soundfx/libbundlewrapper.so
-vendor/lib64/soundfx/libdownmix.so
-vendor/lib64/soundfx/libdynproc.so
-vendor/lib64/soundfx/libeffectproxy.so
-vendor/lib64/soundfx/libhapticgenerator.so
-vendor/lib64/soundfx/libldnhncr.so
-vendor/lib64/soundfx/libreverbwrapper.so
-vendor/lib64/soundfx/libvisualizer.so
-
 # Audio
+vendor/lib64/audioclient-types-aidl-cpp.so:vendor/lib64/audioclient-types-aidl-cpp-v33.so;FIX_SONAME
+vendor/lib64/libalsautils.so:vendor/lib64/libalsautils-v33.so;FIX_SONAME
+vendor/lib64/libaudioclient_aidl_conversion.so:vendor/lib64/libaudioclient_aidl_conversion-v33.so;FIX_SONAME
+vendor/lib64/libaudiofoundation.so:vendor/lib64/libaudiofoundation-v33.so;FIX_SONAME
+vendor/lib64/libmediautils_vendor.so:vendor/lib64/libmediautils_vendor-v33.so;FIX_SONAME
+vendor/lib64/libnbaio_mono.so:vendor/lib64/libnbaio_mono-v33.so;FIX_SONAME
+vendor/lib64/android.hardware.bluetooth.audio-impl.so:vendor/lib64/android.hardware.bluetooth.audio-v33.so;DISABLE_DEPS;FIX_SONAME
+vendor/lib64/libbluetooth_audio_session_aidl.so:vendor/lib64/libbluetooth_audio_session_aidl-v33.so;FIX_SONAME
 vendor/bin/audiocmdservice_atci
 vendor/bin/aw883xx_cali
 vendor/bin/hw/android.hardware.audio.service.mediatek
@@ -186,44 +62,21 @@ vendor/etc/media_codecs_google_audio.xml
 vendor/etc/r_submix_audio_policy_configuration.xml
 vendor/etc/usb_audio_accessory_only_policy_configuration.xml
 vendor/etc/usb_audio_policy_configuration.xml
-vendor/etc/vintf/manifest/bluetooth_audio.xml;MAKE_COPY_RULE_ONLY
+vendor/etc/vintf/manifest/bluetooth_audio.xml:vendor/etc/vintf/manifest/bluetooth_audio-mtk.xml
 vendor/firmware/aw883xx_acf.bin
-vendor/lib/libawinic_mtk_aurisys.so
-vendor/lib64/android.hardware.audio.common-util.so
-vendor/lib64/android.hardware.audio.common@6.0-util.so
-vendor/lib64/android.hardware.audio.common@7.0-util.so
-vendor/lib64/android.hardware.audio.common@7.1-util.so
-vendor/lib64/android.hardware.audio.effect@6.0-util.so
-vendor/lib64/android.hardware.audio.effect@7.0-util.so
-vendor/lib64/android.hardware.audio@7.0-util.so
-vendor/lib64/android.hardware.audio@7.1-util.so
-vendor/lib64/android.hardware.bluetooth.audio-impl.so
-vendor/lib64/audioclient-types-aidl-cpp.so
-vendor/lib64/hw/android.hardware.audio.effect@6.0-impl.so
-vendor/lib64/hw/android.hardware.audio.effect@7.0-impl.so
 vendor/lib64/hw/android.hardware.audio@6.0-impl-mediatek.so
 vendor/lib64/hw/android.hardware.audio@7.0-impl-mediatek.so
 vendor/lib64/hw/android.hardware.audio@7.1-impl-mediatek.so
-vendor/lib64/hw/android.hardware.bluetooth.audio@2.0-impl.so
-vendor/lib64/hw/android.hardware.bluetooth.audio@2.1-impl.so
-vendor/lib64/hw/android.hardware.soundtrigger@2.3-impl.so
-vendor/lib64/hw/audio.bluetooth.default.so
-vendor/lib64/hw/audio.primary.default.so
+vendor/lib64/hw/audio.bluetooth.default.so:vendor/lib64/hw/audio.bluetooth.mt6835.so;FIX_SONAME
 vendor/lib64/hw/audio.primary.mediatek.so;SYMLINK=audio.primary.mt6835.so
-vendor/lib64/hw/audio.r_submix.default.so
 vendor/lib64/hw/audio.r_submix.mediatek.so;SYMLINK=audio.r_submix.mt6835.so
-vendor/lib64/hw/audio.usb.default.so
-vendor/lib64/hw/audio_policy.stub.so
-vendor/lib64/hw/local_time.default.so
 vendor/lib64/hw/sound_trigger.primary.default.so
 vendor/lib64/hw/vendor.mediatek.hardware.bluetooth.audio@2.1-impl.so
 vendor/lib64/hw/vendor.mediatek.hardware.bluetooth.audio@2.2-impl.so
 vendor/lib64/libMtkSpeechEnh.so
 vendor/lib64/libMtkSpeechEnh_swb.so
 vendor/lib64/lib_iir.so
-vendor/lib64/libalsautils.so
 vendor/lib64/libaudio_param_parser-vnd.so
-vendor/lib64/libaudioclient_aidl_conversion.so
 vendor/lib64/libaudiocompensationfilter_vendor.so
 vendor/lib64/libaudiocompensationfilterc.so
 vendor/lib64/libaudiocomponentengine_vendor.so
@@ -231,7 +84,6 @@ vendor/lib64/libaudiocomponentenginec.so
 vendor/lib64/libaudiocustparam_vendor.so
 vendor/lib64/libaudiodcrflt_vendor.so
 vendor/lib64/libaudiofmtconv.so
-vendor/lib64/libaudiofoundation.so
 vendor/lib64/libaudioloudc.so
 vendor/lib64/libaudioprimarydevicehalifclient.so
 vendor/lib64/libaudiosmartpamtk.so
@@ -240,8 +92,6 @@ vendor/lib64/libaurisysdemo.so
 vendor/lib64/libawinic_mtk_aurisys.so
 vendor/lib64/libbessound_hd_mtk_vendor.so
 vendor/lib64/libblisrc32_vendor.so
-vendor/lib64/libbluetooth_audio_session.so
-vendor/lib64/libbluetooth_audio_session_aidl.so
 vendor/lib64/libbluetooth_audio_session_aidl_mediatek.so
 vendor/lib64/libbluetooth_audio_session_mediatek.so
 vendor/lib64/libcvsd_mtk.so
@@ -251,25 +101,20 @@ vendor/lib64/libmtklimiter_vendor.so
 vendor/lib64/libmtkshifter_vendor.so
 vendor/lib64/libmtkspparser.so
 vendor/lib64/libmtkspparser_swb.so
-vendor/lib64/libnbaio_mono.so
 vendor/lib64/libnxp_extamp_intf.so
 vendor/lib64/librt_extamp_intf.so
-vendor/lib64/libspeech_enh_lib.so
+vendor/lib64/libspeech_enh_lib.so;FIX_SONAME
 vendor/lib64/libspeechparser_vendor.so
-vendor/lib64/libtinycompress.so
-vendor/lib64/libtpa.so
 vendor/lib64/libvow_comp_test.so
-vendor/lib64/soundfx/libaudiopreprocessing.so
 vendor/lib64/soundfx/libaudiopreprocessing_mtk.so
 vendor/lib64/soundfx/libspatializer.so
 vendor/lib64/vendor.mediatek.hardware.audio@6.1.so
 vendor/lib64/vendor.mediatek.hardware.audio@7.1.so
 vendor/lib64/vendor.mediatek.hardware.audio@8.1.so
-vendor/lib64/vendor.mediatek.hardware.bluetooth.audio-V1-ndk.so
+vendor/lib64/vendor.mediatek.hardware.bluetooth.audio-V1-ndk.so;DISABLE_DEPS;MODULE_SUFFIX=_vendor
 vendor/lib64/vendor.mediatek.hardware.bluetooth.audio-impl.so
 vendor/lib64/vendor.mediatek.hardware.bluetooth.audio@2.1.so
 vendor/lib64/vendor.mediatek.hardware.bluetooth.audio@2.2.so
-vendor/lib64/vndk/libtinyalsa.so
 
 # Audio parameters
 vendor/etc/audio_param/AudioParamOptions_mgvi.xml
@@ -403,7 +248,7 @@ vendor/etc/init/android.hardware.bluetooth@1.1-service-mediatek.rc
 vendor/etc/init/init.bt_drv.rc
 vendor/etc/init/init.fmradio_drv.rc
 vendor/etc/init/motorola.hardware.mtk.fm.service.rc
-vendor/etc/vintf/manifest/motorola.hardware.mtk.fm.service.xml;MAKE_COPY_RULE_ONLY
+vendor/etc/vintf/manifest/motorola.hardware.mtk.fm.service.xml
 vendor/firmware/BT_FW.cfg
 vendor/firmware/fm_cust.cfg
 vendor/firmware/mt6627_fm_v1_coeff.bin
@@ -428,9 +273,8 @@ vendor/lib64/libbluetooth_mtk.so
 vendor/lib64/libbluetooth_mtk_pure.so
 vendor/lib64/libbluetooth_relayer.so
 vendor/lib64/libbluetoothem_mtk.so
-vendor/lib64/libbt-vendor.so
-vendor/lib64/libchrome.so
-vendor/lib64/motorola.hardware.mtk.fm-V1-ndk.so
+vendor/lib64/libbt-vendor.so;MODULE_SUFFIX=_vendor
+vendor/lib64/motorola.hardware.mtk.fm-V1-ndk.so;MODULE_SUFFIX=_vendor
 
 # Camera
 vendor/bin/hw/motorola.hardware.camera.imgtuner.aidl-service
@@ -473,11 +317,9 @@ vendor/etc/tetras/portrait_repair_composite.model
 vendor/etc/tetras/super_resolution/sr_models.bin
 vendor/etc/tp_mfnr/IQParam.bin
 vendor/etc/tp_sfnr/IQParam.bin
-vendor/etc/vintf/manifest/manifest_cameraproviderhidl.xml;MAKE_COPY_RULE_ONLY
-vendor/etc/vintf/manifest/motorola.hardware.camera.imgtuner.aidl.xml;MAKE_COPY_RULE_ONLY
+vendor/etc/vintf/manifest/manifest_cameraproviderhidl.xml
+vendor/etc/vintf/manifest/motorola.hardware.camera.imgtuner.aidl.xml
 vendor/framework/com.motorola.camera.extensions.jar
-vendor/lib/libaualgo_azp_component.so
-vendor/lib/libext_tflite_c.so
 vendor/lib64/hw/mt6835/android.hardware.camera.provider@2.6-impl-mediatek.so;SYMLINK=vendor/lib64/hw/android.hardware.camera.provider@2.6-impl-mediatek.so
 vendor/lib64/hw/mt6835/vendor.mediatek.hardware.camera.atms@1.0-impl.so;SYMLINK=vendor/lib64/hw/vendor.mediatek.hardware.camera.atms@1.0-impl.so
 vendor/lib64/hw/mt6835/vendor.mediatek.hardware.camera.bgservice@1.1-impl.so;SYMLINK=vendor/lib64/hw/vendor.mediatek.hardware.camera.bgservice@1.1-impl.so
@@ -486,11 +328,11 @@ vendor/lib64/hw/mt6835/vendor.mediatek.hardware.camera.isphal@1.0-impl.so;SYMLIN
 vendor/lib64/hw/mt6835/vendor.mediatek.hardware.camera.isphal@1.1-impl.so;SYMLINK=vendor/lib64/hw/vendor.mediatek.hardware.camera.isphal@1.1-impl.so
 vendor/lib64/hw/mt6835/vendor.mediatek.hardware.camera.lomoeffect@1.0-impl.so;SYMLINK=vendor/lib64/hw/vendor.mediatek.hardware.camera.lomoeffect@1.0-impl.so
 vendor/lib64/libBST3DDNS.so
-vendor/lib64/libBST3DDNS_orlando.so
+vendor/lib64/libBST3DDNS_orlando.so;FIX_SONAME
 vendor/lib64/libBSTHDRDETECT.so
-vendor/lib64/libBSTHDRDETECT_orlando.so
+vendor/lib64/libBSTHDRDETECT_orlando.so;FIX_SONAME
 vendor/lib64/libBSTMultiExpoGainHDR.so
-vendor/lib64/libBSTMultiExpoGainHDR_orlando.so
+vendor/lib64/libBSTMultiExpoGainHDR_orlando.so;FIX_SONAME
 vendor/lib64/libFrameRecord.so
 vendor/lib64/libJpgEncPipe.so
 vendor/lib64/libaedv.so
@@ -511,7 +353,6 @@ vendor/lib64/libcamalgo.nr.so
 vendor/lib64/libcamalgo.platform.so
 vendor/lib64/libcamalgo.utility.so
 vendor/lib64/libcamalgo.warp.so
-vendor/lib64/libcamera2ndk_vendor.so
 vendor/lib64/libdeccfg.so
 vendor/lib64/libext_tflite_c.so
 vendor/lib64/libhdrvideo.so
@@ -526,7 +367,7 @@ vendor/lib64/libportrait_repair_ppl3_ocl.so
 vendor/lib64/libremosaic_wrapper.so
 vendor/lib64/libremosaiclib.so
 vendor/lib64/libsdk_sr.so
-vendor/lib64/libtflite.so
+vendor/lib64/libtflite.so:vendor/lib64/libtflite-v33.so
 vendor/lib64/libtflite_mtk.so
 vendor/lib64/libthha.so
 vendor/lib64/libvidhance.so
@@ -607,11 +448,11 @@ vendor/lib64/mt6835/libaiawb_moon_model.so;SYMLINK=vendor/lib64/libaiawb_moon_mo
 vendor/lib64/mt6835/libaiawb_p1ggm.so;SYMLINK=vendor/lib64/libaiawb_p1ggm.so
 vendor/lib64/mt6835/libaiawb_sun.so;SYMLINK=vendor/lib64/libaiawb_sun.so
 vendor/lib64/mt6835/libaiawb_sun_model.so;SYMLINK=vendor/lib64/libaiawb_sun_model.so
-vendor/lib64/mt6835/libaibc_tuning.so;SYMLINK=vendor/lib64/libaibc_tuning.so
-vendor/lib64/mt6835/libaibc_tuning_p2.so;SYMLINK=vendor/lib64/libaibc_tuning_p2.so
-vendor/lib64/mt6835/libaibc_tuning_p3.so;SYMLINK=vendor/lib64/libaibc_tuning_p3.so
-vendor/lib64/mt6835/libaibc_tuning_p4.so;SYMLINK=vendor/lib64/libaibc_tuning_p4.so
-vendor/lib64/mt6835/libaidepth_tuning.so;SYMLINK=vendor/lib64/libaidepth_tuning.so
+vendor/lib64/mt6835/libaibc_tuning.so;SYMLINK=vendor/lib64/libaibc_tuning.so;FIX_SONAME
+vendor/lib64/mt6835/libaibc_tuning_p2.so;SYMLINK=vendor/lib64/libaibc_tuning_p2.so;FIX_SONAME
+vendor/lib64/mt6835/libaibc_tuning_p3.so;SYMLINK=vendor/lib64/libaibc_tuning_p3.so;FIX_SONAME
+vendor/lib64/mt6835/libaibc_tuning_p4.so;SYMLINK=vendor/lib64/libaibc_tuning_p4.so;FIX_SONAME
+vendor/lib64/mt6835/libaidepth_tuning.so;SYMLINK=vendor/lib64/libaidepth_tuning.so;FIX_SONAME
 vendor/lib64/mt6835/libaiselector.so;SYMLINK=vendor/lib64/libaiselector.so
 vendor/lib64/mt6835/libcam.afhal.so;SYMLINK=vendor/lib64/libcam.afhal.so
 vendor/lib64/mt6835/libcam.chdr.so;SYMLINK=vendor/lib64/libcam.chdr.so
@@ -660,7 +501,7 @@ vendor/lib64/mt6835/libimageio_plat_drv.so;SYMLINK=vendor/lib64/libimageio_plat_
 vendor/lib64/mt6835/libimageio_plat_pipe.so;SYMLINK=vendor/lib64/libimageio_plat_pipe.so
 vendor/lib64/mt6835/liblpcnr.so;SYMLINK=vendor/lib64/liblpcnr.so
 vendor/lib64/mt6835/libmsnr.so;SYMLINK=vendor/lib64/libmsnr.so
-vendor/lib64/mt6835/libvainr_model.so;SYMLINK=vendor/lib64/libvainr_model.so
+vendor/lib64/mt6835/libvainr_model.so;SYMLINK=vendor/lib64/libvainr_model.so;FIX_SONAME
 
 # Camera - mtkcam
 vendor/lib64/libmtkcam_3rdparty.vidhance.so
@@ -1030,8 +871,6 @@ vendor/bin/apanic_save.sh
 vendor/bin/aplogcat
 vendor/bin/aplogd
 vendor/bin/ated
-vendor/bin/dmabuf_dump
-vendor/bin/factory
 vendor/bin/memtest_mode
 vendor/bin/meta_tst
 vendor/bin/mt6835/dumpfaultd.mt6835;SYMLINK=vendor/bin/dumpfaultd,vendor/bin/dumpfaultd.mt6835
@@ -1050,6 +889,8 @@ vendor/res/sound/ringtone.wav
 vendor/res/sound/testpattern1.wav
 
 # Display and PQ
+vendor/lib64/android.hardware.graphics.composer@2.1-resources.so:vendor/lib64/android.hardware.graphics.composer@2.1-resources-v33.so;FIX_SONAME
+vendor/lib64/android.hardware.graphics.composer@2.2-resources.so:vendor/lib64/android.hardware.graphics.composer@2.2-resources-v33.so;FIX_SONAME
 vendor/bin/hw/com.motorola.hardware.display.panel-service
 vendor/bin/hw/com.motorola.hardware.display.touch-service
 vendor/bin/hw/vendor.mediatek.hardware.mmlpq@V1-service
@@ -1066,15 +907,15 @@ vendor/etc/init/com.motorola.hardware.display.panel-service.rc
 vendor/etc/init/com.motorola.hardware.display.touch-service.rc
 -vendor/etc/init/vendor.mediatek.hardware.mms@1.7-service.rc
 vendor/etc/init/vendor.mediatek.hardware.pq_aidl-service.rc
-vendor/etc/vintf/manifest/com.motorola.hardware.display.panel-service.xml;MAKE_COPY_RULE_ONLY
-vendor/etc/vintf/manifest/com.motorola.hardware.display.touch.xml;MAKE_COPY_RULE_ONLY
-vendor/etc/vintf/manifest/manifest_hwcomposer.xml;MAKE_COPY_RULE_ONLY
+vendor/etc/vintf/manifest/com.motorola.hardware.display.panel-service.xml
+vendor/etc/vintf/manifest/com.motorola.hardware.display.touch.xml
+vendor/etc/vintf/manifest/manifest_hwcomposer.xml
 vendor/etc/wfd_source_capability.csv
 vendor/lib64/com.motorola.hardware.display.panel-V1-ndk.so
 vendor/lib64/com.motorola.hardware.display.panel@1.0.so
 vendor/lib64/com.motorola.hardware.display.touch-V3-ndk.so
 vendor/lib64/hw/displaypanel.default.so
-vendor/lib64/hw/hwcomposer.mtk_common.so
+vendor/lib64/hw/hwcomposer.mtk_common.so;DISABLE_DEPS
 vendor/lib64/hw/mt6835/vendor.mediatek.hardware.pq_aidl-impl.so;SYMLINK=vendor/lib64/hw/vendor.mediatek.hardware.pq_aidl-impl.so
 vendor/lib64/hw/vendor.mediatek.hardware.mms@1.7-impl.so
 vendor/lib64/libaal_cust.so
@@ -1083,8 +924,6 @@ vendor/lib64/libaal_mtk.so
 vendor/lib64/libappgamepq.so
 vendor/lib64/libcomposer_ext.so
 vendor/lib64/libdre.so
-vendor/lib64/libhwc2on1adapter.so
-vendor/lib64/libhwc2onfbadapter.so
 vendor/lib64/libladder.so
 vendor/lib64/libmml.so
 vendor/lib64/libmmprofile.so
@@ -1138,7 +977,7 @@ vendor/etc/dolby/dax-moto_3.xml
 vendor/etc/init/dms-service.rc
 vendor/etc/init/vendor.dolby.media.c2@1.0-service.rc
 vendor/etc/media_codecs_dolby_audio.xml
-vendor/etc/vintf/manifest/dms-service.xml;MAKE_COPY_RULE_ONLY
+vendor/etc/vintf/manifest/dms-service.xml
 vendor/lib64/libcodec2_soft_ac4dec.so
 vendor/lib64/libcodec2_soft_ddpdec.so
 vendor/lib64/libcodec2_store_dolby.so
@@ -1154,25 +993,18 @@ vendor/lib64/vendor.dolby.hardware.dms@2.0.so
 vendor/lib64/vendor.dolby.hardware.dms@2.1.so
 
 # DRM
-vendor/bin/hw/android.hardware.cas@1.2-service-lazy
-vendor/bin/hw/android.hardware.drm-service.clearkey
 vendor/bin/hw/android.hardware.drm-service.widevine
 vendor/bin/hw/vendor.tesiai.hardware.hdcpconnection@1.0-service
 vendor/etc/ArmHDCP_MediatekGP.cfg
-vendor/etc/init/android.hardware.cas@1.2-service-lazy.rc
-vendor/etc/init/android.hardware.drm-service.clearkey.rc
 vendor/etc/init/android.hardware.drm-service.widevine.rc
 vendor/etc/init/vendor.tesiai.hardware.hdcpconnection@1.0-service.rc
-vendor/etc/vintf/manifest/android.hardware.cas@1.2-service-lazy.xml;MAKE_COPY_RULE_ONLY
-vendor/etc/vintf/manifest/android.hardware.drm-service.clearkey.xml;MAKE_COPY_RULE_ONLY
-vendor/etc/vintf/manifest/manifest_android.hardware.drm-service.widevine.xml;MAKE_COPY_RULE_ONLY
+vendor/etc/vintf/manifest/manifest_android.hardware.drm-service.widevine.xml
 vendor/etc/wfd.hdcp.bin
 vendor/lib64/hw/vendor.tesiai.hardware.hdcpconnection@1.0-impl.so
 vendor/lib64/libDxHdcp.so
 vendor/lib64/liboemcrypto.so
 vendor/lib64/libudf.so
 vendor/lib64/libwvaidl.so
-vendor/lib64/mediadrm/libmockdrmcryptoplugin.so
 vendor/lib64/vendor.tesiai.hardware.hdcpconnection@1.0.so
 
 # Fingerprint and face
@@ -1185,7 +1017,7 @@ vendor/etc/init/android.hardware.biometrics.face-service.face.rc
 vendor/etc/init/android.hardware.biometrics.fingerprint@2.1-goodixservice.rc
 vendor/etc/init/android.hardware.biometrics.fingerprint@2.1-service-fpc2.rc
 vendor/etc/init/init.gf_ident.rc
-vendor/etc/vintf/manifest/face-default_2.xml;MAKE_COPY_RULE_ONLY
+vendor/etc/vintf/manifest/face-default_2.xml
 vendor/framework/com.fingerprints.extension.jar
 vendor/lib64/com.fingerprints.extension@1.0.so
 vendor/lib64/com.motorola.hardware.biometric.fingerprint@1.0.so
@@ -1200,7 +1032,8 @@ vendor/usr/idc/uinput-fpc.idc
 vendor/usr/idc/uinput-goodix.idc
 vendor/usr/keylayout/uinput-fpc.kl
 
-# GNSS
+# GNSS (libmnl is not the AOSP library of that name, so it is renamed)
+vendor/lib64/mt6835/libmnl.so:vendor/lib64/mt6835/libmnl-mtk.so;SYMLINK=vendor/lib64/libmnl-mtk.so
 vendor/bin/gps_dump
 vendor/bin/hw/android.hardware.gnss-service.mediatek
 vendor/bin/hw/vendor.mediatek.hardware.gnss.batching-service
@@ -1252,10 +1085,10 @@ vendor/etc/init/lbs_hidl_service.rc
 vendor/etc/init/mtk_agpsd_p.rc
 vendor/etc/init/mtkgnss-batching.rc
 vendor/etc/slp_conf
-vendor/etc/vintf/manifest/gnss-default.xml;MAKE_COPY_RULE_ONLY
-vendor/etc/vintf/manifest/gnss@2.1-service-mediatek.xml;MAKE_COPY_RULE_ONLY
-vendor/etc/vintf/manifest/lbs_hidl_service@1.0.xml;MAKE_COPY_RULE_ONLY
-vendor/etc/vintf/manifest/mtkgnss-batching.xml;MAKE_COPY_RULE_ONLY
+vendor/etc/vintf/manifest/gnss-default.xml:vendor/etc/vintf/manifest/gnss-default-mtk.xml
+vendor/etc/vintf/manifest/gnss@2.1-service-mediatek.xml
+vendor/etc/vintf/manifest/lbs_hidl_service@1.0.xml
+vendor/etc/vintf/manifest/mtkgnss-batching.xml
 vendor/lib64/hw/android.hardware.gnss-impl-mediatek.so
 vendor/lib64/hw/android.hardware.gnss@2.1-impl-mediatek.so
 vendor/lib64/hw/gps.default.so
@@ -1263,8 +1096,6 @@ vendor/lib64/hw/mtkflp.default.so
 vendor/lib64/hw/mtkgeofence.default.so
 vendor/lib64/lbs_hidl_service-impl.so
 vendor/lib64/libviagpsrpc.so
-vendor/lib64/mt6835/libmnl.so
-vendor/lib64/mt6835/libmnl.so:vendor/lib64/libmnl.so
 vendor/lib64/vendor.mediatek.hardware.gnss.batching-V1-ndk.so
 vendor/lib64/vendor.mediatek.hardware.lbs@1.0.so
 
@@ -1438,9 +1269,6 @@ vendor/etc/security/cacerts_supl/lab/ed7b215e.0
 vendor/etc/security/cacerts_supl/lab/ef4b31e6.0
 
 # Graphics
-vendor/bin/hw/android.hardware.graphics.composer@2.1-service
-vendor/bin/hw/android.hardware.graphics.composer@2.3-service
-vendor/bin/hw/android.hardware.graphics.composer@2.4-service
 vendor/bin/hw/android.hardware.graphics.composer@3.1-service
 vendor/bin/hw/android.hardware.memtrack-service.mediatek
 vendor/bin/hw/mt6835/android.hardware.graphics.allocator@4.0-service-mediatek.mt6835;SYMLINK=vendor/bin/hw/android.hardware.graphics.allocator@4.0-service-mediatek,vendor/bin/hw/android.hardware.graphics.allocator@4.0-service-mediatek.mt6835
@@ -1450,16 +1278,11 @@ vendor/etc/gralloc/dpu_aeu.xml
 vendor/etc/gralloc/gpu.xml
 vendor/etc/gralloc/vpu.xml
 vendor/etc/init/android.hardware.graphics.allocator@4.0-service-mediatek.rc
-vendor/etc/init/android.hardware.graphics.composer@2.1-service.rc
-vendor/etc/init/android.hardware.graphics.composer@2.2-service.rc
-vendor/etc/init/android.hardware.graphics.composer@2.3-service.rc
-vendor/etc/init/android.hardware.graphics.composer@2.4-service.rc
 vendor/etc/init/android.hardware.graphics.composer@3.1-service.rc
 vendor/etc/init/memtrack-mediatek.rc
 vendor/etc/mali_platform.config
-vendor/etc/vintf/manifest/memtrack-mediatek.xml;MAKE_COPY_RULE_ONLY
+vendor/etc/vintf/manifest/memtrack-mediatek.xml
 vendor/firmware/valhall-1691526.wa
-vendor/lib/egl/egl.cfg
 vendor/lib64/egl/libGLES_meow.so
 vendor/lib64/egl/libMEOW_data.so
 vendor/lib64/egl/libMEOW_gift.so
@@ -1470,9 +1293,8 @@ vendor/lib64/hw/mt6835/android.hardware.graphics.allocator@4.0-impl-mediatek.so;
 vendor/lib64/hw/mt6835/android.hardware.graphics.mapper@4.0-impl-mediatek.so;SYMLINK=vendor/lib64/hw/android.hardware.graphics.mapper@4.0-impl-mediatek.so
 vendor/lib64/hw/mt6835/gralloc.common.so;SYMLINK=vendor/lib64/hw/gralloc.common.so
 vendor/lib64/hw/mt6835/vulkan.mali.so;SYMLINK=vendor/lib64/hw/vulkan.mali.so
-vendor/lib64/libOpenCL.so
+vendor/lib64/libOpenCL.so;MODULE_SUFFIX=_vendor
 vendor/lib64/libVkLayer_mtk_rt_sdk.so
-vendor/lib64/libdrm.so
 vendor/lib64/libged.so
 vendor/lib64/libgpu_aux.so
 vendor/lib64/libgpud.so
@@ -1493,33 +1315,24 @@ vendor/lib64/mt6835/liblibarm_mali_config_sysprops.so;SYMLINK=vendor/lib64/libli
 # Health, charging and USB
 vendor/bin/batt_health
 vendor/bin/fuelgauged
-vendor/bin/hw/android.hardware.health-service.example
 vendor/bin/hw/android.hardware.usb-aidl-service.mediatekv1.0
 vendor/bin/hw/android.hardware.usb.gadget-service.mediatekv1.1
 vendor/bin/hw/motorola.hardware.health-service
 vendor/bin/hw/motorola.hardware.health.storage@1.0-service
-vendor/bin/hw/motorola.hardware.wireless.wlc-service
-vendor/etc/init/android.hardware.health-service.example.rc
 vendor/etc/init/android.hardware.usb-aidl-service.mediatek.rc
 vendor/etc/init/android.hardware.usb.gadget-service.mediatek.rc
 vendor/etc/init/fuelgauged_init.rc
 vendor/etc/init/motorola.hardware.health.service.rc
 -vendor/etc/init/motorola.hardware.health.storage@1.0-service.rc
-vendor/etc/init/motorola.hardware.wireless.wlc-service.rc
-vendor/etc/vintf/manifest/android.hardware.health-service.example.xml;MAKE_COPY_RULE_ONLY
-vendor/etc/vintf/manifest/android.hardware.usb-aidl-service.mediatek.xml;MAKE_COPY_RULE_ONLY
-vendor/etc/vintf/manifest/android.hardware.usb.gadget-service.mediatek.xml;MAKE_COPY_RULE_ONLY
-vendor/etc/vintf/manifest/motorola.hardware.health.service.xml;MAKE_COPY_RULE_ONLY
-vendor/etc/vintf/manifest/motorola.hardware.wireless.wlc.xml;MAKE_COPY_RULE_ONLY
-vendor/firmware/cps4038.bin
+vendor/etc/vintf/manifest/android.hardware.usb-aidl-service.mediatek.xml
+vendor/etc/vintf/manifest/android.hardware.usb.gadget-service.mediatek.xml
+vendor/etc/vintf/manifest/motorola.hardware.health.service.xml
 vendor/lib64/libfgauge_gm30.so
 vendor/lib64/motorola.hardware.health.aidl-V1-ndk.so
 vendor/lib64/motorola.hardware.health.storage@1.0.so
-vendor/lib64/motorola.hardware.wireless.wlc-V1-ndk.so
 
 # Init
 vendor/bin/fuelgauged_nvram
-vendor/bin/hw/android.hardware.boot@1.2-service
 vendor/bin/init.insmod.sh
 vendor/bin/init.mmi.attest_model.sh
 vendor/bin/init.mmi.backup.trustlet.sh
@@ -1538,7 +1351,6 @@ vendor/etc/fstab.enablezram
 vendor/etc/fstab.enablezramwb
 vendor/etc/fstab.mt6835
 vendor/etc/init.insmod.mt6835.cfg
-vendor/etc/init/android.hardware.boot@1.2-service.rc
 vendor/etc/init/chipinfo_init.rc
 vendor/etc/init/fuelgauged_nvram_init.rc
 vendor/etc/init/hw/apanic.rc
@@ -1571,18 +1383,23 @@ vendor/etc/init/hw/meta_init.rc
 vendor/etc/init/hw/meta_init.vendor.rc
 vendor/etc/init/hw/multi_init.rc
 vendor/etc/init/init.alpslegacy.rc
-vendor/etc/init/vndservicemanager.rc
 vendor/etc/ueventd.rc
-vendor/etc/vintf/manifest/android.hardware.boot@1.2.xml;MAKE_COPY_RULE_ONLY
-vendor/lib64/android.hardware.boot@1.2.so
 vendor/lib64/hw/android.hardware.boot@1.0-impl-1.2-mtkimpl.so
 
 # Lights
 vendor/bin/hw/android.hardware.lights-service.mediatek
 vendor/etc/init/lights-mtk-default.rc
-vendor/etc/vintf/manifest/lights-mtk-default.xml;MAKE_COPY_RULE_ONLY
+vendor/etc/vintf/manifest/lights-mtk-default.xml
 
 # Media codecs
+vendor/lib64/libcodec2_hidl@1.0.so:vendor/lib64/libcodec2_hidl@1.0-v33.so;FIX_SONAME
+vendor/lib64/libcodec2_hidl@1.1.so:vendor/lib64/libcodec2_hidl@1.1-v33.so;FIX_SONAME
+vendor/lib64/libcodec2_hidl@1.2.so:vendor/lib64/libcodec2_hidl@1.2-v33.so;FIX_SONAME
+vendor/lib64/libcodec2_hidl_plugin.so:vendor/lib64/libcodec2_hidl_plugin-v33.so;FIX_SONAME
+vendor/lib64/libcodec2_soft_common.so:vendor/lib64/libcodec2_soft_common-v33.so;FIX_SONAME
+vendor/lib64/libcodec2_vndk.so:vendor/lib64/libcodec2_vndk-v33.so;FIX_SONAME
+vendor/lib64/libsfplugin_ccodec_utils.so:vendor/lib64/libsfplugin_ccodec_utils-v33.so;FIX_SONAME
+vendor/lib64/libstagefright_bufferpool@2.0.1.so:vendor/lib64/libstagefright_bufferpool@2.0.1-v33.so;FIX_SONAME
 vendor/bin/hw/android.hardware.media.c2@1.2-mediatek-64b
 vendor/bin/hw/vendor.mediatek.hardware.mmagent@1.1-service
 vendor/etc/VideoLog_dynamic.xml
@@ -1599,18 +1416,10 @@ vendor/etc/seccomp_policy/android.hardware.media.c2@1.2-mediatek-seccomp-policy
 vendor/etc/seccomp_policy/mediacodec.policy
 vendor/etc/seccomp_policy/mediaextractor.policy
 vendor/etc/seccomp_policy/mediaswcodec.policy
-vendor/etc/vintf/manifest/manifest_media_c2_V1_1_atom_only.xml;MAKE_COPY_RULE_ONLY
-vendor/lib64/libasyncio.so
-vendor/lib64/libavservices_minijail.so
-vendor/lib64/libcodec2_hidl@1.0.so
-vendor/lib64/libcodec2_hidl@1.1.so
-vendor/lib64/libcodec2_hidl@1.2.so
-vendor/lib64/libcodec2_hidl_plugin.so
+vendor/etc/vintf/manifest/manifest_media_c2_V1_1_atom_only.xml
 vendor/lib64/libcodec2_mtk_c2store.so
 vendor/lib64/libcodec2_mtk_vdec.so
 vendor/lib64/libcodec2_mtk_venc.so
-vendor/lib64/libcodec2_soft_common.so
-vendor/lib64/libcodec2_vndk.so
 vendor/lib64/libcodec2_vpp_AIMEMC_plugin.so
 vendor/lib64/libcodec2_vpp_AISR_plugin.so
 vendor/lib64/libcodec2_vpp_mi_plugin.so
@@ -1619,10 +1428,7 @@ vendor/lib64/libcodec2_vpp_rs_plugin.so
 vendor/lib64/libhevce_sb.ca7.android.so
 vendor/lib64/libjpeg-alpha-oal_vendor.so
 vendor/lib64/libjpeg-alpha_vendor.so
-vendor/lib64/libmediautils_vendor.so
 vendor/lib64/libmtk_bsg.so
-vendor/lib64/libsfplugin_ccodec_utils.so
-vendor/lib64/libstagefright_bufferpool@2.0.1.so
 vendor/lib64/libvcodec_oal.so
 vendor/lib64/libvcodecdrv_header_stub.so
 vendor/lib64/mt6835/libmmagent.so;SYMLINK=vendor/lib64/libmmagent.so
@@ -2402,11 +2208,7 @@ vendor/etc/md/plmn/TS25/raw_ts25.txt
 vendor/bin/hw/motorola.hardware.fdrcontrol@1.2-service
 vendor/bin/hw/motorola.hardware.input@1.1-service
 vendor/bin/mbm_spy
-vendor/bin/mot_attest_check
-vendor/bin/mot_tcmd
-vendor/bin/motobox:vendor/bin/test
 vendor/bin/motobox;SYMLINK=bootloaderlog,expat,fdrcontrol,fotacontrol,getconfig,masterclear,poweroffcontrol,ptf,setconfig,ufsgetsn
-vendor/bin/tcmdhelp
 vendor/bin/utag_spy
 vendor/etc/init/motorola.hardware.fdrcontrol@1.2-service.rc
 vendor/etc/init/motorola.hardware.input@1.1-service.rc
@@ -2418,8 +2220,8 @@ vendor/etc/motorola/12m/tcmd_leds.cfg
 vendor/etc/motorola/tcmd/cid_template.dat
 vendor/etc/motorola/tcmd/cid_template.locked
 vendor/etc/motorola/tcmd/cid_template.unlocked
-vendor/etc/vintf/manifest/fdrcontrol_1.2_manifest.xml;MAKE_COPY_RULE_ONLY
-vendor/etc/vintf/manifest/motorola.hardware.input@1.1-service.xml;MAKE_COPY_RULE_ONLY
+vendor/etc/vintf/manifest/fdrcontrol_1.2_manifest.xml
+vendor/etc/vintf/manifest/motorola.hardware.input@1.1-service.xml
 vendor/lib64/libmotohid.so
 vendor/lib64/liboem_specific.so
 vendor/lib64/motorola.hardware.fdrcontrol@1.0.so
@@ -2436,7 +2238,7 @@ vendor/etc/armnn_app.config
 vendor/etc/attest_model_list.txt
 vendor/etc/init/android.hardware.neuralnetworks-shim-service-mtk.rc
 vendor/etc/nnapi_powerhal.json
-vendor/etc/vintf/manifest/android.hardware.neuralnetworks-shim-service-mtk.xml;MAKE_COPY_RULE_ONLY
+vendor/etc/vintf/manifest/android.hardware.neuralnetworks-shim-service-mtk.xml
 vendor/etc/xgf.cfg
 vendor/lib64/APUWareApusysAidlServer.so
 vendor/lib64/APUWareUtilsServer.so
@@ -2444,11 +2246,10 @@ vendor/lib64/libapu_mdw.so
 vendor/lib64/libapu_mdw_batch.so
 vendor/lib64/libapusys.so
 vendor/lib64/libapusys_edma.so
-vendor/lib64/libarmnn.so
+vendor/lib64/libarmnn.so;MODULE_SUFFIX=_vendor
 vendor/lib64/libarmnn_ndk.mtk.vndk.so
 vendor/lib64/libcmdl.so
 vendor/lib64/libcmdl_ndk.mtk.vndk.so
-vendor/lib64/libflatbuffers-cpp.so
 vendor/lib64/libmvpu_cic_ci_compiler.so
 vendor/lib64/libmvpu_clc_cl_compiler.so
 vendor/lib64/libmvpu_clc_mvpu_debuginfo.so
@@ -2468,13 +2269,11 @@ vendor/lib64/libmvpuop_mtk_nn.so
 vendor/lib64/libneuroeara.so
 vendor/lib64/libneuron_graph_delegate.mtk.so
 vendor/lib64/libneuron_platform.so
-vendor/lib64/libneuron_runtime_vpp.6.so
+vendor/lib64/libneuron_runtime_vpp.6.so;FIX_SONAME
 vendor/lib64/libneuropilot_hal_utils.so
-vendor/lib64/libnir_neon_driver_ndk.mtk.vndk.so
+vendor/lib64/libnir_neon_driver_ndk.mtk.vndk.so;FIX_SONAME
 vendor/lib64/libnpagent.so
 vendor/lib64/libnpagent_server.so
-vendor/lib64/libruy.so
-vendor/lib64/libtextclassifier_hash.so
 vendor/lib64/libvpu.so
 vendor/lib64/libvpu5.so
 vendor/lib64/mt6835/libneuralnetworks_sl_driver_mtk_prebuilt.so;SYMLINK=vendor/lib64/libneuralnetworks_sl_driver_mtk_prebuilt.so
@@ -2488,9 +2287,10 @@ vendor/lib64/vendor.mediatek.hardware.neuropilot.agent@1.1.so
 vendor/lib64/vendor.mediatek.hardware.neuropilot.agent@1.2.so
 
 # NFC and secure element
+vendor/lib64/libchrome.so:vendor/lib64/libchrome-v33.so;FIX_SONAME
 vendor/bin/SN1X0__RF-On.txt
 vendor/bin/hw/android.hardware.secure_element@1.2-service-mediatek
-vendor/bin/hw/android.hardware.secure_element_snxxx@1.2-service
+vendor/bin/hw/android.hardware.secure_element_snxxx@1.2-service;MODULE_SUFFIX=_vendor
 vendor/bin/hw/vendor.nxp.hardware.nfc@1.2-service
 vendor/bin/nxpnfcinfo
 vendor/bin/pnscr
@@ -2509,25 +2309,17 @@ vendor/etc/libnfc-nxp_220e.conf
 vendor/etc/libnfc-nxp_220e_orlando.conf
 vendor/etc/sn100u_nfcon.pnscr
 vendor/etc/sn100u_pnx_ese_cplc.pnscr
-vendor/lib/libpn557_fw.so
-vendor/lib/libpn560_fw.so
-vendor/lib/libsn100u_fw.so
-vendor/lib/libsn220u_fw.so
 vendor/lib64/ese_client.so
-vendor/lib64/ese_spi_nxp.so
 vendor/lib64/ese_spi_nxp_snxxx.so
 vendor/lib64/jcos_client.so
-vendor/lib64/libpn557_fw.so
-vendor/lib64/libpn560_fw.so
-vendor/lib64/libsn100u_fw.so
-vendor/lib64/libsn220u_fw.so
-vendor/lib64/ls_client.so
+vendor/lib64/libpn557_fw.so;FIX_SONAME
+vendor/lib64/libpn560_fw.so;FIX_SONAME
+vendor/lib64/libsn100u_fw.so;FIX_SONAME
+vendor/lib64/libsn220u_fw.so;FIX_SONAME
 vendor/lib64/ls_nq_client.so
 vendor/lib64/nfc_nci.nqx.default.hw.so
-vendor/lib64/se_extn_client.so
+vendor/lib64/se_extn_client.so;MODULE_SUFFIX=_vendor
 vendor/lib64/vendor.nxp.hardware.nxpese@1.0.so
-vendor/lib64/vendor.nxp.nxpese@1.0.so
-vendor/lib64/vendor.nxp.nxpnfc@2.0.so
 vendor/lib64/vendor.nxp.nxpnfclegacy@1.0.so
 
 # NVRAM
@@ -2563,13 +2355,10 @@ vendor/overlay/WifiResOverlay/WifiResOverlay.apk;EXTRACT_ONLY
 vendor/overlay/framework-res__auto_generated_rro_vendor.apk;EXTRACT_ONLY
 
 # Permissions
-vendor/etc/permissions/android.hardware.audio.low_latency.prebuilt.xml
 vendor/etc/permissions/android.hardware.audio.low_latency.xml
-vendor/etc/permissions/android.hardware.bluetooth_le.prebuilt.xml
 vendor/etc/permissions/android.hardware.camera.xml
 vendor/etc/permissions/android.hardware.faketouch.xml
 vendor/etc/permissions/android.hardware.fingerprint.xml
-vendor/etc/permissions/android.hardware.hardware_keystore.xml
 vendor/etc/permissions/android.hardware.keystore.app_attest_key.prebuilt.xml
 vendor/etc/permissions/android.hardware.location.gps.xml
 vendor/etc/permissions/android.hardware.microphone.xml
@@ -2579,45 +2368,28 @@ vendor/etc/permissions/android.hardware.nfc.uicc.xml
 vendor/etc/permissions/android.hardware.nfc.xml
 vendor/etc/permissions/android.hardware.opengles.aep.xml
 vendor/etc/permissions/android.hardware.se.omapi.prebuilt.xml
-vendor/etc/permissions/android.hardware.sensor.accelerometer.prebuilt.xml
-vendor/etc/permissions/android.hardware.sensor.barometer.prebuilt.xml
-vendor/etc/permissions/android.hardware.sensor.compass.prebuilt.xml
-vendor/etc/permissions/android.hardware.sensor.gyroscope.prebuilt.xml
-vendor/etc/permissions/android.hardware.sensor.hifi_sensors.prebuilt.xml
-vendor/etc/permissions/android.hardware.sensor.light.prebuilt.xml
-vendor/etc/permissions/android.hardware.sensor.proximity.prebuilt.xml
-vendor/etc/permissions/android.hardware.sensor.stepcounter.prebuilt.xml
-vendor/etc/permissions/android.hardware.sensor.stepdetector.prebuilt.xml
 vendor/etc/permissions/android.hardware.telephony.euicc.mep.xml
 vendor/etc/permissions/android.hardware.telephony.gsm.xml
-vendor/etc/permissions/android.hardware.telephony.ims.prebuilt.xml
-vendor/etc/permissions/android.hardware.telephony.ims.singlereg.prebuilt.xml
 vendor/etc/permissions/android.hardware.touchscreen.multitouch.distinct.xml
 vendor/etc/permissions/android.hardware.touchscreen.multitouch.jazzhand.xml
 vendor/etc/permissions/android.hardware.touchscreen.multitouch.xml
 vendor/etc/permissions/android.hardware.touchscreen.xml
-vendor/etc/permissions/android.hardware.usb.accessory.prebuilt.xml
 vendor/etc/permissions/android.hardware.usb.accessory.xml
 vendor/etc/permissions/android.hardware.usb.host.xml
 vendor/etc/permissions/android.hardware.vulkan.compute.xml
 vendor/etc/permissions/android.hardware.vulkan.level.xml
 vendor/etc/permissions/android.hardware.vulkan.version.xml
 vendor/etc/permissions/android.hardware.wifi.direct.xml
-vendor/etc/permissions/android.hardware.wifi.passpoint.prebuilt.xml
 vendor/etc/permissions/android.hardware.wifi.xml
-vendor/etc/permissions/android.software.device_id_attestation.prebuilt.xml
 vendor/etc/permissions/android.software.device_id_attestation.xml
-vendor/etc/permissions/android.software.ipsec_tunnels.prebuilt.xml
 vendor/etc/permissions/android.software.midi.xml
 vendor/etc/permissions/android.software.opengles.deqp.level.xml
 vendor/etc/permissions/android.software.sip.voip.xml
-vendor/etc/permissions/android.software.verified_boot.prebuilt.xml
 vendor/etc/permissions/android.software.vulkan.deqp.level.xml
 vendor/etc/permissions/com.android.nfc_extras.xml
 vendor/etc/permissions/com.mediatek.hardware.vow_dsp.xml
 vendor/etc/permissions/com.motorola.camera.extensions.xml
 vendor/etc/permissions/com.nxp.mifare.xml
-vendor/etc/permissions/handheld_core_hardware.prebuilt.xml
 vendor/etc/permissions/unavail.android.hardware.sensor.hifi_sensors.xml
 
 # Power and performance
@@ -2642,10 +2414,9 @@ vendor/etc/power_app_cfg.xml
 vendor/etc/powercontable.xml
 vendor/etc/powerscntbl.xml
 vendor/etc/task_profiles.json
-vendor/etc/vintf/manifest/mtkpower_applist-mtk-default.xml;MAKE_COPY_RULE_ONLY
-vendor/etc/vintf/manifest/power-mediatek.xml;MAKE_COPY_RULE_ONLY
+vendor/etc/vintf/manifest/mtkpower_applist-mtk-default.xml
+vendor/etc/vintf/manifest/power-mediatek.xml
 vendor/lib64/android.hardware.power-service-mediatek.so
-vendor/lib64/hw/power.default.so
 vendor/lib64/hw/vendor.mediatek.hardware.mtkpower@1.2-impl.so
 vendor/lib64/libDefaultFpsActor.so
 vendor/lib64/libNoFpsActor.so
@@ -2711,8 +2482,8 @@ vendor/etc/simlock_template.dat
 vendor/etc/smsdbvisitor.xml
 vendor/etc/special_pws_channel.xml
 vendor/etc/vendor-apns-conf.xml
-vendor/etc/vintf/manifest/manifest_clientapi.xml;MAKE_COPY_RULE_ONLY
-vendor/etc/vintf/manifest/manifest_rcs.xml;MAKE_COPY_RULE_ONLY
+vendor/etc/vintf/manifest/manifest_clientapi.xml
+vendor/etc/vintf/manifest/manifest_rcs.xml
 vendor/etc/virtual-spn-conf-by-efgid1.xml
 vendor/etc/virtual-spn-conf-by-efpnn.xml
 vendor/etc/virtual-spn-conf-by-efspn.xml
@@ -2740,8 +2511,7 @@ vendor/lib64/libmtkrilutils.so
 vendor/lib64/libratconfig.so
 vendor/lib64/librcs_interface.so
 vendor/lib64/librcs_volte_core.so
-vendor/lib64/librilfusion.so
-vendor/lib64/librilutils.so
+vendor/lib64/librilfusion.so;DISABLE_DEPS
 vendor/lib64/librsumodem.so
 vendor/lib64/libsimlock.so
 vendor/lib64/libsimmelock.so
@@ -2797,23 +2567,22 @@ vendor/etc/selinux/vendor_service_contexts
 vendor/etc/selinux/vndservice_contexts
 
 # Sensors
+vendor/bin/hw/android.hardware.sensors-service.multihal:vendor/bin/hw/android.hardware.sensors-service.multihal-mtk
+vendor/etc/init/android.hardware.sensors-service-multihal.rc:vendor/etc/init/android.hardware.sensors-service-multihal-mtk.rc
+vendor/etc/vintf/manifest/android.hardware.sensors-multihal.xml:vendor/etc/vintf/manifest/android.hardware.sensors-multihal-mtk.xml
+vendor/lib64/android.hardware.sensors@2.0-ScopedWakelock.so:vendor/lib64/android.hardware.sensors@2.0-ScopedWakelock-v33.so;FIX_SONAME
 vendor/bin/capsense_reset
-vendor/bin/hw/android.hardware.sensors-service.multihal
 vendor/bin/hw/motorola.hardware.sensorscalibrate-service
 vendor/bin/sns_mot_client
-vendor/etc/init/android.hardware.sensors-service-multihal.rc
 vendor/etc/init/motorola.hardware.sensorscalibrate.service.rc
 vendor/etc/sensors/hals.conf
-vendor/etc/vintf/manifest/android.hardware.sensors-multihal.xml;MAKE_COPY_RULE_ONLY
-vendor/etc/vintf/manifest/motorola.hardware.sensors.xml;MAKE_COPY_RULE_ONLY
+vendor/etc/vintf/manifest/motorola.hardware.sensors.xml
 vendor/lib64/hw/android.hardware.sensors@2.X-subhal-mediatek.so
-vendor/lib64/hw/sensors.dynamic_sensor_hal.so
 vendor/lib64/hw/sensors.mediatek.V2.0.so;SYMLINK=sensors.mt6835.so
 vendor/lib64/libhfmanager.so
 vendor/lib64/libhfmanagerwrapper.so
 vendor/lib64/libksensor.so
 vendor/lib64/librgbwlightsensor.so
-vendor/lib64/libsensorndkbridge.so
 vendor/lib64/motorola.hardware.sensors-V2-ndk.so
 vendor/lib64/sensors.moto.so
 
@@ -2843,7 +2612,6 @@ vendor/etc/thermal/thermal_policy_17.conf
 vendor/etc/thermal/thermal_policy_18.conf
 vendor/etc/thermal/thermal_policy_19.conf
 vendor/etc/throttle.sh
-vendor/lib64/hw/android.hardware.thermal@1.0-impl.so
 vendor/lib64/hw/android.hardware.thermal@2.0-impl.so
 vendor/lib64/hw/thermal_hal.so
 
@@ -2869,42 +2637,27 @@ vendor/usr/keylayout/uinput_nav.kl
 
 # Trustonic TEE
 vendor/bin/TBaseDeviceBinding
-vendor/bin/hw/android.hardware.gatekeeper@1.0-service
 vendor/bin/hw/android.hardware.security.keymint@2.0-service.trustonic
 vendor/bin/hw/vendor.trustonic.alps.alps_device@1.1-service
 vendor/bin/hw/vendor.trustonic.tee@1.1-service
 vendor/bin/mcDriverDaemon
-vendor/bin/rkp_factory_extraction_tool
-vendor/etc/init/android.hardware.gatekeeper@1.0-service.rc
 vendor/etc/init/android.hardware.security.keymint@2.0-service.trustonic.rc
 vendor/etc/init/tee.rc
 vendor/etc/init/trustonic.rc
 vendor/etc/init/vendor.trustonic.alps.alps_device@1.1-service.rc
 vendor/etc/init/vendor.trustonic.tee@1.1-service.rc
-vendor/etc/vintf/manifest/android.hardware.security.keymint-service.trustonic.xml;MAKE_COPY_RULE_ONLY
-vendor/etc/vintf/manifest/android.hardware.security.secureclock-service.trustonic.xml;MAKE_COPY_RULE_ONLY
-vendor/etc/vintf/manifest/android.hardware.security.sharedsecret-service.trustonic.xml;MAKE_COPY_RULE_ONLY
-vendor/lib64/hw/android.hardware.gatekeeper@1.0-impl.so
+vendor/etc/vintf/manifest/android.hardware.security.keymint-service.trustonic.xml
+vendor/etc/vintf/manifest/android.hardware.security.secureclock-service.trustonic.xml
+vendor/etc/vintf/manifest/android.hardware.security.sharedsecret-service.trustonic.xml
 vendor/lib64/hw/libMcGatekeeper.so;SYMLINK=gatekeeper.trustonic.so
 vendor/lib64/hw/libSoftGatekeeper.so;SYMLINK=gatekeeper.default.so
 vendor/lib64/libMcClient.so
 vendor/lib64/libMcRegistry.so
 vendor/lib64/libTBaseProvisioning.so
 vendor/lib64/libTEECommon.so
-vendor/lib64/lib_android_keymaster_keymint_utils.so
-vendor/lib64/libcppbor_external.so
-vendor/lib64/libcppcose_rkp.so
 vendor/lib64/libgz_gp_client.so
 vendor/lib64/libgz_uree.so
-vendor/lib64/libkeymaster_messages.so
-vendor/lib64/libkeymaster_portable.so
-vendor/lib64/libkeymint.so
-vendor/lib64/libkeystore-engine-wifi-hidl.so
-vendor/lib64/libkeystore-wifi-hidl.so
 vendor/lib64/libkmsetkey.so
-vendor/lib64/libpkip.so
-vendor/lib64/libpuresoftkeymasterdevice.so
-vendor/lib64/libsoft_attestation_cert.so
 vendor/lib64/liburee_meta_drmkeyinstall.so
 vendor/lib64/vendor.trustonic.alps.alps_device@1.0.so
 vendor/lib64/vendor.trustonic.alps.alps_device@1.1.so
@@ -2953,8 +2706,8 @@ vendor/bin/hw/android.hardware.vibrator-service.mediatek
 vendor/bin/hw/motorola.hardware.haptic-service
 vendor/etc/init/motorola.hardware.haptic-service.rc
 vendor/etc/init/vibrator-mtk-default.rc
-vendor/etc/vintf/manifest/motorola.hardware.haptic.xml;MAKE_COPY_RULE_ONLY
-vendor/etc/vintf/manifest/vibrator-mtk-default.xml;MAKE_COPY_RULE_ONLY
+vendor/etc/vintf/manifest/motorola.hardware.haptic.xml
+vendor/etc/vintf/manifest/vibrator-mtk-default.xml
 vendor/firmware/aw862x_haptic.bin
 vendor/firmware/aw862xx_haptic.bin
 vendor/firmware/aw862xx_rtp_Argo_Navis.bin
@@ -3018,33 +2771,26 @@ vendor/firmware/mot_aw86006vcmyova.prog
 vendor/firmware/tiktap_config.txt
 vendor/firmware/tiktap_params.bin
 vendor/firmware/tiktap_wave.bin
-vendor/lib64/hw/vibrator.default.so
 vendor/lib64/libaacvibrator.so
 vendor/lib64/libtiktapvibrator.so
-vendor/lib64/libvibrator.so
 vendor/lib64/motorola.hardware.haptic-V2-ndk.so
 vendor/lib64/vendor.aac.hardware.richtap.vibrator-V1-ndk.so
 vendor/lib64/vendor.awinic.hardware.tiktap.vibrator-V1-ndk.so
 
 # VINTF
-vendor/etc/vintf/manifest/manifest_IMoto_Fingerprint.xml;MAKE_COPY_RULE_ONLY
-odm/etc/vintf/manifest_dn.xml;MAKE_COPY_RULE_ONLY
-odm/etc/vintf/manifest_n.xml;MAKE_COPY_RULE_ONLY
-
-# VINTF - device manifest and matrix
-vendor/etc/vintf/compatibility_matrix.xml;MAKE_COPY_RULE_ONLY
-vendor/etc/vintf/manifest.xml;MAKE_COPY_RULE_ONLY
+vendor/etc/vintf/manifest/manifest_IMoto_Fingerprint.xml
+odm/etc/vintf/manifest_dn.xml
+odm/etc/vintf/manifest_n.xml
 
 # Wi-Fi and connectivity
+vendor/lib64/libkeystore-engine-wifi-hidl.so:vendor/lib64/libkeystore-engine-wifi-hidl-v33.so;FIX_SONAME
 vendor/bin/conninfra_loader
-vendor/bin/hostapd_cli
-vendor/bin/hs20-osu-client
 vendor/bin/hw/android.hardware.wifi@1.0-service-lazy
-vendor/bin/hw/hostapd
+vendor/bin/hw/hostapd;MODULE_SUFFIX=_vendor
 vendor/bin/hw/motorola.hardware.sarwifi-srv
 vendor/bin/hw/tetheroffloadservice
 vendor/bin/hw/vendor.mediatek.hardware.nwk_opt@1.0-service
-vendor/bin/hw/wpa_supplicant
+vendor/bin/hw/wpa_supplicant:vendor/bin/hw/wpa_supplicant_mtk
 vendor/bin/ipsec_mon
 vendor/bin/mtk_pkm_service
 vendor/bin/netdagent
@@ -3056,7 +2802,6 @@ vendor/bin/wifitest
 vendor/bin/wlan_assistant
 vendor/bin/wmt_launcher
 vendor/bin/wmt_loader
-vendor/bin/wpa_cli
 vendor/etc/init/android.hardware.wifi.supplicant-service.rc
 vendor/etc/init/android.hardware.wifi@1.0-service-lazy.rc
 vendor/etc/init/hostapd.android.rc
@@ -3070,10 +2815,10 @@ vendor/etc/init/sarwifi-default.rc
 vendor/etc/init/tetheroffloadservice.rc
 vendor/etc/init/vendor.mediatek.hardware.nwk_opt@1.0-service.rc
 vendor/etc/init/wlan_assistant.rc
-vendor/etc/vintf/manifest/android.hardware.wifi.hostapd.xml;MAKE_COPY_RULE_ONLY
-vendor/etc/vintf/manifest/android.hardware.wifi.supplicant.xml;MAKE_COPY_RULE_ONLY
-vendor/etc/vintf/manifest/android.hardware.wifi@1.0-service.xml;MAKE_COPY_RULE_ONLY
-vendor/etc/vintf/manifest/sarwifi-default.xml;MAKE_COPY_RULE_ONLY
+vendor/etc/vintf/manifest/android.hardware.wifi.hostapd.xml:vendor/etc/vintf/manifest/android.hardware.wifi.hostapd-mtk.xml
+vendor/etc/vintf/manifest/android.hardware.wifi.supplicant.xml:vendor/etc/vintf/manifest/android.hardware.wifi.supplicant-mtk.xml
+vendor/etc/vintf/manifest/android.hardware.wifi@1.0-service.xml
+vendor/etc/vintf/manifest/sarwifi-default.xml
 vendor/etc/wifi/p2p_supplicant_overlay.conf
 vendor/etc/wifi/wpa_supplicant.conf
 vendor/etc/wifi/wpa_supplicant_overlay.conf
@@ -3089,15 +2834,14 @@ vendor/lib64/libmtknetcap.so
 vendor/lib64/libmtknetutils.so
 vendor/lib64/libnetconfig_vendor.so
 vendor/lib64/libnwk_opt_halwrap_vendor.so
-vendor/lib64/libpcap.so
+vendor/lib64/libpcap.so:vendor/lib64/libpcap-v33.so
 vendor/lib64/libpkm.so
 vendor/lib64/libwapi.so
-vendor/lib64/libwifi-hal.so
+vendor/lib64/libwifi-hal.so:vendor/lib64/libwifi-hal-mtk.so
 vendor/lib64/libwifical.so
 vendor/lib64/libwifinvram.so
 vendor/lib64/libwifinvramdata.so
 vendor/lib64/libwifitest.so
-vendor/lib64/libwpa_client.so
 vendor/lib64/libwpfa.so
 vendor/lib64/motorola.hardware.sarwifi-V1-ndk.so
 vendor/lib64/nwk_opt_imp.so
@@ -3113,8 +2857,6 @@ vendor/bin/kpreadwrite
 vendor/bin/mtk_plpath_utils_ota
 vendor/bin/mtkconverter
 vendor/bin/uart_launcher
-vendor/bin/vndservice
-vendor/bin/vndservicemanager
 vendor/etc/SwadCalib.bin
 vendor/etc/SwadParamList.txt
 vendor/etc/command.csv
@@ -3123,20 +2865,12 @@ vendor/etc/partition_permission.sh
 vendor/etc/public.libraries.txt
 vendor/etc/vhw.xml
 vendor/firmware/remoteproc_scp
-vendor/lib64/framework-permission-aidl-cpp.so
-vendor/lib64/hw/android.hardware.renderscript@1.0-impl.so
 vendor/lib64/libSQLiteModule_VER_ALL.so
 vendor/lib64/libalps.so
-vendor/lib64/libbinderdebug.so
 vendor/lib64/libdecrypt.so
-vendor/lib64/libeffectsconfig.so
 vendor/lib64/libforkexecwrap.so
-vendor/lib64/libformatter.so
-vendor/lib64/libhidltransport.so
-vendor/lib64/libhidparser.so
-vendor/lib64/libhwbinder.so
+vendor/lib64/libformatter.so;MODULE_SUFFIX=_vendor
 vendor/lib64/libiqi_bridge.so
-vendor/lib64/libmemunreachable.so
 vendor/lib64/libmtkconfig.so
 vendor/lib64/libmtkconfigutils.so
 vendor/lib64/libmtkcutils.so
@@ -3145,12 +2879,5 @@ vendor/lib64/libmtkproperty.so
 vendor/lib64/libmtksysutils.so
 vendor/lib64/libmtktinyxml.so
 vendor/lib64/libmtkutils.so
-vendor/lib64/libprotobuf-cpp-full-3.9.1.so
-vendor/lib64/libprotobuf-cpp-lite-3.9.1.so
 vendor/lib64/librpc.so
-vendor/lib64/libshmemcompat.so
-vendor/lib64/libshmemutil.so
-vendor/lib64/libsparse.so
-vendor/lib64/libsuspend.so
-vendor/lib64/shared-file-region-aidl-cpp.so
 vendor/ro.prop

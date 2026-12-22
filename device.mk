@@ -31,6 +31,14 @@ PRODUCT_ODM_PROPERTIES += \
 # hangs at the Moto logo (init waits on vdc checkpoint needsCheckpoint).
 PRODUCT_EXTRA_VNDK_VERSIONS := 33
 
+# Device IDs the TEE knows, as in the stock vendor properties. Without them apps
+# ask KeyMint to attest our own names and get CANNOT_ATTEST_IDS. The model is
+# set by init.mmi.rc.
+PRODUCT_BRAND_FOR_ATTESTATION := motorola
+PRODUCT_DEVICE_FOR_ATTESTATION := vegas
+PRODUCT_MANUFACTURER_FOR_ATTESTATION := motorola
+PRODUCT_NAME_FOR_ATTESTATION := vegas_og_vext
+
 # Properties the build adds to vendor that stock doesn't have. init.mmi.rc sets
 # ro.carrier from the bootloader, which fails if it already has a value.
 PRODUCT_VENDOR_PROPERTY_BLACKLIST += \
@@ -66,6 +74,68 @@ PRODUCT_PACKAGES += \
 # Recovery pixel format, as on stock
 PRODUCT_VENDOR_PROPERTIES += \
     ro.minui.pixel_format=BGRA_8888
+
+# HALs and vendor libraries built from AOSP, as on stock
+PRODUCT_PACKAGES += \
+    android.hardware.audio.effect@7.0-impl \
+    android.hardware.boot@1.2-service \
+    android.hardware.cas@1.2-service-lazy \
+    android.hardware.drm-service.clearkey \
+    android.hardware.gatekeeper@1.0-impl \
+    android.hardware.gatekeeper@1.0-service \
+    android.hardware.health-service.example \
+    android.hardware.renderscript@1.0-impl \
+    android.hardware.soundtrigger@2.3-impl \
+    android.hardware.thermal@1.0-impl \
+    audio.r_submix.default \
+    audio.usb.default \
+    libaudiopreprocessing \
+    libkeystore-wifi-hidl \
+    sensors.dynamic_sensor_hal \
+    vndservice \
+    vndservicemanager
+
+# Drops vendor modules of the base product that the device must not have, see
+# vendor_overrides/Android.bp
+PRODUCT_PACKAGES += \
+    vegas26_vendor_overrides
+
+# Used by blobs that mix interface versions, which the build doesn't allow in
+# dependencies (DISABLE_DEPS in proprietary-files.txt)
+PRODUCT_PACKAGES += \
+    android.hardware.audio.common-V1-ndk.vendor \
+    android.hardware.bluetooth.audio-V2-ndk.vendor \
+    android.hardware.radio@1.2.vendor \
+    android.hardware.radio.config-V2-ndk.vendor \
+    android.hardware.radio.data-V1-ndk.vendor \
+    android.hardware.radio.messaging-V1-ndk.vendor \
+    android.hardware.radio.modem-V1-ndk.vendor \
+    android.hardware.radio.network-V1-ndk.vendor \
+    android.hardware.radio.sim-V2-ndk.vendor \
+    android.hardware.radio.voice-V1-ndk.vendor
+
+# Features declared by the vendor partition
+PRODUCT_PACKAGES += \
+    android.hardware.audio.low_latency.prebuilt.xml \
+    android.hardware.bluetooth_le.prebuilt.xml \
+    android.hardware.hardware_keystore_V2.xml \
+    android.hardware.sensor.accelerometer.prebuilt.xml \
+    android.hardware.sensor.barometer.prebuilt.xml \
+    android.hardware.sensor.compass.prebuilt.xml \
+    android.hardware.sensor.gyroscope.prebuilt.xml \
+    android.hardware.sensor.hifi_sensors.prebuilt.xml \
+    android.hardware.sensor.light.prebuilt.xml \
+    android.hardware.sensor.proximity.prebuilt.xml \
+    android.hardware.sensor.stepcounter.prebuilt.xml \
+    android.hardware.sensor.stepdetector.prebuilt.xml \
+    android.hardware.telephony.ims.prebuilt.xml \
+    android.hardware.telephony.ims.singlereg.prebuilt.xml \
+    android.hardware.usb.accessory.prebuilt.xml \
+    android.hardware.wifi.passpoint.prebuilt.xml \
+    android.software.device_id_attestation.prebuilt.xml \
+    android.software.ipsec_tunnels.prebuilt.xml \
+    android.software.verified_boot.prebuilt.xml \
+    handheld_core_hardware.prebuilt.xml
 
 # Overlays. Stock keeps these in product, which is replaced. The overlays in
 # the stock vendor (brightness curve etc.) still apply.

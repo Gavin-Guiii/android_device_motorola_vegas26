@@ -50,14 +50,13 @@ BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := erofs
 BOARD_VENDOR_DLKMIMAGE_FILE_SYSTEM_TYPE := erofs
 BOARD_SYSTEM_DLKMIMAGE_FILE_SYSTEM_TYPE := erofs
 
-# The vendor blobs are copied as they are, not built as Soong modules (see
-# extract-files.py)
-BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
-# About 240 of them have the same path as an AOSP module (HAL interfaces,
-# default HALs, ...). The rules of PRODUCT_COPY_FILES come last and win, so the
-# stock file is used. TODO: use the AOSP module where possible and drop this.
+# The stock SELinux policy files replace the generated ones. TODO: build the
+# vendor policy from source and drop this.
 BUILD_BROKEN_DUP_RULES := true
-BUILD_BROKEN_VINTF_PRODUCT_COPY_FILES := true
+
+# VINTF. The vendor repo has the fragments of the stock services.
+DEVICE_MANIFEST_FILE := $(DEVICE_PATH)/manifest.xml
+DEVICE_MATRIX_FILE := $(DEVICE_PATH)/compatibility_matrix.xml
 
 # Patch level of the stock vendor. Don't change it: KeyMint binds the keys to
 # it, and with another value /data may no longer decrypt, also after going back

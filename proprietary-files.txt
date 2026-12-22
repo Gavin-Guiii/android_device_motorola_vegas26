@@ -1,4 +1,7 @@
 # Unpinned blobs from the stock firmware, W1WEOS36.48-22-3-3-4-7
+#
+# Init scripts with a leading "-" name HIDL interfaces the build doesn't know,
+# which PRODUCT_COPY_FILES rejects. They are installed as modules instead.
 
 # Product - Moto camera
 product/etc/permissions/com.motorola.camera5.vegas.xml
@@ -125,6 +128,32 @@ vendor/lib64/android.media.audio.common.types-V1-cpp.so
 vendor/lib64/android.system.keystore2-V1-ndk.so
 vendor/lib64/android.system.wifi.keystore@1.0.so
 
+# AOSP base files of the vendor partition. Used instead of the Android 17 ones,
+# which need Android 17 libraries (see extra/Android.bp in the vendor repo)
+vendor/bin/awk
+vendor/bin/boringssl_self_test64
+vendor/bin/dumpsys
+vendor/bin/logwrapper
+vendor/bin/sh
+vendor/bin/toolbox
+vendor/bin/toybox_vendor
+vendor/etc/init/boringssl_self_test.rc
+vendor/etc/mkshrc
+vendor/lib64/hw/gralloc.default.so
+vendor/lib64/libeffects.so
+vendor/lib64/libreference-ril.so
+vendor/lib64/libril.so
+vendor/lib64/mediacas/libclearkeycasplugin.so
+vendor/lib64/mediadrm/libdrmclearkeyplugin.so
+vendor/lib64/soundfx/libbundlewrapper.so
+vendor/lib64/soundfx/libdownmix.so
+vendor/lib64/soundfx/libdynproc.so
+vendor/lib64/soundfx/libeffectproxy.so
+vendor/lib64/soundfx/libhapticgenerator.so
+vendor/lib64/soundfx/libldnhncr.so
+vendor/lib64/soundfx/libreverbwrapper.so
+vendor/lib64/soundfx/libvisualizer.so
+
 # Audio
 vendor/bin/audiocmdservice_atci
 vendor/bin/aw883xx_cali
@@ -157,7 +186,7 @@ vendor/etc/media_codecs_google_audio.xml
 vendor/etc/r_submix_audio_policy_configuration.xml
 vendor/etc/usb_audio_accessory_only_policy_configuration.xml
 vendor/etc/usb_audio_policy_configuration.xml
-vendor/etc/vintf/manifest/bluetooth_audio.xml;EXTRACT_ONLY
+vendor/etc/vintf/manifest/bluetooth_audio.xml;MAKE_COPY_RULE_ONLY
 vendor/firmware/aw883xx_acf.bin
 vendor/lib/libawinic_mtk_aurisys.so
 vendor/lib64/android.hardware.audio.common-util.so
@@ -374,7 +403,7 @@ vendor/etc/init/android.hardware.bluetooth@1.1-service-mediatek.rc
 vendor/etc/init/init.bt_drv.rc
 vendor/etc/init/init.fmradio_drv.rc
 vendor/etc/init/motorola.hardware.mtk.fm.service.rc
-vendor/etc/vintf/manifest/motorola.hardware.mtk.fm.service.xml;EXTRACT_ONLY
+vendor/etc/vintf/manifest/motorola.hardware.mtk.fm.service.xml;MAKE_COPY_RULE_ONLY
 vendor/firmware/BT_FW.cfg
 vendor/firmware/fm_cust.cfg
 vendor/firmware/mt6627_fm_v1_coeff.bin
@@ -444,8 +473,8 @@ vendor/etc/tetras/portrait_repair_composite.model
 vendor/etc/tetras/super_resolution/sr_models.bin
 vendor/etc/tp_mfnr/IQParam.bin
 vendor/etc/tp_sfnr/IQParam.bin
-vendor/etc/vintf/manifest/manifest_cameraproviderhidl.xml;EXTRACT_ONLY
-vendor/etc/vintf/manifest/motorola.hardware.camera.imgtuner.aidl.xml;EXTRACT_ONLY
+vendor/etc/vintf/manifest/manifest_cameraproviderhidl.xml;MAKE_COPY_RULE_ONLY
+vendor/etc/vintf/manifest/motorola.hardware.camera.imgtuner.aidl.xml;MAKE_COPY_RULE_ONLY
 vendor/framework/com.motorola.camera.extensions.jar
 vendor/lib/libaualgo_azp_component.so
 vendor/lib/libext_tflite_c.so
@@ -1035,11 +1064,11 @@ vendor/etc/cust_color_3.xml
 vendor/etc/cust_color_4.xml
 vendor/etc/init/com.motorola.hardware.display.panel-service.rc
 vendor/etc/init/com.motorola.hardware.display.touch-service.rc
-vendor/etc/init/vendor.mediatek.hardware.mms@1.7-service.rc
+-vendor/etc/init/vendor.mediatek.hardware.mms@1.7-service.rc
 vendor/etc/init/vendor.mediatek.hardware.pq_aidl-service.rc
-vendor/etc/vintf/manifest/com.motorola.hardware.display.panel-service.xml;EXTRACT_ONLY
-vendor/etc/vintf/manifest/com.motorola.hardware.display.touch.xml;EXTRACT_ONLY
-vendor/etc/vintf/manifest/manifest_hwcomposer.xml;EXTRACT_ONLY
+vendor/etc/vintf/manifest/com.motorola.hardware.display.panel-service.xml;MAKE_COPY_RULE_ONLY
+vendor/etc/vintf/manifest/com.motorola.hardware.display.touch.xml;MAKE_COPY_RULE_ONLY
+vendor/etc/vintf/manifest/manifest_hwcomposer.xml;MAKE_COPY_RULE_ONLY
 vendor/etc/wfd_source_capability.csv
 vendor/lib64/com.motorola.hardware.display.panel-V1-ndk.so
 vendor/lib64/com.motorola.hardware.display.panel@1.0.so
@@ -1109,7 +1138,7 @@ vendor/etc/dolby/dax-moto_3.xml
 vendor/etc/init/dms-service.rc
 vendor/etc/init/vendor.dolby.media.c2@1.0-service.rc
 vendor/etc/media_codecs_dolby_audio.xml
-vendor/etc/vintf/manifest/dms-service.xml;EXTRACT_ONLY
+vendor/etc/vintf/manifest/dms-service.xml;MAKE_COPY_RULE_ONLY
 vendor/lib64/libcodec2_soft_ac4dec.so
 vendor/lib64/libcodec2_soft_ddpdec.so
 vendor/lib64/libcodec2_store_dolby.so
@@ -1134,9 +1163,9 @@ vendor/etc/init/android.hardware.cas@1.2-service-lazy.rc
 vendor/etc/init/android.hardware.drm-service.clearkey.rc
 vendor/etc/init/android.hardware.drm-service.widevine.rc
 vendor/etc/init/vendor.tesiai.hardware.hdcpconnection@1.0-service.rc
-vendor/etc/vintf/manifest/android.hardware.cas@1.2-service-lazy.xml;EXTRACT_ONLY
-vendor/etc/vintf/manifest/android.hardware.drm-service.clearkey.xml;EXTRACT_ONLY
-vendor/etc/vintf/manifest/manifest_android.hardware.drm-service.widevine.xml;EXTRACT_ONLY
+vendor/etc/vintf/manifest/android.hardware.cas@1.2-service-lazy.xml;MAKE_COPY_RULE_ONLY
+vendor/etc/vintf/manifest/android.hardware.drm-service.clearkey.xml;MAKE_COPY_RULE_ONLY
+vendor/etc/vintf/manifest/manifest_android.hardware.drm-service.widevine.xml;MAKE_COPY_RULE_ONLY
 vendor/etc/wfd.hdcp.bin
 vendor/lib64/hw/vendor.tesiai.hardware.hdcpconnection@1.0-impl.so
 vendor/lib64/libDxHdcp.so
@@ -1156,7 +1185,7 @@ vendor/etc/init/android.hardware.biometrics.face-service.face.rc
 vendor/etc/init/android.hardware.biometrics.fingerprint@2.1-goodixservice.rc
 vendor/etc/init/android.hardware.biometrics.fingerprint@2.1-service-fpc2.rc
 vendor/etc/init/init.gf_ident.rc
-vendor/etc/vintf/manifest/face-default_2.xml;EXTRACT_ONLY
+vendor/etc/vintf/manifest/face-default_2.xml;MAKE_COPY_RULE_ONLY
 vendor/framework/com.fingerprints.extension.jar
 vendor/lib64/com.fingerprints.extension@1.0.so
 vendor/lib64/com.motorola.hardware.biometric.fingerprint@1.0.so
@@ -1223,10 +1252,10 @@ vendor/etc/init/lbs_hidl_service.rc
 vendor/etc/init/mtk_agpsd_p.rc
 vendor/etc/init/mtkgnss-batching.rc
 vendor/etc/slp_conf
-vendor/etc/vintf/manifest/gnss-default.xml;EXTRACT_ONLY
-vendor/etc/vintf/manifest/gnss@2.1-service-mediatek.xml;EXTRACT_ONLY
-vendor/etc/vintf/manifest/lbs_hidl_service@1.0.xml;EXTRACT_ONLY
-vendor/etc/vintf/manifest/mtkgnss-batching.xml;EXTRACT_ONLY
+vendor/etc/vintf/manifest/gnss-default.xml;MAKE_COPY_RULE_ONLY
+vendor/etc/vintf/manifest/gnss@2.1-service-mediatek.xml;MAKE_COPY_RULE_ONLY
+vendor/etc/vintf/manifest/lbs_hidl_service@1.0.xml;MAKE_COPY_RULE_ONLY
+vendor/etc/vintf/manifest/mtkgnss-batching.xml;MAKE_COPY_RULE_ONLY
 vendor/lib64/hw/android.hardware.gnss-impl-mediatek.so
 vendor/lib64/hw/android.hardware.gnss@2.1-impl-mediatek.so
 vendor/lib64/hw/gps.default.so
@@ -1234,7 +1263,8 @@ vendor/lib64/hw/mtkflp.default.so
 vendor/lib64/hw/mtkgeofence.default.so
 vendor/lib64/lbs_hidl_service-impl.so
 vendor/lib64/libviagpsrpc.so
-vendor/lib64/mt6835/libmnl.so;SYMLINK=vendor/lib64/libmnl.so
+vendor/lib64/mt6835/libmnl.so
+vendor/lib64/mt6835/libmnl.so:vendor/lib64/libmnl.so
 vendor/lib64/vendor.mediatek.hardware.gnss.batching-V1-ndk.so
 vendor/lib64/vendor.mediatek.hardware.lbs@1.0.so
 
@@ -1427,7 +1457,7 @@ vendor/etc/init/android.hardware.graphics.composer@2.4-service.rc
 vendor/etc/init/android.hardware.graphics.composer@3.1-service.rc
 vendor/etc/init/memtrack-mediatek.rc
 vendor/etc/mali_platform.config
-vendor/etc/vintf/manifest/memtrack-mediatek.xml;EXTRACT_ONLY
+vendor/etc/vintf/manifest/memtrack-mediatek.xml;MAKE_COPY_RULE_ONLY
 vendor/firmware/valhall-1691526.wa
 vendor/lib/egl/egl.cfg
 vendor/lib64/egl/libGLES_meow.so
@@ -1474,13 +1504,13 @@ vendor/etc/init/android.hardware.usb-aidl-service.mediatek.rc
 vendor/etc/init/android.hardware.usb.gadget-service.mediatek.rc
 vendor/etc/init/fuelgauged_init.rc
 vendor/etc/init/motorola.hardware.health.service.rc
-vendor/etc/init/motorola.hardware.health.storage@1.0-service.rc
+-vendor/etc/init/motorola.hardware.health.storage@1.0-service.rc
 vendor/etc/init/motorola.hardware.wireless.wlc-service.rc
-vendor/etc/vintf/manifest/android.hardware.health-service.example.xml;EXTRACT_ONLY
-vendor/etc/vintf/manifest/android.hardware.usb-aidl-service.mediatek.xml;EXTRACT_ONLY
-vendor/etc/vintf/manifest/android.hardware.usb.gadget-service.mediatek.xml;EXTRACT_ONLY
-vendor/etc/vintf/manifest/motorola.hardware.health.service.xml;EXTRACT_ONLY
-vendor/etc/vintf/manifest/motorola.hardware.wireless.wlc.xml;EXTRACT_ONLY
+vendor/etc/vintf/manifest/android.hardware.health-service.example.xml;MAKE_COPY_RULE_ONLY
+vendor/etc/vintf/manifest/android.hardware.usb-aidl-service.mediatek.xml;MAKE_COPY_RULE_ONLY
+vendor/etc/vintf/manifest/android.hardware.usb.gadget-service.mediatek.xml;MAKE_COPY_RULE_ONLY
+vendor/etc/vintf/manifest/motorola.hardware.health.service.xml;MAKE_COPY_RULE_ONLY
+vendor/etc/vintf/manifest/motorola.hardware.wireless.wlc.xml;MAKE_COPY_RULE_ONLY
 vendor/firmware/cps4038.bin
 vendor/lib64/libfgauge_gm30.so
 vendor/lib64/motorola.hardware.health.aidl-V1-ndk.so
@@ -1543,21 +1573,21 @@ vendor/etc/init/hw/multi_init.rc
 vendor/etc/init/init.alpslegacy.rc
 vendor/etc/init/vndservicemanager.rc
 vendor/etc/ueventd.rc
-vendor/etc/vintf/manifest/android.hardware.boot@1.2.xml;EXTRACT_ONLY
+vendor/etc/vintf/manifest/android.hardware.boot@1.2.xml;MAKE_COPY_RULE_ONLY
 vendor/lib64/android.hardware.boot@1.2.so
 vendor/lib64/hw/android.hardware.boot@1.0-impl-1.2-mtkimpl.so
 
 # Lights
 vendor/bin/hw/android.hardware.lights-service.mediatek
 vendor/etc/init/lights-mtk-default.rc
-vendor/etc/vintf/manifest/lights-mtk-default.xml;EXTRACT_ONLY
+vendor/etc/vintf/manifest/lights-mtk-default.xml;MAKE_COPY_RULE_ONLY
 
 # Media codecs
 vendor/bin/hw/android.hardware.media.c2@1.2-mediatek-64b
 vendor/bin/hw/vendor.mediatek.hardware.mmagent@1.1-service
 vendor/etc/VideoLog_dynamic.xml
 vendor/etc/init/android.hardware.media.c2@1.2-mediatek-64b.rc
-vendor/etc/init/vendor.mediatek.hardware.mmagent@1.1-service.rc
+-vendor/etc/init/vendor.mediatek.hardware.mmagent@1.1-service.rc
 vendor/etc/media_codecs.xml
 vendor/etc/media_codecs_c2.xml
 vendor/etc/media_codecs_performance.xml
@@ -1569,7 +1599,7 @@ vendor/etc/seccomp_policy/android.hardware.media.c2@1.2-mediatek-seccomp-policy
 vendor/etc/seccomp_policy/mediacodec.policy
 vendor/etc/seccomp_policy/mediaextractor.policy
 vendor/etc/seccomp_policy/mediaswcodec.policy
-vendor/etc/vintf/manifest/manifest_media_c2_V1_1_atom_only.xml;EXTRACT_ONLY
+vendor/etc/vintf/manifest/manifest_media_c2_V1_1_atom_only.xml;MAKE_COPY_RULE_ONLY
 vendor/lib64/libasyncio.so
 vendor/lib64/libavservices_minijail.so
 vendor/lib64/libcodec2_hidl@1.0.so
@@ -2374,6 +2404,7 @@ vendor/bin/hw/motorola.hardware.input@1.1-service
 vendor/bin/mbm_spy
 vendor/bin/mot_attest_check
 vendor/bin/mot_tcmd
+vendor/bin/motobox:vendor/bin/test
 vendor/bin/motobox;SYMLINK=bootloaderlog,expat,fdrcontrol,fotacontrol,getconfig,masterclear,poweroffcontrol,ptf,setconfig,ufsgetsn
 vendor/bin/tcmdhelp
 vendor/bin/utag_spy
@@ -2387,8 +2418,8 @@ vendor/etc/motorola/12m/tcmd_leds.cfg
 vendor/etc/motorola/tcmd/cid_template.dat
 vendor/etc/motorola/tcmd/cid_template.locked
 vendor/etc/motorola/tcmd/cid_template.unlocked
-vendor/etc/vintf/manifest/fdrcontrol_1.2_manifest.xml;EXTRACT_ONLY
-vendor/etc/vintf/manifest/motorola.hardware.input@1.1-service.xml;EXTRACT_ONLY
+vendor/etc/vintf/manifest/fdrcontrol_1.2_manifest.xml;MAKE_COPY_RULE_ONLY
+vendor/etc/vintf/manifest/motorola.hardware.input@1.1-service.xml;MAKE_COPY_RULE_ONLY
 vendor/lib64/libmotohid.so
 vendor/lib64/liboem_specific.so
 vendor/lib64/motorola.hardware.fdrcontrol@1.0.so
@@ -2405,7 +2436,7 @@ vendor/etc/armnn_app.config
 vendor/etc/attest_model_list.txt
 vendor/etc/init/android.hardware.neuralnetworks-shim-service-mtk.rc
 vendor/etc/nnapi_powerhal.json
-vendor/etc/vintf/manifest/android.hardware.neuralnetworks-shim-service-mtk.xml;EXTRACT_ONLY
+vendor/etc/vintf/manifest/android.hardware.neuralnetworks-shim-service-mtk.xml;MAKE_COPY_RULE_ONLY
 vendor/etc/xgf.cfg
 vendor/lib64/APUWareApusysAidlServer.so
 vendor/lib64/APUWareUtilsServer.so
@@ -2611,8 +2642,8 @@ vendor/etc/power_app_cfg.xml
 vendor/etc/powercontable.xml
 vendor/etc/powerscntbl.xml
 vendor/etc/task_profiles.json
-vendor/etc/vintf/manifest/mtkpower_applist-mtk-default.xml;EXTRACT_ONLY
-vendor/etc/vintf/manifest/power-mediatek.xml;EXTRACT_ONLY
+vendor/etc/vintf/manifest/mtkpower_applist-mtk-default.xml;MAKE_COPY_RULE_ONLY
+vendor/etc/vintf/manifest/power-mediatek.xml;MAKE_COPY_RULE_ONLY
 vendor/lib64/android.hardware.power-service-mediatek.so
 vendor/lib64/hw/power.default.so
 vendor/lib64/hw/vendor.mediatek.hardware.mtkpower@1.2-impl.so
@@ -2663,8 +2694,8 @@ vendor/etc/ecc_list_OP18.xml
 vendor/etc/ecc_list_OP20.xml
 vendor/etc/ecc_list_OP236.xml
 vendor/etc/ecc_list_preference.xml
-vendor/etc/init/atcid.rc
-vendor/etc/init/dmc_core.rc
+-vendor/etc/init/atcid.rc
+-vendor/etc/init/dmc_core.rc
 vendor/etc/init/init.bip_ap.rc
 vendor/etc/init/init.cccimdinit.rc
 vendor/etc/init/init.cccirpcd.rc
@@ -2680,8 +2711,8 @@ vendor/etc/simlock_template.dat
 vendor/etc/smsdbvisitor.xml
 vendor/etc/special_pws_channel.xml
 vendor/etc/vendor-apns-conf.xml
-vendor/etc/vintf/manifest/manifest_clientapi.xml;EXTRACT_ONLY
-vendor/etc/vintf/manifest/manifest_rcs.xml;EXTRACT_ONLY
+vendor/etc/vintf/manifest/manifest_clientapi.xml;MAKE_COPY_RULE_ONLY
+vendor/etc/vintf/manifest/manifest_rcs.xml;MAKE_COPY_RULE_ONLY
 vendor/etc/virtual-spn-conf-by-efgid1.xml
 vendor/etc/virtual-spn-conf-by-efpnn.xml
 vendor/etc/virtual-spn-conf-by-efspn.xml
@@ -2748,6 +2779,23 @@ vendor/lib64/vendor.mediatek.hardware.mtkradioex.voice-V1-ndk.so
 vendor/lib64/vendor.mediatek.hardware.rcs@2.0.so
 vendor/lib64/vendor.mediatek.hardware.videotelephony@1.0.so;MODULE_SUFFIX=_vendor
 
+# SELinux policy
+vendor/etc/selinux/plat_pub_versioned.cil
+vendor/etc/selinux/plat_sepolicy_vers.txt
+vendor/etc/selinux/precompiled_sepolicy
+vendor/etc/selinux/precompiled_sepolicy.plat_sepolicy_and_mapping.sha256
+vendor/etc/selinux/precompiled_sepolicy.product_sepolicy_and_mapping.sha256
+vendor/etc/selinux/precompiled_sepolicy.system_ext_sepolicy_and_mapping.sha256
+vendor/etc/selinux/selinux_denial_metadata
+vendor/etc/selinux/vendor_file_contexts
+vendor/etc/selinux/vendor_hwservice_contexts
+vendor/etc/selinux/vendor_mac_permissions.xml
+vendor/etc/selinux/vendor_property_contexts
+vendor/etc/selinux/vendor_seapp_contexts
+vendor/etc/selinux/vendor_sepolicy.cil
+vendor/etc/selinux/vendor_service_contexts
+vendor/etc/selinux/vndservice_contexts
+
 # Sensors
 vendor/bin/capsense_reset
 vendor/bin/hw/android.hardware.sensors-service.multihal
@@ -2756,8 +2804,8 @@ vendor/bin/sns_mot_client
 vendor/etc/init/android.hardware.sensors-service-multihal.rc
 vendor/etc/init/motorola.hardware.sensorscalibrate.service.rc
 vendor/etc/sensors/hals.conf
-vendor/etc/vintf/manifest/android.hardware.sensors-multihal.xml;EXTRACT_ONLY
-vendor/etc/vintf/manifest/motorola.hardware.sensors.xml;EXTRACT_ONLY
+vendor/etc/vintf/manifest/android.hardware.sensors-multihal.xml;MAKE_COPY_RULE_ONLY
+vendor/etc/vintf/manifest/motorola.hardware.sensors.xml;MAKE_COPY_RULE_ONLY
 vendor/lib64/hw/android.hardware.sensors@2.X-subhal-mediatek.so
 vendor/lib64/hw/sensors.dynamic_sensor_hal.so
 vendor/lib64/hw/sensors.mediatek.V2.0.so;SYMLINK=sensors.mt6835.so
@@ -2833,9 +2881,9 @@ vendor/etc/init/tee.rc
 vendor/etc/init/trustonic.rc
 vendor/etc/init/vendor.trustonic.alps.alps_device@1.1-service.rc
 vendor/etc/init/vendor.trustonic.tee@1.1-service.rc
-vendor/etc/vintf/manifest/android.hardware.security.keymint-service.trustonic.xml;EXTRACT_ONLY
-vendor/etc/vintf/manifest/android.hardware.security.secureclock-service.trustonic.xml;EXTRACT_ONLY
-vendor/etc/vintf/manifest/android.hardware.security.sharedsecret-service.trustonic.xml;EXTRACT_ONLY
+vendor/etc/vintf/manifest/android.hardware.security.keymint-service.trustonic.xml;MAKE_COPY_RULE_ONLY
+vendor/etc/vintf/manifest/android.hardware.security.secureclock-service.trustonic.xml;MAKE_COPY_RULE_ONLY
+vendor/etc/vintf/manifest/android.hardware.security.sharedsecret-service.trustonic.xml;MAKE_COPY_RULE_ONLY
 vendor/lib64/hw/android.hardware.gatekeeper@1.0-impl.so
 vendor/lib64/hw/libMcGatekeeper.so;SYMLINK=gatekeeper.trustonic.so
 vendor/lib64/hw/libSoftGatekeeper.so;SYMLINK=gatekeeper.default.so
@@ -2905,8 +2953,8 @@ vendor/bin/hw/android.hardware.vibrator-service.mediatek
 vendor/bin/hw/motorola.hardware.haptic-service
 vendor/etc/init/motorola.hardware.haptic-service.rc
 vendor/etc/init/vibrator-mtk-default.rc
-vendor/etc/vintf/manifest/motorola.hardware.haptic.xml;EXTRACT_ONLY
-vendor/etc/vintf/manifest/vibrator-mtk-default.xml;EXTRACT_ONLY
+vendor/etc/vintf/manifest/motorola.hardware.haptic.xml;MAKE_COPY_RULE_ONLY
+vendor/etc/vintf/manifest/vibrator-mtk-default.xml;MAKE_COPY_RULE_ONLY
 vendor/firmware/aw862x_haptic.bin
 vendor/firmware/aw862xx_haptic.bin
 vendor/firmware/aw862xx_rtp_Argo_Navis.bin
@@ -2979,9 +3027,13 @@ vendor/lib64/vendor.aac.hardware.richtap.vibrator-V1-ndk.so
 vendor/lib64/vendor.awinic.hardware.tiktap.vibrator-V1-ndk.so
 
 # VINTF
-vendor/etc/vintf/manifest/manifest_IMoto_Fingerprint.xml;EXTRACT_ONLY
-odm/etc/vintf/manifest_dn.xml;EXTRACT_ONLY
-odm/etc/vintf/manifest_n.xml;EXTRACT_ONLY
+vendor/etc/vintf/manifest/manifest_IMoto_Fingerprint.xml;MAKE_COPY_RULE_ONLY
+odm/etc/vintf/manifest_dn.xml;MAKE_COPY_RULE_ONLY
+odm/etc/vintf/manifest_n.xml;MAKE_COPY_RULE_ONLY
+
+# VINTF - device manifest and matrix
+vendor/etc/vintf/compatibility_matrix.xml;MAKE_COPY_RULE_ONLY
+vendor/etc/vintf/manifest.xml;MAKE_COPY_RULE_ONLY
 
 # Wi-Fi and connectivity
 vendor/bin/conninfra_loader
@@ -3018,10 +3070,10 @@ vendor/etc/init/sarwifi-default.rc
 vendor/etc/init/tetheroffloadservice.rc
 vendor/etc/init/vendor.mediatek.hardware.nwk_opt@1.0-service.rc
 vendor/etc/init/wlan_assistant.rc
-vendor/etc/vintf/manifest/android.hardware.wifi.hostapd.xml;EXTRACT_ONLY
-vendor/etc/vintf/manifest/android.hardware.wifi.supplicant.xml;EXTRACT_ONLY
-vendor/etc/vintf/manifest/android.hardware.wifi@1.0-service.xml;EXTRACT_ONLY
-vendor/etc/vintf/manifest/sarwifi-default.xml;EXTRACT_ONLY
+vendor/etc/vintf/manifest/android.hardware.wifi.hostapd.xml;MAKE_COPY_RULE_ONLY
+vendor/etc/vintf/manifest/android.hardware.wifi.supplicant.xml;MAKE_COPY_RULE_ONLY
+vendor/etc/vintf/manifest/android.hardware.wifi@1.0-service.xml;MAKE_COPY_RULE_ONLY
+vendor/etc/vintf/manifest/sarwifi-default.xml;MAKE_COPY_RULE_ONLY
 vendor/etc/wifi/p2p_supplicant_overlay.conf
 vendor/etc/wifi/wpa_supplicant.conf
 vendor/etc/wifi/wpa_supplicant_overlay.conf

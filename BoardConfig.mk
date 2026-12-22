@@ -57,6 +57,18 @@ BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
 # default HALs, ...). The rules of PRODUCT_COPY_FILES come last and win, so the
 # stock file is used. TODO: use the AOSP module where possible and drop this.
 BUILD_BROKEN_DUP_RULES := true
+BUILD_BROKEN_VINTF_PRODUCT_COPY_FILES := true
+
+# Patch level of the stock vendor. Don't change it: KeyMint binds the keys to
+# it, and with another value /data may no longer decrypt, also after going back
+# to the stock vendor.
+VENDOR_SECURITY_PATCH := 2026-08-01
+
+# Stock vendor users and groups
+TARGET_FS_CONFIG_GEN := $(DEVICE_PATH)/config.fs
+
+# Stock vendor properties
+TARGET_VENDOR_PROP := $(DEVICE_PATH)/vendor.prop
 
 # Boot images, header v4, values from the stock images:
 #   boot         kernel only (see bootimg.mk)
@@ -98,6 +110,8 @@ TARGET_SCREEN_DENSITY := 390
 # Kernel: Motorola MMI-W1WEOS36.48-22-3-3-4-7 source with Google's
 # android13-5.15 GKI releases merged in
 TARGET_BOARD_PLATFORM := mt6835
+# ro.product.board, as on stock
+TARGET_BOOTLOADER_BOARD_NAME := vegas
 BOARD_KERNEL_IMAGE_NAME := Image.gz
 TARGET_KERNEL_SOURCE := kernel/motorola/vegas26
 TARGET_KERNEL_CONFIG := \
@@ -236,7 +250,10 @@ AB_OTA_PARTITIONS := \
 # AVB is off. Flash the stock vbmeta with verification disabled:
 #   fastboot --disable-verity --disable-verification flash vbmeta vbmeta.img
 
-# SELinux: the system uses the stock vendor policy, so sepolicy/vendor
-# only reaches recovery
+# SELinux: the vendor partition has the stock policy (vendor/etc/selinux, copied
+# by the vendor repo). sepolicy/vendor only reaches recovery, and
+# sepolicy/stock_vendor labels the files in vendor.img.
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
-BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
+BOARD_VENDOR_SEPOLICY_DIRS += \
+    $(DEVICE_PATH)/sepolicy/vendor \
+    $(DEVICE_PATH)/sepolicy/stock_vendor

@@ -22,12 +22,28 @@ PRODUCT_USE_DYNAMIC_PARTITIONS := true
 # base packages (hwservicemanager, hidl.allocator, ...) that the Android 13
 # vendor requires.
 PRODUCT_SHIPPING_API_LEVEL := 33
+PRODUCT_ODM_PROPERTIES += \
+    ro.product.first_api_level=36
 
 # The stock vendor uses VNDK 33, provided by com.android.vndk.v33.apex in
 # system_ext. VNDK is deprecated since Android 15, so request it explicitly
 # (as gsi_release.mk does). Without it the boot HAL fails to link and boot
 # hangs at the Moto logo (init waits on vdc checkpoint needsCheckpoint).
 PRODUCT_EXTRA_VNDK_VERSIONS := 33
+
+# Properties the build adds to vendor that stock doesn't have. init.mmi.rc sets
+# ro.carrier from the bootloader, which fails if it already has a value.
+PRODUCT_VENDOR_PROPERTY_BLACKLIST += \
+    log.tag.stats_log \
+    ro.carrier \
+    ro.com.android.dataroaming \
+    ro.config.alarm_alert \
+    ro.config.notification_sound \
+    ro.config.ringtone \
+    ro.logd.size.stats \
+    ro.virtual_ab.batch_writes \
+    ro.virtual_ab.compression.xor.enabled \
+    ro.virtual_ab.ublk.enabled
 
 # vendor_boot: first-stage fstab, plus USB setup and HALs for recovery.
 # The AOSP boot HAL only touches the slot metadata in misc, not preloader.

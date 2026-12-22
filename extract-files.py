@@ -9,7 +9,6 @@ from os import path
 
 from extract_utils.bp_builder import FileBpBuilder
 from extract_utils.bp_encoder import BpJSONEncoder
-from extract_utils.file import FileArgs
 from extract_utils.fixups_lib import (
     lib_fixups,
     lib_fixups_user_type,
@@ -58,33 +57,19 @@ module = Vegas26Module(
 )
 
 
-# Files that extract-utils can't generate modules for:
-#   - APKs in vendor/overlay: no rule for them, and the build doesn't allow
-#     APKs in PRODUCT_COPY_FILES
-#   - VINTF fragments: some have the same name as an AOSP module
-# They are EXTRACT_ONLY in proprietary-files.txt and get a suffixed name here.
-PREBUILT_RULES = {
-    'vendor/overlay/': 'prebuilt_overlay',
-    'vendor/etc/': 'prebuilt_etc_xml',
-    'odm/etc/': 'prebuilt_etc_xml',
-}
-
-
-def write_extra_prebuilts(ctx, packages_ctx):
+# extract-utils has no rule for APKs in vendor/overlay (EXTRACT_ONLY in
+# proprietary-files.txt), and the build doesn't allow APKs in
+# PRODUCT_COPY_FILES. Install them with prebuilt_overlay.
+def write_vendor_overlays(ctx, packages_ctx):
     encoder = BpJSONEncoder(legacy=ctx.legacy)
+    prefix = 'vendor/overlay/'
     package_names = []
 
     for file in blobs.file_list.all_files:
-        if FileArgs.EXTRACT_ONLY not in file.args:
+        if not file.dst.startswith(prefix):
             continue
 
-        for prefix, rule_name in PREBUILT_RULES.items():
-            if file.dst.startswith(prefix):
-                break
-        else:
-            continue
-
-        name = f'{file.basename}_{file.partition}_prebuilt'
+        name = f'{file.root}_vendor_overlay'
         sub_dir = path.dirname(file.dst[len(prefix) :])
         builder = FileBpBuilder(
             file,
@@ -93,7 +78,7 @@ def write_extra_prebuilts(ctx, packages_ctx):
             encoder,
         ).set_owner(packages_ctx.vendor)
         (
-            builder.set_rule_name(rule_name)
+            builder.set_rule_name('prebuilt_overlay')
             .name(name)
             .owner()
             .src()
@@ -108,7 +93,7 @@ def write_extra_prebuilts(ctx, packages_ctx):
 
 
 blobs = module.proprietary_files[0]
-blobs.add_post_makefile_generation_fn(write_extra_prebuilts)
+blobs.add_post_makefile_generation_fn(write_vendor_overlays)
 
 if __name__ == '__main__':
     utils = ExtractUtils.device(module)

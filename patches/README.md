@@ -7,6 +7,7 @@ These are not applied by the build. Apply them by hand after every `repo sync`:
 | `packages_modules_Bluetooth/` | `packages/modules/Bluetooth` | `git -C packages/modules/Bluetooth apply <patch>` |
 | `frameworks_base/` | `frameworks/base` | `git -C frameworks/base apply <patch>` |
 | `packages_apps_FMRadio/` | `packages/apps/FMRadio` | `git -C packages/apps/FMRadio apply <patch>` |
+| `packages_apps_Settings/` | `packages/apps/Settings` | `git -C packages/apps/Settings apply <patch>` |
 
 ## packages_modules_Bluetooth
 
@@ -57,3 +58,12 @@ These are not applied by the build. Apply them by hand after every `repo sync`:
   `ro.vendor.builtin_fm_antenna_support` can't be used: it is a vendor
   property and the stock vendor sepolicy doesn't let `platform_app` read it.
 - Receive only: the MT6631 has no FM transmitter.
+
+## packages_apps_Settings
+
+**0001-make-charge-anyway-work**
+- Problem: at the charge limit, Settings > Battery shows a "Charge anyway"
+  button that does nothing. AOSP leaves its action to the vendor and LineageOS
+  doesn't set one.
+- Fix: send the broadcast of the "Cancel" button in LineageOS' charging
+  control notification. The limit is back after unplugging.

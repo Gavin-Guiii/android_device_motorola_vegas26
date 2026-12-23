@@ -337,7 +337,6 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/bin/hw/android.hardware.neuralnetworks-shim-service-mtk-lazy',
         'vendor/bin/hw/android.hardware.usb-aidl-service.mediatekv1.0',
         'vendor/bin/hw/com.motorola.hardware.display.touch-service',
-        'vendor/bin/hw/motorola.hardware.health-service',
         'vendor/bin/hw/motorola.hardware.health.storage@1.0-service',
         'vendor/lib64/android.hardware.power-service-mediatek.so',
         'vendor/lib64/ese_spi_nxp_snxxx.so',

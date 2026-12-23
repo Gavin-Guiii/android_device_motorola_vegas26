@@ -1302,18 +1302,14 @@ vendor/bin/batt_health
 vendor/bin/fuelgauged
 vendor/bin/hw/android.hardware.usb-aidl-service.mediatekv1.0
 vendor/bin/hw/android.hardware.usb.gadget-service.mediatekv1.1
-vendor/bin/hw/motorola.hardware.health-service
 vendor/bin/hw/motorola.hardware.health.storage@1.0-service
 vendor/etc/init/android.hardware.usb-aidl-service.mediatek.rc
 vendor/etc/init/android.hardware.usb.gadget-service.mediatek.rc
 vendor/etc/init/fuelgauged_init.rc
-vendor/etc/init/motorola.hardware.health.service.rc
 -vendor/etc/init/motorola.hardware.health.storage@1.0-service.rc
 vendor/etc/vintf/manifest/android.hardware.usb-aidl-service.mediatek.xml
 vendor/etc/vintf/manifest/android.hardware.usb.gadget-service.mediatek.xml
-vendor/etc/vintf/manifest/motorola.hardware.health.service.xml
 vendor/lib64/libfgauge_gm30.so
-vendor/lib64/motorola.hardware.health.aidl-V1-ndk.so
 vendor/lib64/motorola.hardware.health.storage@1.0.so
 
 # Init

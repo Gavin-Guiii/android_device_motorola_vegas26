@@ -165,9 +165,19 @@ PRODUCT_BOOT_JARS += \
 PRODUCT_PACKAGES += \
     Vegas26CarrierOverrides
 
-# Charge limit (80-95%) in Settings > Battery, via the Moto health HAL, see battery/
+# Charge limit: LineageOS' charging control (Settings > Battery) with the
+# Motorola driver, qpnp_adaptive_charge
 PRODUCT_PACKAGES += \
-    Vegas26Battery
+    vendor.lineage.health-service.default
+
+# Used as an on/off switch: LineageOS' limit provider crashes system_server in
+# the schedule modes, its toggle provider handles all modes. -1 is no limit. Off
+# is a limit of 50 %, below every level where LineageOS stops charging, so the
+# battery can't drain further if charging is never switched on again.
+$(call soong_config_set,lineage_health,charging_control_charging_path,/sys/module/qpnp_adaptive_charge/parameters/upper_limit)
+$(call soong_config_set,lineage_health,charging_control_charging_enabled,-1)
+$(call soong_config_set,lineage_health,charging_control_charging_disabled,50)
+$(call soong_config_set_bool,lineage_health,charging_control_supports_bypass,false)
 
 # Tap / double tap to wake. SystemUI doze can't use the Moto gesture sensor,
 # so a small service handles it. The rc enables the touch gesture mode.

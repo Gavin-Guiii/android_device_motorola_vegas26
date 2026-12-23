@@ -43,7 +43,6 @@
 /vendor/bin/hw/com\.motorola\.hardware\.display\.touch-service              u:object_r:hal_mottouch_default_exec:s0
 /vendor/bin/hw/motorola\.hardware\.camera\.imgtuner\.aidl-service           u:object_r:hal_imagetuner_default_exec:s0
 /vendor/bin/hw/motorola\.hardware\.haptic-service                           u:object_r:hal_mothaptic_default_exec:s0
-/vendor/bin/hw/motorola\.hardware\.health-service                           u:object_r:hal_mothealth_default_exec:s0
 /vendor/bin/hw/motorola\.hardware\.health\.storage@1\.0-service             u:object_r:hal_motstorage_default_exec:s0
 /vendor/bin/hw/motorola\.hardware\.input@1\.1-service                       u:object_r:hal_motinput_default_exec:s0
 /vendor/bin/hw/motorola\.hardware\.mtk\.fm-service                          u:object_r:hal_motfm_default_exec:s0

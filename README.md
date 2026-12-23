@@ -72,7 +72,8 @@ run the result on my own phone.
    P=$PWD/device/motorola/vegas26/patches
    git -C frameworks/base            apply $P/frameworks_base/*.patch
    git -C packages/apps/FMRadio      apply $P/packages_apps_FMRadio/*.patch
-   git -C packages/apps/Settings      apply $P/packages_apps_Settings/*.patch
+   git -C frameworks/opt/telephony   apply $P/frameworks_opt_telephony/*.patch
+   git -C packages/apps/Settings     apply $P/packages_apps_Settings/*.patch
    ```
 
 7. Build:

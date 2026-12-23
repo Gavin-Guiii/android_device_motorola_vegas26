@@ -1,0 +1,62 @@
+diff --git a/src/java/com/android/internal/telephony/subscription/SubscriptionManagerService.java b/src/java/com/android/internal/telephony/subscription/SubscriptionManagerService.java
+index 457f121fae..9068dc2d61 100644
+--- a/src/java/com/android/internal/telephony/subscription/SubscriptionManagerService.java
++++ b/src/java/com/android/internal/telephony/subscription/SubscriptionManagerService.java
+@@ -1208,7 +1208,8 @@ public class SubscriptionManagerService extends ISub.Stub {
+ 
+         for (UiccSlot uiccSlot : uiccSlots) {
+             if (uiccSlot != null && uiccSlot.getCardState() != null
+-                    && uiccSlot.getCardState().isCardPresent() && !uiccSlot.isEuicc()) {
++                    && uiccSlot.getCardState().isCardPresent()
++                    && (!uiccSlot.isEuicc() || isUsedAsPhysicalSim(uiccSlot))) {
+                 // Non euicc slots will have single port, so use default port index.
+                 String iccId = uiccSlot.getIccId(TelephonyManager.DEFAULT_PORT_INDEX);
+                 if (!TextUtils.isEmpty(iccId)) {
+@@ -1220,6 +1221,35 @@ public class SubscriptionManagerService extends ISub.Stub {
+         return iccidList;
+     }
+ 
++    /**
++     * On devices with a built-in eSIM, a removable eSIM card is used like a physical SIM: only its
++     * enabled profile is visible, and the LPA doesn't manage it.
++     *
++     * @param uiccSlot The slot of the card.
++     * @return {@code true} if the card is a removable eUICC on a device with a built-in eUICC.
++     */
++    private boolean isUsedAsPhysicalSim(@NonNull UiccSlot uiccSlot) {
++        return uiccSlot.isEuicc() && uiccSlot.isRemovable()
++                && mContext.getResources().getIntArray(
++                        com.android.internal.R.array.non_removable_euicc_slots).length > 0;
++    }
++
++    /** Same as {@link #isUsedAsPhysicalSim(UiccSlot)}, for a public card id. */
++    private boolean isUsedAsPhysicalSim(int cardId) {
++        UiccSlot[] uiccSlots = mUiccController.getUiccSlots();
++        if (uiccSlots == null) return false;
++
++        for (UiccSlot uiccSlot : uiccSlots) {
++            if (uiccSlot != null && uiccSlot.getUiccCard() != null
++                    && isUsedAsPhysicalSim(uiccSlot)
++                    && mUiccController.convertToPublicCardId(
++                            uiccSlot.getUiccCard().getCardId()) == cardId) {
++                return true;
++            }
++        }
++        return false;
++    }
++
+     /**
+      * Set the subscription carrier id.
+      *
+@@ -1522,6 +1552,11 @@ public class SubscriptionManagerService extends ISub.Stub {
+             boolean isProfileUpdateSuccessful = false;
+ 
+             for (int cardId : cardIds) {
++                if (isUsedAsPhysicalSim(cardId)) {
++                    logl("updateEmbeddedSubscriptions: Skip removable eSIM, cardId=" + cardId);
++                    continue;
++                }
++
+                 GetEuiccProfileInfoListResult result = mEuiccController
+                         .blockingGetEuiccProfileInfoList(cardId);
+                 logl("updateEmbeddedSubscriptions: cardId=" + cardId + ", result=" + result);

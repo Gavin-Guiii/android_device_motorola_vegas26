@@ -5,6 +5,7 @@ These are not applied by the build. Apply them by hand after every `repo sync`:
 | Directory | Target repo | Apply |
 |---|---|---|
 | `frameworks_base/` | `frameworks/base` | `git -C frameworks/base apply <patch>` |
+| `frameworks_opt_telephony/` | `frameworks/opt/telephony` | `git -C frameworks/opt/telephony apply <patch>` |
 | `packages_apps_FMRadio/` | `packages/apps/FMRadio` | `git -C packages/apps/FMRadio apply <patch>` |
 | `packages_apps_Settings/` | `packages/apps/Settings` | `git -C packages/apps/Settings apply <patch>` |
 
@@ -51,3 +52,16 @@ These are not applied by the build. Apply them by hand after every `repo sync`:
   doesn't set one.
 - Fix: send the broadcast of the "Cancel" button in LineageOS' charging
   control notification. The limit is back after unplugging.
+
+## frameworks_opt_telephony
+
+**0001-use-removable-esim-cards-as-physical-sims**
+- Problem: with a removable eSIM card, Settings randomly shows either its
+  profiles or the ones of the built-in eSIM. The system asks the eSIM app
+  about each eUICC, and a refresh of one eUICC hides the profiles of the
+  other. If the card isn't handled as an eSIM and is turned off in Settings,
+  it disappears and can't be turned on again.
+- Fix: with a built-in eSIM (`non_removable_euicc_slots`, set in
+  `FrameworksResVegas26`), a removable eSIM card is used as a physical SIM.
+  The eSIM app only gets the built-in one. Use the card's own app to switch
+  its profiles.

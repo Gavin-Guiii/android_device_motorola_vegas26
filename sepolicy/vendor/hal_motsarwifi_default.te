@@ -1,0 +1,11 @@
+# Wi-Fi transmit power
+type hal_motsarwifi_default, domain;
+type hal_motsarwifi_default_exec, exec_type, file_type, vendor_file_type;
+
+init_daemon_domain(hal_motsarwifi_default)
+binder_use(hal_motsarwifi_default)
+add_service(hal_motsarwifi_default, hal_motsarwifi_service)
+
+# Private ioctl of the MediaTek Wi-Fi driver
+allow hal_motsarwifi_default self:udp_socket { create ioctl };
+allowxperm hal_motsarwifi_default self:udp_socket ioctl 0x8beb;

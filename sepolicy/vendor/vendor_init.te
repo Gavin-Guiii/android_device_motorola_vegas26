@@ -1,0 +1,6 @@
+set_prop(vendor_init, vendor_mot_camera_prop)
+set_prop(vendor_init, vendor_mot_hw_prop)
+set_prop(vendor_init, vendor_mot_nfc_prop)
+
+# init waits for the NFC chip
+allow vendor_init nfc_device:chr_file getattr;

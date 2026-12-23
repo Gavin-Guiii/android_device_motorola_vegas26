@@ -1,0 +1,5 @@
+allow rild hob_block_device:blk_file rw_file_perms;
+allow rild proc_bootinfo:file r_file_perms;
+
+# Avoid the hotspot channels
+r_dir_file(rild, hostapd_data_file)

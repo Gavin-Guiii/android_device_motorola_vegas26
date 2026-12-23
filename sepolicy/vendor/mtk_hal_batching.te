@@ -1,0 +1,9 @@
+# GNSS batching in the connectivity chip
+type mtk_hal_batching, domain;
+type mtk_hal_batching_exec, exec_type, file_type, vendor_file_type;
+
+init_daemon_domain(mtk_hal_batching)
+binder_use(mtk_hal_batching)
+add_service(mtk_hal_batching, mtk_hal_batching_service)
+
+allow mtk_hal_batching aol_flp_device:chr_file rw_file_perms;

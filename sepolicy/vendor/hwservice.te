@@ -1,0 +1,3 @@
+type hal_fdrcontrol_hwservice, hwservice_manager_type;
+type hal_motinput_hwservice, hwservice_manager_type;
+type hal_motstorage_hwservice, hwservice_manager_type;

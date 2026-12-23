@@ -1,0 +1,31 @@
+# Motorola properties. Everything else keeps vendor_default_prop.
+
+# Speaker checks and always-on voice, set by the audio HAL
+vendor_internal_prop(vendor_mot_audio_prop)
+
+# Which cameras apps may see
+vendor_restricted_prop(vendor_mot_camera_prop)
+
+# Color mode, set by the composer
+vendor_internal_prop(vendor_mot_display_prop)
+
+# Fingerprint sensor detection
+vendor_internal_prop(vendor_mot_fingerprint_prop)
+
+# Hardware variant, set by the init.mmi.* and init.oem.hw.sh scripts
+vendor_restricted_prop(vendor_mot_hw_prop)
+
+# SIM number, not for apps
+vendor_internal_prop(vendor_mot_iccid_prop)
+
+# NFC chip and firmware
+vendor_internal_prop(vendor_mot_nfc_prop)
+
+# Face unlock
+vendor_internal_prop(vendor_tetras_prop)
+
+# Wi-Fi status, set by wpa_supplicant and hostapd
+vendor_internal_prop(vendor_wifi_prop)
+
+# Set after the trustlets are copied to the tzapp partition
+vendor_internal_prop(vendor_mot_trustlet_prop)

@@ -1,0 +1,15 @@
+# Motorola utags and other settings partitions
+type cid_block_device, dev_type;
+type clogo_block_device, dev_type;
+type hob_block_device, dev_type;
+type utags_block_device, dev_type;
+
+# Product persist and the trustlet backup
+type prodpersist_block_device, dev_type;
+type trustlet_block_device, dev_type;
+
+# Geofencing in the connectivity chip
+type aol_flp_device, dev_type;
+
+# Touch screen raw data
+type tp_raw_data_device, dev_type;

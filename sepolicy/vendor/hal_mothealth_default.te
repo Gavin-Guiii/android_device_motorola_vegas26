@@ -1,0 +1,15 @@
+# Charge limits
+type hal_mothealth_default, domain;
+type hal_mothealth_default_exec, exec_type, file_type, vendor_file_type;
+
+init_daemon_domain(hal_mothealth_default)
+binder_use(hal_mothealth_default)
+add_service(hal_mothealth_default, hal_mothealth_service)
+
+allow hal_mothealth_default sysfs:dir r_dir_perms;
+r_dir_file(hal_mothealth_default, sysfs_batteryinfo)
+allow hal_mothealth_default sysfs_batteryinfo:file w_file_perms;
+
+# Vegas26Battery sets the charge limit
+allow system_app hal_mothealth_service:service_manager find;
+binder_call(system_app, hal_mothealth_default)

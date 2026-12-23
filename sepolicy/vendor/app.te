@@ -1,0 +1,15 @@
+# The camera libraries in apps ask which cameras they may see
+get_prop({ appdomain -isolated_app_all }, vendor_mot_camera_prop)
+
+# Motorola Camera
+get_prop(priv_app_all, vendor_mot_hw_prop)
+
+# Hardware JPEG decoder. The MediaTek policy has these for the older app domains.
+allow { platform_app_36 priv_app_36 } proc_mtk_jpeg:file rw_file_perms;
+allowxperm { platform_app_36 priv_app_36 } proc_mtk_jpeg:file ioctl {
+    JPG_BRIDGE_DEC_IO_LOCK
+    JPG_BRIDGE_DEC_IO_WAIT
+    JPG_BRIDGE_DEC_IO_UNLOCK
+};
+
+get_prop(platform_app_36, vendor_fm_radio_app_prop)

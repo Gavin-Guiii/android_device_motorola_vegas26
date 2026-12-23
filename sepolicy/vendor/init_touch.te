@@ -1,0 +1,21 @@
+# init.mmi.touch.sh: touch screen version and firmware
+type init_touch, domain;
+type init_touch_exec, exec_type, file_type, vendor_file_type;
+
+init_daemon_domain(init_touch)
+
+allow init_touch vendor_shell_exec:file rx_file_perms;
+allow init_touch vendor_toolbox_exec:file rx_file_perms;
+allow init_touch kmsg_device:chr_file w_file_perms;
+
+allow init_touch self:capability { chown fowner };
+
+# The driver directory is on the I2C or SPI bus and has no label of its own
+r_dir_file(init_touch, sysfs)
+allow init_touch sysfs:file { setattr w_file_perms };
+r_dir_file(init_touch, sysfs_touchclass)
+allow init_touch sysfs_touchclass:file { setattr w_file_perms };
+allow init_touch vendor_file:dir r_dir_perms;
+r_dir_file(init_touch, vendor_fw_file)
+
+set_prop(init_touch, vendor_mot_hw_prop)

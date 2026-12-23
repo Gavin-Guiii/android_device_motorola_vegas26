@@ -1,0 +1,14 @@
+# FM radio
+type hal_motfm_default, domain;
+type hal_motfm_default_exec, exec_type, file_type, vendor_file_type;
+
+init_daemon_domain(hal_motfm_default)
+binder_use(hal_motfm_default)
+add_service(hal_motfm_default, hal_motfm_service)
+
+allow hal_motfm_default fm_device:chr_file rw_file_perms;
+
+# FMRadio
+allow platform_app_all hal_motfm_service:service_manager find;
+binder_call(platform_app_all, hal_motfm_default)
+binder_call(hal_motfm_default, platform_app_all)

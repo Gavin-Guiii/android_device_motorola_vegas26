@@ -1,0 +1,8 @@
+# Factory reset options
+type hal_fdrcontrol_default, domain;
+type hal_fdrcontrol_default_exec, exec_type, file_type, vendor_file_type;
+
+init_daemon_domain(hal_fdrcontrol_default)
+hwbinder_use(hal_fdrcontrol_default)
+get_prop(hal_fdrcontrol_default, hwservicemanager_prop)
+add_hwservice(hal_fdrcontrol_default, hal_fdrcontrol_hwservice)

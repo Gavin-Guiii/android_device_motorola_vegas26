@@ -36,7 +36,6 @@ vendor/bin/aw883xx_cali
 vendor/bin/hw/android.hardware.audio.service.mediatek
 vendor/bin/mt6660_calibration
 vendor/bin/rt5512_calibration
-vendor/bin/smartpa_nvtest
 vendor/etc/AW_DSP.bin
 vendor/etc/AW_VMAX_LEFT.bin
 vendor/etc/AW_VMAX_RIGHT.bin
@@ -862,21 +861,10 @@ vendor/lib64/mt6835/mtk000_mipi_raw_IdxMgr.so;SYMLINK=vendor/lib64/mtk000_mipi_r
 vendor/lib64/mt6835/mtk000_mipi_raw_tuning.so;SYMLINK=vendor/lib64/mtk000_mipi_raw_tuning.so
 
 # Debugging and factory
-vendor/bin/EEReport
-vendor/bin/aee_exp.sh
-vendor/bin/apanic_annotate.sh
-vendor/bin/apanic_copy.sh
-vendor/bin/apanic_mtk.sh
-vendor/bin/apanic_save.sh
-vendor/bin/aplogcat
-vendor/bin/aplogd
 vendor/bin/ated
-vendor/bin/memtest_mode
 vendor/bin/meta_tst
 vendor/bin/mt6835/dumpfaultd.mt6835;SYMLINK=vendor/bin/dumpfaultd,vendor/bin/dumpfaultd.mt6835
-vendor/bin/pstore_annotate.sh
 vendor/etc/factory.ini
-vendor/etc/init/EEReport.rc
 vendor/etc/init/mtklog.rc
 vendor/lib64/libdynamiclog.so
 vendor/lib64/liblog_vendor.so
@@ -1008,11 +996,9 @@ vendor/lib64/libwvaidl.so
 vendor/lib64/vendor.tesiai.hardware.hdcpconnection@1.0.so
 
 # Fingerprint and face
-vendor/bin/fpc_tee_test
 vendor/bin/hw/android.hardware.biometrics.face-service.face-isv
 vendor/bin/hw/android.hardware.biometrics.fingerprint@2.1-goodixservice
 vendor/bin/hw/android.hardware.biometrics.fingerprint@2.1-service-fpc
-vendor/bin/hw/fpc_ident
 vendor/etc/init/android.hardware.biometrics.face-service.face.rc
 vendor/etc/init/android.hardware.biometrics.fingerprint@2.1-goodixservice.rc
 vendor/etc/init/android.hardware.biometrics.fingerprint@2.1-service-fpc2.rc
@@ -1034,7 +1020,6 @@ vendor/usr/keylayout/uinput-fpc.kl
 
 # GNSS (libmnl is not the AOSP library of that name, so it is renamed)
 vendor/lib64/mt6835/libmnl.so:vendor/lib64/mt6835/libmnl-mtk.so;SYMLINK=vendor/lib64/libmnl-mtk.so
-vendor/bin/gps_dump
 vendor/bin/hw/android.hardware.gnss-service.mediatek
 vendor/bin/hw/vendor.mediatek.hardware.gnss.batching-service
 vendor/bin/lbs_hidl_service
@@ -1339,8 +1324,6 @@ vendor/bin/init.mmi.backup.trustlet.sh
 vendor/bin/init.mmi.block_perm.sh
 vendor/bin/init.mmi.boot.sh
 vendor/bin/init.mmi.cap.sh
-vendor/bin/init.mmi.modem-rfs.sh
-vendor/bin/init.mmi.shutdown.sh
 vendor/bin/init.mmi.touch.sh
 vendor/bin/init.mmi.usb.sh
 vendor/bin/init.oem.fingerprint2.sh
@@ -1353,7 +1336,6 @@ vendor/etc/fstab.mt6835
 vendor/etc/init.insmod.mt6835.cfg
 vendor/etc/init/chipinfo_init.rc
 vendor/etc/init/fuelgauged_nvram_init.rc
-vendor/etc/init/hw/apanic.rc
 vendor/etc/init/hw/factory_init.connectivity.common.rc
 vendor/etc/init/hw/factory_init.connectivity.rc
 vendor/etc/init/hw/factory_init.project.rc
@@ -1382,7 +1364,6 @@ vendor/etc/init/hw/meta_init.project.rc
 vendor/etc/init/hw/meta_init.rc
 vendor/etc/init/hw/meta_init.vendor.rc
 vendor/etc/init/hw/multi_init.rc
-vendor/etc/init/init.alpslegacy.rc
 vendor/etc/ueventd.rc
 vendor/lib64/hw/android.hardware.boot@1.0-impl-1.2-mtkimpl.so
 
@@ -2207,9 +2188,7 @@ vendor/etc/md/plmn/TS25/raw_ts25.txt
 # Motorola
 vendor/bin/hw/motorola.hardware.fdrcontrol@1.2-service
 vendor/bin/hw/motorola.hardware.input@1.1-service
-vendor/bin/mbm_spy
 vendor/bin/motobox;SYMLINK=bootloaderlog,expat,fdrcontrol,fotacontrol,getconfig,masterclear,poweroffcontrol,ptf,setconfig,ufsgetsn
-vendor/bin/utag_spy
 vendor/etc/init/motorola.hardware.fdrcontrol@1.2-service.rc
 vendor/etc/init/motorola.hardware.input@1.1-service.rc
 vendor/etc/motorola/12m/Factory_SW_Logo.jpg
@@ -2447,10 +2426,8 @@ vendor/bin/ccci_rpcd
 vendor/bin/dmc_core
 vendor/bin/hw/mtkfusionrild
 vendor/bin/hw/vtservice_hidl
-vendor/bin/kpgather
 vendor/bin/muxreport
 vendor/bin/rcs_volte_stack
-vendor/bin/rsudaemon_proxy
 vendor/bin/volte_clientapi_ua
 vendor/bin/volte_rcs_ua
 vendor/etc/apdb/APDB_MT6835___W2538
@@ -2549,23 +2526,6 @@ vendor/lib64/vendor.mediatek.hardware.mtkradioex.voice-V1-ndk.so
 vendor/lib64/vendor.mediatek.hardware.rcs@2.0.so
 vendor/lib64/vendor.mediatek.hardware.videotelephony@1.0.so;MODULE_SUFFIX=_vendor
 
-# SELinux policy
-vendor/etc/selinux/plat_pub_versioned.cil
-vendor/etc/selinux/plat_sepolicy_vers.txt
-vendor/etc/selinux/precompiled_sepolicy
-vendor/etc/selinux/precompiled_sepolicy.plat_sepolicy_and_mapping.sha256
-vendor/etc/selinux/precompiled_sepolicy.product_sepolicy_and_mapping.sha256
-vendor/etc/selinux/precompiled_sepolicy.system_ext_sepolicy_and_mapping.sha256
-vendor/etc/selinux/selinux_denial_metadata
-vendor/etc/selinux/vendor_file_contexts
-vendor/etc/selinux/vendor_hwservice_contexts
-vendor/etc/selinux/vendor_mac_permissions.xml
-vendor/etc/selinux/vendor_property_contexts
-vendor/etc/selinux/vendor_seapp_contexts
-vendor/etc/selinux/vendor_sepolicy.cil
-vendor/etc/selinux/vendor_service_contexts
-vendor/etc/selinux/vndservice_contexts
-
 # Sensors
 vendor/bin/hw/android.hardware.sensors-service.multihal:vendor/bin/hw/android.hardware.sensors-service.multihal-mtk
 vendor/etc/init/android.hardware.sensors-service-multihal.rc:vendor/etc/init/android.hardware.sensors-service-multihal-mtk.rc
@@ -2573,7 +2533,6 @@ vendor/etc/vintf/manifest/android.hardware.sensors-multihal.xml:vendor/etc/vintf
 vendor/lib64/android.hardware.sensors@2.0-ScopedWakelock.so:vendor/lib64/android.hardware.sensors@2.0-ScopedWakelock-v33.so;FIX_SONAME
 vendor/bin/capsense_reset
 vendor/bin/hw/motorola.hardware.sensorscalibrate-service
-vendor/bin/sns_mot_client
 vendor/etc/init/motorola.hardware.sensorscalibrate.service.rc
 vendor/etc/sensors/hals.conf
 vendor/etc/vintf/manifest/motorola.hardware.sensors.xml
@@ -2638,13 +2597,11 @@ vendor/usr/keylayout/uinput_nav.kl
 # Trustonic TEE
 vendor/bin/TBaseDeviceBinding
 vendor/bin/hw/android.hardware.security.keymint@2.0-service.trustonic
-vendor/bin/hw/vendor.trustonic.alps.alps_device@1.1-service
 vendor/bin/hw/vendor.trustonic.tee@1.1-service
 vendor/bin/mcDriverDaemon
 vendor/etc/init/android.hardware.security.keymint@2.0-service.trustonic.rc
 vendor/etc/init/tee.rc
 vendor/etc/init/trustonic.rc
-vendor/etc/init/vendor.trustonic.alps.alps_device@1.1-service.rc
 vendor/etc/init/vendor.trustonic.tee@1.1-service.rc
 vendor/etc/vintf/manifest/android.hardware.security.keymint-service.trustonic.xml
 vendor/etc/vintf/manifest/android.hardware.security.secureclock-service.trustonic.xml
@@ -2659,8 +2616,6 @@ vendor/lib64/libgz_gp_client.so
 vendor/lib64/libgz_uree.so
 vendor/lib64/libkmsetkey.so
 vendor/lib64/liburee_meta_drmkeyinstall.so
-vendor/lib64/vendor.trustonic.alps.alps_device@1.0.so
-vendor/lib64/vendor.trustonic.alps.alps_device@1.1.so
 vendor/lib64/vendor.trustonic.tee.tui@1.0.so
 vendor/lib64/vendor.trustonic.tee@1.0.so
 vendor/lib64/vendor.trustonic.tee@1.1.so
@@ -2796,7 +2751,6 @@ vendor/bin/mtk_pkm_service
 vendor/bin/netdagent
 vendor/bin/netdc
 vendor/bin/stp_dump3
-vendor/bin/vendor_netconfig
 vendor/bin/wifi_dump
 vendor/bin/wifitest
 vendor/bin/wlan_assistant
@@ -2849,14 +2803,10 @@ vendor/lib64/vendor.mediatek.hardware.netdagent@1.0.so
 vendor/lib64/vendor.mediatek.hardware.nwk_opt@1.0.so
 
 # Miscellaneous
-vendor/bin/AgentTest
 vendor/bin/chipinfo
-vendor/bin/com_fastbootd
-vendor/bin/hardware_revisions.sh
 vendor/bin/kpreadwrite
 vendor/bin/mtk_plpath_utils_ota
 vendor/bin/mtkconverter
-vendor/bin/uart_launcher
 vendor/etc/SwadCalib.bin
 vendor/etc/SwadParamList.txt
 vendor/etc/command.csv
@@ -2866,7 +2816,6 @@ vendor/etc/public.libraries.txt
 vendor/etc/vhw.xml
 vendor/firmware/remoteproc_scp
 vendor/lib64/libSQLiteModule_VER_ALL.so
-vendor/lib64/libalps.so
 vendor/lib64/libdecrypt.so
 vendor/lib64/libforkexecwrap.so
 vendor/lib64/libformatter.so;MODULE_SUFFIX=_vendor

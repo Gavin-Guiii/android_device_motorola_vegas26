@@ -1,0 +1,15 @@
+# init.mmi.usb.sh: default USB mode
+type init_usb, domain;
+type init_usb_exec, exec_type, file_type, vendor_file_type;
+
+init_daemon_domain(init_usb)
+
+allow init_usb vendor_shell_exec:file rx_file_perms;
+allow init_usb vendor_toolbox_exec:file rx_file_perms;
+allow init_usb kmsg_device:chr_file w_file_perms;
+
+set_prop(init_usb, vendor_mot_hw_prop)
+set_prop(init_usb, vendor_mtk_usb_prop)
+
+allow init_usb sysfs_android_usb:dir search;
+allow init_usb sysfs_android_usb:file rw_file_perms;

@@ -1,0 +1,16 @@
+# Face unlock runs in the TEE and gets the camera from cameraserver
+allow hal_face_default gz_device:chr_file rw_file_perms;
+allow hal_face_default mobicore_user_device:chr_file rw_file_perms;
+allow hal_face_default proc_ged:file r_file_perms;
+allowxperm hal_face_default proc_ged:file ioctl proc_ged_ioctls;
+
+allow hal_face_default tetras_data_file:dir create_dir_perms;
+allow hal_face_default tetras_data_file:file create_file_perms;
+
+allow hal_face_default fwk_camera_hwservice:hwservice_manager find;
+allow hal_face_default hidl_token_hwservice:hwservice_manager find;
+binder_call(hal_face_default, cameraserver)
+binder_call(cameraserver, hal_face_default)
+hal_client_domain(hal_face_default, hal_graphics_allocator)
+
+set_prop(hal_face_default, vendor_tetras_prop)

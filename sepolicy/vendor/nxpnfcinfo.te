@@ -1,0 +1,8 @@
+# Reads the NFC chip version once at boot
+type nxpnfcinfo, domain;
+type nxpnfcinfo_exec, exec_type, file_type, vendor_file_type;
+
+init_daemon_domain(nxpnfcinfo)
+
+allow nxpnfcinfo nfc_device:chr_file rw_file_perms;
+set_prop(nxpnfcinfo, vendor_mot_nfc_prop)

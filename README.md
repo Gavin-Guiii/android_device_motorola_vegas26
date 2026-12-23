@@ -40,6 +40,7 @@ run the result on my own phone.
    <manifest>
      <remote name="vegas26" fetch="https://github.com/Gavin-Guiii" revision="lineage-24.0" />
 
+     <project path="device/mediatek/sepolicy_vndr" name="LineageOS/android_device_mediatek_sepolicy_vndr" remote="github" revision="lineage-24.0" />
      <project path="device/motorola/vegas26" name="android_device_motorola_vegas26" remote="vegas26" />
      <project path="kernel/motorola/vegas26" name="android_kernel_motorola_vegas26" remote="vegas26" clone-depth="1" />
      <project path="kernel/motorola/vegas26-modules" name="android_kernel_motorola_vegas26-modules" remote="vegas26" />

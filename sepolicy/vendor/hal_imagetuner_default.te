@@ -1,0 +1,14 @@
+# Camera tuning files
+type hal_imagetuner_default, domain;
+type hal_imagetuner_default_exec, exec_type, file_type, vendor_file_type;
+
+init_daemon_domain(hal_imagetuner_default)
+binder_use(hal_imagetuner_default)
+add_service(hal_imagetuner_default, hal_imagetuner_service)
+
+allow hal_imagetuner_default imager_data_file:dir create_dir_perms;
+allow hal_imagetuner_default imager_data_file:file create_file_perms;
+
+allow hal_imagetuner_default mnt_vendor_file:dir search;
+allow hal_imagetuner_default persist_data_file:dir search;
+r_dir_file(hal_imagetuner_default, persist_camera_file)

@@ -14,9 +14,5 @@ prebuilt_etc {
         "libreference-ril",
         "libril",
         "rild",
-
-        // The stock policy files are used. TODO: remove with the policy source
-        "selinux_policy_odm",
-        "selinux_policy_vendor",
     ],
 }

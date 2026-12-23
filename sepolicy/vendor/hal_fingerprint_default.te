@@ -1,0 +1,21 @@
+allow hal_fingerprint_default fps_data_file:dir create_dir_perms;
+allow hal_fingerprint_default fps_data_file:file create_file_perms;
+
+# Calibration
+allow hal_fingerprint_default mnt_vendor_file:dir search;
+allow hal_fingerprint_default persist_data_file:dir search;
+allow hal_fingerprint_default persist_fps_file:dir rw_dir_perms;
+allow hal_fingerprint_default persist_fps_file:file create_file_perms;
+allow hal_fingerprint_default persist_goodix_file:dir rw_dir_perms;
+allow hal_fingerprint_default persist_goodix_file:file create_file_perms;
+
+r_dir_file(hal_fingerprint_default, sysfs_batteryinfo)
+r_dir_file(hal_fingerprint_default, sysfs_fpc)
+allow hal_fingerprint_default sysfs_fpc:file w_file_perms;
+
+# Panel state
+allow hal_fingerprint_default hal_motpanel_service:service_manager find;
+binder_call(hal_fingerprint_default, hal_motpanel_default)
+binder_call(hal_motpanel_default, hal_fingerprint_default)
+
+set_prop(hal_fingerprint_default, vendor_mot_fingerprint_prop)

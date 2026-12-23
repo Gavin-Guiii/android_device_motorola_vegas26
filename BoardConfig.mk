@@ -50,10 +50,6 @@ BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := erofs
 BOARD_VENDOR_DLKMIMAGE_FILE_SYSTEM_TYPE := erofs
 BOARD_SYSTEM_DLKMIMAGE_FILE_SYSTEM_TYPE := erofs
 
-# The stock SELinux policy files replace the generated ones. TODO: build the
-# vendor policy from source and drop this.
-BUILD_BROKEN_DUP_RULES := true
-
 # VINTF. The vendor repo has the fragments of the stock services.
 DEVICE_MANIFEST_FILE := $(DEVICE_PATH)/manifest.xml
 DEVICE_MATRIX_FILE := $(DEVICE_PATH)/compatibility_matrix.xml
@@ -249,10 +245,8 @@ AB_OTA_PARTITIONS := \
 # AVB is off. Flash the stock vbmeta with verification disabled:
 #   fastboot --disable-verity --disable-verification flash vbmeta vbmeta.img
 
-# SELinux: the vendor partition has the stock policy (vendor/etc/selinux, copied
-# by the vendor repo). sepolicy/vendor only reaches recovery, and
-# sepolicy/stock_vendor labels the files in vendor.img.
+# SELinux. device/mediatek/sepolicy_vndr has the common MediaTek rules.
+include device/mediatek/sepolicy_vndr/SEPolicy.mk
+
+BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
-BOARD_VENDOR_SEPOLICY_DIRS += \
-    $(DEVICE_PATH)/sepolicy/vendor \
-    $(DEVICE_PATH)/sepolicy/stock_vendor

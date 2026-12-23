@@ -1,0 +1,10 @@
+# Virtual input device
+type hal_motinput_default, domain;
+type hal_motinput_default_exec, exec_type, file_type, vendor_file_type;
+
+init_daemon_domain(hal_motinput_default)
+hwbinder_use(hal_motinput_default)
+get_prop(hal_motinput_default, hwservicemanager_prop)
+add_hwservice(hal_motinput_default, hal_motinput_hwservice)
+
+allow hal_motinput_default uinput_device:chr_file rw_file_perms;

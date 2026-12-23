@@ -1,0 +1,1 @@
+allow mtk_hal_power proc_ufs_debug:file rw_file_perms;

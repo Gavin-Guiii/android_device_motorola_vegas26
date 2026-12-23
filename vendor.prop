@@ -436,3 +436,7 @@ vendor.mot_ota_tuning.valid=-1
 vendor.mtk.vdec.decode.error.handle.mode=1
 vendor.mtk.vdec.waitkeyframeforplay=9
 vendor.usb.use_ffs_mtp=1
+
+# Not from stock. Wi-Fi and hotspot at the same time: the Wi-Fi HAL has separate
+# station and AP modes by default, 1 selects its "STA + AP Concurrency" preset.
+persist.vendor.debug.wifi.hal.preset_interface_combination_idx=1

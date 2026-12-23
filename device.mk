@@ -25,12 +25,6 @@ PRODUCT_SHIPPING_API_LEVEL := 33
 PRODUCT_ODM_PROPERTIES += \
     ro.product.first_api_level=36
 
-# The stock vendor uses VNDK 33, provided by com.android.vndk.v33.apex in
-# system_ext. VNDK is deprecated since Android 15, so request it explicitly
-# (as gsi_release.mk does). Without it the boot HAL fails to link and boot
-# hangs at the Moto logo (init waits on vdc checkpoint needsCheckpoint).
-PRODUCT_EXTRA_VNDK_VERSIONS := 33
-
 # Device IDs the TEE knows, as in the stock vendor properties. Without them apps
 # ask KeyMint to attest our own names and get CANNOT_ATTEST_IDS. The model is
 # set by init.mmi.rc.

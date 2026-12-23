@@ -4,7 +4,6 @@ vendor.hw.aov.                          u:object_r:vendor_mot_audio_prop:s0
 
 # Camera
 persist.vendor.camera.expose.aux        u:object_r:vendor_mot_camera_prop:s0
-persist.vendor.camera.physical.num      u:object_r:vendor_mot_camera_prop:s0
 vendor.camera.aux.                      u:object_r:vendor_mot_camera_prop:s0
 vendor.camera.external.override.id      u:object_r:vendor_mot_camera_prop:s0
 vendor.camera.mot.                      u:object_r:vendor_mot_camera_prop:s0

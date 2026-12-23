@@ -33,8 +33,6 @@ vendor/lib64/libaudioclient_aidl_conversion.so:vendor/lib64/libaudioclient_aidl_
 vendor/lib64/libaudiofoundation.so:vendor/lib64/libaudiofoundation-v33.so;FIX_SONAME
 vendor/lib64/libmediautils_vendor.so:vendor/lib64/libmediautils_vendor-v33.so;FIX_SONAME
 vendor/lib64/libnbaio_mono.so:vendor/lib64/libnbaio_mono-v33.so;FIX_SONAME
-vendor/lib64/android.hardware.bluetooth.audio-impl.so:vendor/lib64/android.hardware.bluetooth.audio-v33.so;DISABLE_DEPS;FIX_SONAME
-vendor/lib64/libbluetooth_audio_session_aidl.so:vendor/lib64/libbluetooth_audio_session_aidl-v33.so;FIX_SONAME
 vendor/bin/audiocmdservice_atci
 vendor/bin/aw883xx_cali
 vendor/bin/hw/android.hardware.audio.service.mediatek
@@ -65,17 +63,13 @@ vendor/etc/media_codecs_google_audio.xml
 vendor/etc/r_submix_audio_policy_configuration.xml
 vendor/etc/usb_audio_accessory_only_policy_configuration.xml
 vendor/etc/usb_audio_policy_configuration.xml
-vendor/etc/vintf/manifest/bluetooth_audio.xml:vendor/etc/vintf/manifest/bluetooth_audio-mtk.xml
 vendor/firmware/aw883xx_acf.bin
 vendor/lib64/hw/android.hardware.audio@6.0-impl-mediatek.so
 vendor/lib64/hw/android.hardware.audio@7.0-impl-mediatek.so
 vendor/lib64/hw/android.hardware.audio@7.1-impl-mediatek.so
-vendor/lib64/hw/audio.bluetooth.default.so:vendor/lib64/hw/audio.bluetooth.mt6835.so;FIX_SONAME
 vendor/lib64/hw/audio.primary.mediatek.so;SYMLINK=audio.primary.mt6835.so
 vendor/lib64/hw/audio.r_submix.mediatek.so;SYMLINK=audio.r_submix.mt6835.so
 vendor/lib64/hw/sound_trigger.primary.default.so
-vendor/lib64/hw/vendor.mediatek.hardware.bluetooth.audio@2.1-impl.so
-vendor/lib64/hw/vendor.mediatek.hardware.bluetooth.audio@2.2-impl.so
 vendor/lib64/libMtkSpeechEnh.so
 vendor/lib64/libMtkSpeechEnh_swb.so
 vendor/lib64/lib_iir.so
@@ -95,8 +89,6 @@ vendor/lib64/libaurisysdemo.so
 vendor/lib64/libawinic_mtk_aurisys.so
 vendor/lib64/libbessound_hd_mtk_vendor.so
 vendor/lib64/libblisrc32_vendor.so
-vendor/lib64/libbluetooth_audio_session_aidl_mediatek.so
-vendor/lib64/libbluetooth_audio_session_mediatek.so
 vendor/lib64/libcvsd_mtk.so
 vendor/lib64/libfft_vendor.so
 vendor/lib64/libmsbc_mtk.so
@@ -114,8 +106,7 @@ vendor/lib64/soundfx/libspatializer.so
 vendor/lib64/vendor.mediatek.hardware.audio@6.1.so
 vendor/lib64/vendor.mediatek.hardware.audio@7.1.so
 vendor/lib64/vendor.mediatek.hardware.audio@8.1.so
-vendor/lib64/vendor.mediatek.hardware.bluetooth.audio-V1-ndk.so;DISABLE_DEPS;MODULE_SUFFIX=_vendor
-vendor/lib64/vendor.mediatek.hardware.bluetooth.audio-impl.so
+vendor/lib64/vendor.mediatek.hardware.bluetooth.audio-V1-ndk.so;DISABLE_DEPS
 vendor/lib64/vendor.mediatek.hardware.bluetooth.audio@2.1.so
 vendor/lib64/vendor.mediatek.hardware.bluetooth.audio@2.2.so
 

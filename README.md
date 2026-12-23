@@ -70,9 +70,9 @@ run the result on my own phone.
 
    ```sh
    P=$PWD/device/motorola/vegas26/patches
-   git -C packages/modules/Bluetooth apply $P/packages_modules_Bluetooth/*.patch
    git -C frameworks/base            apply $P/frameworks_base/*.patch
    git -C packages/apps/FMRadio      apply $P/packages_apps_FMRadio/*.patch
+   git -C packages/apps/Settings      apply $P/packages_apps_Settings/*.patch
    ```
 
 7. Build:

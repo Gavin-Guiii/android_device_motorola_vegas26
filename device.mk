@@ -94,11 +94,16 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     vegas26_vendor_overrides
 
+# Bluetooth audio (A2DP, hearing aids), instead of the stock MediaTek modules,
+# which need a MediaTek interface that the AOSP Bluetooth stack doesn't use
+PRODUCT_PACKAGES += \
+    android.hardware.bluetooth.audio-impl \
+    audio.bluetooth.default
+
 # Used by blobs that mix interface versions, which the build doesn't allow in
 # dependencies (DISABLE_DEPS in proprietary-files.txt)
 PRODUCT_PACKAGES += \
     android.hardware.audio.common-V1-ndk.vendor \
-    android.hardware.bluetooth.audio-V2-ndk.vendor \
     android.hardware.radio@1.2.vendor \
     android.hardware.radio.config-V2-ndk.vendor \
     android.hardware.radio.data-V1-ndk.vendor \

@@ -4,25 +4,9 @@ These are not applied by the build. Apply them by hand after every `repo sync`:
 
 | Directory | Target repo | Apply |
 |---|---|---|
-| `packages_modules_Bluetooth/` | `packages/modules/Bluetooth` | `git -C packages/modules/Bluetooth apply <patch>` |
 | `frameworks_base/` | `frameworks/base` | `git -C frameworks/base apply <patch>` |
 | `packages_apps_FMRadio/` | `packages/apps/FMRadio` | `git -C packages/apps/FMRadio apply <patch>` |
 | `packages_apps_Settings/` | `packages/apps/Settings` | `git -C packages/apps/Settings apply <patch>` |
-
-## packages_modules_Bluetooth
-
-**0001-route-a2dp-sw-session-to-mtk-provider**
-- Problem: no media audio over Bluetooth (calls work). The stock
-  `audio.bluetooth.default.so` only serves the MTK interface
-  `vendor.mediatek.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default`,
-  while the AOSP stack uses `android.hardware.bluetooth.audio`
-  (`init_session_type ... is not ready`).
-- Fix: an adapter, `mtk_provider_factory.cc`, sends A2DP software encoding
-  sessions to the MTK provider and everything else to AOSP.
-- Needs the AIDL in `bluetooth/mtk_audio_aidl/` of this device tree.
-- Known: occasional `GetPresentationPosition: timeout` during playback, not
-  audible. LE Audio and hearing aid sessions are not handled (not enabled on
-  stock either).
 
 ## frameworks_base
 

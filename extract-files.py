@@ -40,7 +40,6 @@ lib_fixups: lib_fixups_user_type = {
         'libformatter',
         'motorola.hardware.mtk.fm-V1-ndk',
         'se_extn_client',
-        'vendor.mediatek.hardware.bluetooth.audio-V1-ndk',
         'vendor.mediatek.hardware.videotelephony@1.0',
     ): lib_fixup_vendor_suffix,
 }  # fmt: skip
@@ -461,22 +460,12 @@ blob_fixups: blob_fixups_user_type = {
         .fix_soname(),
     'vendor/bin/hw/android.hardware.wifi@1.0-service-lazy': blob_fixup()
         .replace_needed('libwifi-hal.so', 'libwifi-hal-mtk.so'),
-    # The AOSP version offers a newer interface than the MTK audio service expects
+    # Bluetooth audio uses the AOSP HAL. This one is loaded by name, if it exists
     'vendor/bin/hw/android.hardware.audio.service.mediatek': blob_fixup()
-        .replace_needed(
-            'android.hardware.bluetooth.audio-impl.so',
-            'android.hardware.bluetooth.audio-v33.so',
-        )
-        # It is also loaded by name
-        .binary_regex_replace(
-            rb'android\.hardware\.bluetooth\.audio-impl\x00',
-            b'android.hardware.bluetooth.audio-v33\x00\x00',
-        ),
-    'vendor/lib64/android.hardware.bluetooth.audio-v33.so': blob_fixup()
-        .replace_needed(
-            'libbluetooth_audio_session_aidl.so',
-            'libbluetooth_audio_session_aidl-v33.so',
-        ),
+        .remove_needed('vendor.mediatek.hardware.bluetooth.audio-impl.so'),
+    # Game mode: waits for the MediaTek Bluetooth audio HAL, which is not used
+    'vendor/etc/powerscntbl.xml': blob_fixup()
+        .regex_replace(r'.*"PERF_RES_NET_BT_AUDIO_LOW_LATENCY".*\n', ''),
     'vendor/bin/mnld': blob_fixup()
         .replace_needed('libmnl.so', 'libmnl-mtk.so'),
     'vendor/etc/init/android.hardware.wifi.supplicant-service.rc': blob_fixup()

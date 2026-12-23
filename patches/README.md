@@ -74,6 +74,7 @@ them.
     plugged, not full), without `config_alternateFastchargeInfoUpdate`;
   - the charging string is published as `powerChargingStringFlow`, and
     `AxDynamicBarChipViewModel.kt` uses it, so the chip and the text match.
+  - at the charge limit it is AOSP's "on hold to protect battery" text.
 
 ## packages_apps_Settings
 

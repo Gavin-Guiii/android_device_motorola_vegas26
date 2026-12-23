@@ -26,7 +26,7 @@ index af9c3c99efe8..378a24915a2f 100644
              .distinctUntilChanged()
              .stateIn(applicationScope, SharingStarted.Lazily, "")
 diff --git a/packages/SystemUI/src/com/android/systemui/statusbar/KeyguardIndicationController.java b/packages/SystemUI/src/com/android/systemui/statusbar/KeyguardIndicationController.java
-index b90d1ddae186..d5515b977e79 100644
+index b90d1ddae186..d860d89b12f9 100644
 --- a/packages/SystemUI/src/com/android/systemui/statusbar/KeyguardIndicationController.java
 +++ b/packages/SystemUI/src/com/android/systemui/statusbar/KeyguardIndicationController.java
 @@ -150,6 +150,10 @@ import java.util.function.Consumer;
@@ -69,7 +69,7 @@ index b90d1ddae186..d5515b977e79 100644
          mAlternateFastchargeInfoUpdate = mContext.getResources().getBoolean(
                  R.bool.config_alternateFastchargeInfoUpdate);
          if (mAlternateFastchargeInfoUpdate) {
-@@ -597,6 +607,16 @@ public class KeyguardIndicationController {
+@@ -597,6 +607,15 @@ public class KeyguardIndicationController {
          return computePowerChargingStringIndication();
      }
  
@@ -79,14 +79,13 @@ index b90d1ddae186..d5515b977e79 100644
 +    }
 +
 +    private void updatePowerChargingStringFlow() {
-+        mPowerChargingStringFlow.setValue(
-+                mPowerPluggedIn ? computePowerChargingStringIndication() : "");
++        mPowerChargingStringFlow.setValue(computePowerIndication());
 +    }
 +
      private void handleAlignStateChanged(int alignState) {
          String alignmentIndication = "";
          if (alignState == DockManager.ALIGN_STATE_POOR) {
-@@ -1626,15 +1646,16 @@ public class KeyguardIndicationController {
+@@ -1626,15 +1645,16 @@ public class KeyguardIndicationController {
                  return;
              }
              final IBatteryPropertiesRegistrar registrar = mBatteryPropertiesRegistrar;
@@ -107,7 +106,7 @@ index b90d1ddae186..d5515b977e79 100644
              final long now = SystemClock.uptimeMillis();
              mHandler.postAtTime(this,
                      now + BATTERY_INFO_UPDATE_INTERVAL_MS
-@@ -1642,10 +1663,40 @@ public class KeyguardIndicationController {
+@@ -1642,10 +1662,40 @@ public class KeyguardIndicationController {
          }
      };
  
@@ -151,7 +150,7 @@ index b90d1ddae186..d5515b977e79 100644
                  && !mPowerCharged
                  && (mDozing || mKeyguardStateController.isShowing())
                  && mScreenLifecycle.getScreenState() == SCREEN_ON;
-@@ -1660,6 +1711,12 @@ public class KeyguardIndicationController {
+@@ -1660,6 +1710,12 @@ public class KeyguardIndicationController {
          mHandler.removeCallbacks(mBatteryInfoUpdateRunnable);
          if (shouldPoll) {
              mBatteryInfoUpdateRunnable.run();
@@ -164,7 +163,7 @@ index b90d1ddae186..d5515b977e79 100644
          }
      }
  
-@@ -1687,9 +1744,6 @@ public class KeyguardIndicationController {
+@@ -1687,9 +1743,6 @@ public class KeyguardIndicationController {
              mPowerPluggedInDock = status.isPluggedInDock() && isChargingOrFull;
              mPowerPluggedIn = isPowerPluggedIn(status, isChargingOrFull);
              mPowerCharged = status.isCharged();
@@ -174,7 +173,7 @@ index b90d1ddae186..d5515b977e79 100644
              mChargingSpeed = status.getChargingSpeed(mContext);
              mChargingStatus = status.chargingStatus;
              mBatteryLevel = status.level;
-@@ -1719,6 +1773,7 @@ public class KeyguardIndicationController {
+@@ -1719,6 +1772,7 @@ public class KeyguardIndicationController {
              }
  
              updateBatteryInfoPolling();

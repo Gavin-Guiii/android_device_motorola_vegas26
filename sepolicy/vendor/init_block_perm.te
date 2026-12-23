@@ -1,0 +1,21 @@
+# init.mmi.block_perm.sh: owners of the Motorola partitions
+type init_block_perm, domain;
+type init_block_perm_exec, exec_type, file_type, vendor_file_type;
+
+init_daemon_domain(init_block_perm)
+
+allow init_block_perm vendor_shell_exec:file rx_file_perms;
+allow init_block_perm vendor_toolbox_exec:file rx_file_perms;
+allow init_block_perm kmsg_device:chr_file w_file_perms;
+
+allow init_block_perm self:capability { chown fowner fsetid };
+allow init_block_perm block_device:dir search;
+allow init_block_perm {
+    cid_block_device
+    clogo_block_device
+    hob_block_device
+    utags_block_device
+}:blk_file { getattr setattr };
+
+# The script also looks for the logs partition
+dontaudit init_block_perm block_device:blk_file getattr;

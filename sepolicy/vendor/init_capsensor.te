@@ -1,0 +1,13 @@
+# init.mmi.cap.sh: owners of the SAR sensor files
+type init_capsensor, domain;
+type init_capsensor_exec, exec_type, file_type, vendor_file_type;
+
+init_daemon_domain(init_capsensor)
+
+allow init_capsensor vendor_shell_exec:file rx_file_perms;
+allow init_capsensor vendor_toolbox_exec:file rx_file_perms;
+allow init_capsensor kmsg_device:chr_file w_file_perms;
+
+allow init_capsensor self:capability { chown fowner };
+r_dir_file(init_capsensor, sysfs_capsense)
+allow init_capsensor sysfs_capsense:file setattr;

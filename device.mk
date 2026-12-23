@@ -22,12 +22,30 @@ PRODUCT_USE_DYNAMIC_PARTITIONS := true
 # base packages (hwservicemanager, hidl.allocator, ...) that the Android 13
 # vendor requires.
 PRODUCT_SHIPPING_API_LEVEL := 33
+PRODUCT_ODM_PROPERTIES += \
+    ro.product.first_api_level=36
 
-# The stock vendor uses VNDK 33, provided by com.android.vndk.v33.apex in
-# system_ext. VNDK is deprecated since Android 15, so request it explicitly
-# (as gsi_release.mk does). Without it the boot HAL fails to link and boot
-# hangs at the Moto logo (init waits on vdc checkpoint needsCheckpoint).
-PRODUCT_EXTRA_VNDK_VERSIONS := 33
+# Device IDs the TEE knows, as in the stock vendor properties. Without them apps
+# ask KeyMint to attest our own names and get CANNOT_ATTEST_IDS. The model is
+# set by init.mmi.rc.
+PRODUCT_BRAND_FOR_ATTESTATION := motorola
+PRODUCT_DEVICE_FOR_ATTESTATION := vegas
+PRODUCT_MANUFACTURER_FOR_ATTESTATION := motorola
+PRODUCT_NAME_FOR_ATTESTATION := vegas_og_vext
+
+# Properties the build adds to vendor that stock doesn't have. init.mmi.rc sets
+# ro.carrier from the bootloader, which fails if it already has a value.
+PRODUCT_VENDOR_PROPERTY_BLACKLIST += \
+    log.tag.stats_log \
+    ro.carrier \
+    ro.com.android.dataroaming \
+    ro.config.alarm_alert \
+    ro.config.notification_sound \
+    ro.config.ringtone \
+    ro.logd.size.stats \
+    ro.virtual_ab.batch_writes \
+    ro.virtual_ab.compression.xor.enabled \
+    ro.virtual_ab.ublk.enabled
 
 # vendor_boot: first-stage fstab, plus USB setup and HALs for recovery.
 # The AOSP boot HAL only touches the slot metadata in misc, not preloader.
@@ -50,6 +68,74 @@ PRODUCT_PACKAGES += \
 # Recovery pixel format, as on stock
 PRODUCT_VENDOR_PROPERTIES += \
     ro.minui.pixel_format=BGRA_8888
+
+# HALs and vendor libraries built from AOSP, as on stock
+PRODUCT_PACKAGES += \
+    android.hardware.audio.effect@7.0-impl \
+    android.hardware.boot@1.2-service \
+    android.hardware.cas@1.2-service-lazy \
+    android.hardware.drm-service.clearkey \
+    android.hardware.gatekeeper@1.0-impl \
+    android.hardware.gatekeeper@1.0-service \
+    android.hardware.health-service.example \
+    android.hardware.renderscript@1.0-impl \
+    android.hardware.soundtrigger@2.3-impl \
+    android.hardware.thermal@1.0-impl \
+    audio.r_submix.default \
+    audio.usb.default \
+    libaudiopreprocessing \
+    libkeystore-wifi-hidl \
+    sensors.dynamic_sensor_hal \
+    vndservice \
+    vndservicemanager
+
+# Drops vendor modules of the base product that the device must not have, see
+# vendor_overrides/Android.bp
+PRODUCT_PACKAGES += \
+    vegas26_vendor_overrides
+
+# Bluetooth audio (A2DP, hearing aids), instead of the stock MediaTek modules,
+# which need a MediaTek interface that the AOSP Bluetooth stack doesn't use
+PRODUCT_PACKAGES += \
+    android.hardware.bluetooth.audio-impl \
+    audio.bluetooth.default
+
+# Used by blobs that mix interface versions, which the build doesn't allow in
+# dependencies (DISABLE_DEPS in proprietary-files.txt)
+PRODUCT_PACKAGES += \
+    android.hardware.audio.common-V1-ndk.vendor \
+    android.hardware.radio@1.2.vendor \
+    android.hardware.radio.config-V2-ndk.vendor \
+    android.hardware.radio.data-V1-ndk.vendor \
+    android.hardware.radio.messaging-V1-ndk.vendor \
+    android.hardware.radio.modem-V1-ndk.vendor \
+    android.hardware.radio.network-V1-ndk.vendor \
+    android.hardware.radio.sim-V2-ndk.vendor \
+    android.hardware.radio.voice-V1-ndk.vendor
+
+# Features declared by the vendor partition
+PRODUCT_PACKAGES += \
+    android.hardware.audio.low_latency.prebuilt.xml \
+    android.hardware.biometrics.face.prebuilt.xml \
+    android.hardware.bluetooth_le.prebuilt.xml \
+    android.hardware.hardware_keystore_V2.xml \
+    android.hardware.sensor.accelerometer.prebuilt.xml \
+    android.hardware.sensor.barometer.prebuilt.xml \
+    android.hardware.sensor.compass.prebuilt.xml \
+    android.hardware.sensor.gyroscope.prebuilt.xml \
+    android.hardware.sensor.hifi_sensors.prebuilt.xml \
+    android.hardware.sensor.light.prebuilt.xml \
+    android.hardware.sensor.proximity.prebuilt.xml \
+    android.hardware.sensor.stepcounter.prebuilt.xml \
+    android.hardware.sensor.stepdetector.prebuilt.xml \
+    android.hardware.telephony.ims.prebuilt.xml \
+    android.hardware.telephony.ims.singlereg.prebuilt.xml \
+    android.hardware.usb.accessory.prebuilt.xml \
+    android.hardware.wifi.passpoint.prebuilt.xml \
+    android.software.device_id_attestation.prebuilt.xml \
+    android.software.ipsec_tunnels.prebuilt.xml \
+    android.software.verified_boot.prebuilt.xml \
+    handheld_core_hardware.prebuilt.xml
 
 # Overlays. Stock keeps these in product, which is replaced. The overlays in
 # the stock vendor (brightness curve etc.) still apply.
@@ -85,9 +171,19 @@ PRODUCT_BOOT_JARS += \
 PRODUCT_PACKAGES += \
     Vegas26CarrierOverrides
 
-# Charge limit (80-95%) in Settings > Battery, via the Moto health HAL, see battery/
+# Charge limit: LineageOS' charging control (Settings > Battery) with the
+# Motorola driver, qpnp_adaptive_charge
 PRODUCT_PACKAGES += \
-    Vegas26Battery
+    vendor.lineage.health-service.default
+
+# Used as an on/off switch: LineageOS' limit provider crashes system_server in
+# the schedule modes, its toggle provider handles all modes. -1 is no limit. Off
+# is a limit of 50 %, below every level where LineageOS stops charging, so the
+# battery can't drain further if charging is never switched on again.
+$(call soong_config_set,lineage_health,charging_control_charging_path,/sys/module/qpnp_adaptive_charge/parameters/upper_limit)
+$(call soong_config_set,lineage_health,charging_control_charging_enabled,-1)
+$(call soong_config_set,lineage_health,charging_control_charging_disabled,50)
+$(call soong_config_set_bool,lineage_health,charging_control_supports_bypass,false)
 
 # Tap / double tap to wake. SystemUI doze can't use the Moto gesture sensor,
 # so a small service handles it. The rc enables the touch gesture mode.
@@ -102,13 +198,6 @@ $(call soong_config_set,libfmjni,vendor,motorola)
 PRODUCT_PACKAGES += \
     FMRadio \
     FMRadioResVegas26
-
-# Off-mode charging: the stock charger UI (MTK kpoc_charger) lives in Moto's
-# system image, so with ours the phone hangs on the bootloader's charge image.
-# Moto's init.mmi.rc then reboots with "reboot,tks-charger", a normal reboot,
-# so plugging in a powered-off phone boots Android instead.
-PRODUCT_SYSTEM_EXT_PROPERTIES += \
-    persist.sys.tksautoboot=1
 
 # USB accessory (AOA) IDs, needed by Android Auto. Stock sets them in system.
 PRODUCT_PACKAGES += \
@@ -144,8 +233,10 @@ PRODUCT_PRODUCT_PROPERTIES += \
     remote_provisioning.hostname=remoteprovisioning.googleapis.com \
     remote_provisioning.tee.rkp_only=1
 
-# Proprietary files (stock camera, IMS, eSIM, ...). Optional for building.
-$(call inherit-product-if-exists, vendor/motorola/vegas26/vegas26-vendor.mk)
+# Proprietary files. vegas26-vendor.mk is generated by extract-files.py,
+# extra.mk (eSIM app, Google apps, permissions) is maintained by hand.
+$(call inherit-product, vendor/motorola/vegas26/vegas26-vendor.mk)
+$(call inherit-product, vendor/motorola/vegas26/extra/extra.mk)
 
 # crDroid-only config, see crdroid/crdroid.mk
 $(call inherit-product, device/motorola/vegas26/crdroid/crdroid.mk)

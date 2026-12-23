@@ -1,0 +1,3 @@
+# utags.ko saves the settings
+allow kernel block_device:dir search;
+allow kernel utags_block_device:blk_file rw_file_perms;

@@ -1,0 +1,9 @@
+# Touch gestures (sensors.moto.so)
+allow hal_sensors_default input_device:chr_file rw_file_perms;
+r_dir_file(hal_sensors_default, sysfs_input)
+allow hal_sensors_default sysfs_input:file w_file_perms;
+r_dir_file(hal_sensors_default, sysfs_touchclass)
+
+# SAR sensor
+r_dir_file(hal_sensors_default, sysfs_capsense)
+allow hal_sensors_default sysfs_capsense:file w_file_perms;

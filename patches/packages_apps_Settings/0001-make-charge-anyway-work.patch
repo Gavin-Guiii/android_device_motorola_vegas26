@@ -1,0 +1,13 @@
+diff --git a/src/com/android/settings/fuelgauge/PowerUsageFeatureProviderImpl.java b/src/com/android/settings/fuelgauge/PowerUsageFeatureProviderImpl.java
+index 6a74ff25ab4..6e29f9f7b6b 100644
+--- a/src/com/android/settings/fuelgauge/PowerUsageFeatureProviderImpl.java
++++ b/src/com/android/settings/fuelgauge/PowerUsageFeatureProviderImpl.java
+@@ -229,7 +229,7 @@ public class PowerUsageFeatureProviderImpl implements PowerUsageFeatureProvider
+ 
+     @Override
+     public Intent getResumeChargeIntent(boolean isDockDefender) {
+-        return null;
++        return new Intent("lineageos.platform.intent.action.CHARGING_CONTROL_CANCEL_ONCE");
+     }
+ 
+     @Override

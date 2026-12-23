@@ -27,6 +27,7 @@ page only covers building crDroid.
    <manifest>
      <remote name="vegas26" fetch="https://github.com/Gavin-Guiii" revision="lineage-24.0" />
 
+     <project path="device/mediatek/sepolicy_vndr" name="LineageOS/android_device_mediatek_sepolicy_vndr" remote="github" revision="lineage-24.0" />
      <project path="device/motorola/vegas26" name="android_device_motorola_vegas26" remote="vegas26" revision="crdroid-17.0" />
      <project path="kernel/motorola/vegas26" name="android_kernel_motorola_vegas26" remote="vegas26" clone-depth="1" />
      <project path="kernel/motorola/vegas26-modules" name="android_kernel_motorola_vegas26-modules" remote="vegas26" />
@@ -57,10 +58,10 @@ page only covers building crDroid.
 
    ```sh
    P=$PWD/device/motorola/vegas26/patches
-   git -C device/lineage/sepolicy    apply $P/device_lineage_sepolicy/*.patch
-   git -C packages/modules/Bluetooth apply $P/packages_modules_Bluetooth/*.patch
-   git -C build/make                 apply $P/build_make/*.patch
+   git -C frameworks/base            apply $P/frameworks_base/*.patch
    git -C packages/apps/FMRadio      apply $P/packages_apps_FMRadio/*.patch
+   git -C frameworks/opt/telephony   apply $P/frameworks_opt_telephony/*.patch
+   git -C packages/apps/Settings     apply $P/packages_apps_Settings/*.patch
    # only with Google apps:
    git -C vendor/gapps               apply $P/vendor_gapps/*.patch
    ```

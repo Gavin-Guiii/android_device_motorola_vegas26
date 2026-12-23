@@ -34,6 +34,12 @@
     <!-- SIM hot swap -->
     <bool name="config_hotswapCapable">true</bool>
 
+    <!-- The built-in eSIM is physical slot 1. A removable eSIM card in slot 0 is then
+         used as a physical SIM, see patches/frameworks_opt_telephony. -->
+    <integer-array name="non_removable_euicc_slots">
+        <item>1</item>
+    </integer-array>
+
     <!-- HWC handles color transforms (night light etc.) -->
     <bool name="config_setColorTransformAccelerated">true</bool>
 

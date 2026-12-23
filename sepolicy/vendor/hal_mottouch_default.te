@@ -1,0 +1,16 @@
+# Touch screen settings
+type hal_mottouch_default, domain;
+type hal_mottouch_default_exec, exec_type, file_type, vendor_file_type;
+
+init_daemon_domain(hal_mottouch_default)
+binder_use(hal_mottouch_default)
+add_service(hal_mottouch_default, hal_mottouch_service)
+
+allow hal_mottouch_default sysfs:dir r_dir_perms;
+r_dir_file(hal_mottouch_default, sysfs_mmi_stow_class)
+r_dir_file(hal_mottouch_default, sysfs_touchclass)
+allow hal_mottouch_default sysfs_touchclass:file w_file_perms;
+
+allow hal_mottouch_default tp_raw_data_device:chr_file r_file_perms;
+allow hal_mottouch_default touchrec_data_file:dir create_dir_perms;
+allow hal_mottouch_default touchrec_data_file:file create_file_perms;

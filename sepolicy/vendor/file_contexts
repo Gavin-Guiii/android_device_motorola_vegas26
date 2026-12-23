@@ -1,12 +1,85 @@
-# The vendor partition is stock, so these rules only reach recovery
+# Data
+/data/vendor/\.fps(/.*)?                u:object_r:fps_data_file:s0
+/data/vendor/dolby(/.*)?                u:object_r:vendor_dolby_file:s0
+/data/vendor/misc/imager(/.*)?          u:object_r:imager_data_file:s0
+/data/vendor/tetras_data(/.*)?          u:object_r:tetras_data_file:s0
+/data/vendor/touchrec(/.*)?             u:object_r:touchrec_data_file:s0
+/data/vendor/tzstorage(/.*)?            u:object_r:tetras_data_file:s0
 
-# Display. Without this label recovery hangs at the logo.
-/dev/dri/card0                          u:object_r:graphics_device:s0
+# Devices
+/dev/aol_flp                            u:object_r:aol_flp_device:s0
+/dev/motcamera0                         u:object_r:camera_device:s0
+/dev/tp_tools                           u:object_r:tp_raw_data_device:s0
 
-/dev/block/by-name/boot_[ab]            u:object_r:boot_block_device:s0
-/dev/block/by-name/init_boot_[ab]       u:object_r:boot_block_device:s0
-/dev/block/by-name/vendor_boot_[ab]     u:object_r:boot_block_device:s0
-/dev/block/by-name/metadata             u:object_r:metadata_block_device:s0
-/dev/block/by-name/misc                 u:object_r:misc_block_device:s0
-/dev/block/by-name/super                u:object_r:super_block_device:s0
-/dev/block/by-name/userdata             u:object_r:userdata_block_device:s0
+# Partitions
+/dev/block/by-name/cid                  u:object_r:cid_block_device:s0
+/dev/block/by-name/clogo                u:object_r:clogo_block_device:s0
+/dev/block/by-name/d?hob                u:object_r:hob_block_device:s0
+/dev/block/by-name/logks                u:object_r:prodpersist_block_device:s0
+/dev/block/by-name/prodpersist          u:object_r:prodpersist_block_device:s0
+/dev/block/by-name/tzapp_[ab]           u:object_r:trustlet_block_device:s0
+/dev/block/by-name/utags(Backup)?       u:object_r:utags_block_device:s0
+
+# Persist
+/mnt/vendor/persist/batt_health(/.*)?   u:object_r:persist_batt_file:s0
+/mnt/vendor/persist/camera(/.*)?        u:object_r:persist_camera_file:s0
+/mnt/vendor/persist/factory(/.*)?       u:object_r:persist_factory_file:s0
+/mnt/vendor/persist/fps(/.*)?           u:object_r:persist_fps_file:s0
+/mnt/vendor/persist/goodix(/.*)?        u:object_r:persist_goodix_file:s0
+/mnt/vendor/persist/mobicore(/.*)?      u:object_r:persist_mobicore_data_file:s0
+/mnt/vendor/tzapp(/.*)?                 u:object_r:mnt_vendor_trustlet_file:s0
+
+# Services
+/vendor/bin/batt_health                 u:object_r:batt_health_exec:s0
+/vendor/bin/capsense_reset              u:object_r:capsense_reset_exec:s0
+/vendor/bin/hw/android\.hardware\.biometrics\.face-service\.face-isv        u:object_r:hal_face_default_exec:s0
+/vendor/bin/hw/android\.hardware\.biometrics\.fingerprint@2\.1-goodixservice u:object_r:hal_fingerprint_default_exec:s0
+/vendor/bin/hw/android\.hardware\.biometrics\.fingerprint@2\.1-service-fpc  u:object_r:hal_fingerprint_default_exec:s0
+/vendor/bin/hw/android\.hardware\.neuralnetworks-shim-service-mtk-lazy      u:object_r:mtk_hal_neuralnetworks_exec:s0
+/vendor/bin/hw/android\.hardware\.sensors-service\.multihal-mtk              u:object_r:hal_sensors_default_exec:s0
+/vendor/bin/hw/android\.hardware\.usb-aidl-service\.mediatekv1\.0           u:object_r:mtk_hal_usb_exec:s0
+/vendor/bin/hw/android\.hardware\.usb\.gadget-service\.mediatekv1\.1        u:object_r:mtk_hal_usb_exec:s0
+/vendor/bin/hw/com\.motorola\.hardware\.display\.panel-service              u:object_r:hal_motpanel_default_exec:s0
+/vendor/bin/hw/com\.motorola\.hardware\.display\.touch-service              u:object_r:hal_mottouch_default_exec:s0
+/vendor/bin/hw/motorola\.hardware\.camera\.imgtuner\.aidl-service           u:object_r:hal_imagetuner_default_exec:s0
+/vendor/bin/hw/motorola\.hardware\.haptic-service                           u:object_r:hal_mothaptic_default_exec:s0
+/vendor/bin/hw/motorola\.hardware\.health\.storage@1\.0-service             u:object_r:hal_motstorage_default_exec:s0
+/vendor/bin/hw/motorola\.hardware\.input@1\.1-service                       u:object_r:hal_motinput_default_exec:s0
+/vendor/bin/hw/motorola\.hardware\.mtk\.fm-service                          u:object_r:hal_motfm_default_exec:s0
+/vendor/bin/hw/motorola\.hardware\.sarwifi-srv                              u:object_r:hal_motsarwifi_default_exec:s0
+/vendor/bin/hw/motorola\.hardware\.sensorscalibrate-service                 u:object_r:hal_sensorscalibrate_default_exec:s0
+/vendor/bin/hw/vendor\.dolby\.dms\.service                                  u:object_r:hal_dms_default_exec:s0
+/vendor/bin/hw/vendor\.dolby\.media\.c2@1\.0-service                        u:object_r:mediacodec_exec:s0
+/vendor/bin/hw/vendor\.mediatek\.hardware\.gnss\.batching-service           u:object_r:mtk_hal_batching_exec:s0
+/vendor/bin/hw/vendor\.nxp\.hardware\.nfc@1\.2-service                      u:object_r:hal_nfc_default_exec:s0
+/vendor/bin/hw/wpa_supplicant_mtk                                          u:object_r:hal_wifi_supplicant_default_exec:s0
+/vendor/bin/nxpnfcinfo                  u:object_r:nxpnfcinfo_exec:s0
+
+# Start scripts
+/vendor/bin/init\.mmi\.attest_model\.sh     u:object_r:init_mmi_exec:s0
+/vendor/bin/init\.mmi\.backup\.trustlet\.sh u:object_r:init_trustlet_backup_exec:s0
+/vendor/bin/init\.mmi\.block_perm\.sh       u:object_r:init_block_perm_exec:s0
+/vendor/bin/init\.mmi\.boot\.sh             u:object_r:init_mmi_exec:s0
+/vendor/bin/init\.mmi\.cap\.sh              u:object_r:init_capsensor_exec:s0
+/vendor/bin/init\.mmi\.touch\.sh            u:object_r:init_touch_exec:s0
+/vendor/bin/init\.mmi\.usb\.sh              u:object_r:init_usb_exec:s0
+/vendor/bin/init\.oem\.fingerprint2\.sh     u:object_r:init_fingerprint_exec:s0
+/vendor/bin/init\.oem\.hw\.sh               u:object_r:init_mmi_exec:s0
+
+# Sysfs. The numbers change, so genfs_contexts can't label these.
+/sys/devices/(.*/)?wakeup[0-9]+(/.*)?       u:object_r:sysfs_wakeup:s0
+
+# Libraries that apps load
+# (also vendor/etc/public.libraries.txt, for Motorola Camera)
+/vendor/etc/gralloc(/.*)?                                   u:object_r:same_process_hal_file:s0
+/vendor/lib64/(mt6835/)?libarm_egl_properties_sysprop\.so   u:object_r:same_process_hal_file:s0
+/vendor/lib64/(mt6835/)?libarm_gralloc_properties_sysprop\.so u:object_r:same_process_hal_file:s0
+/vendor/lib64/(mt6835/)?liblibarm_mali_config_sysprops\.so  u:object_r:same_process_hal_file:s0
+/vendor/lib64/libanc_sn(_adapter_[a-z_]+)?\.so               u:object_r:same_process_hal_file:s0
+/vendor/lib64/libarcsoft_portrait_distortion_correction\.so u:object_r:same_process_hal_file:s0
+/vendor/lib64/libiqi_bridge\.so                             u:object_r:same_process_hal_file:s0
+/vendor/lib64/libmotoisphidlclient\.so                      u:object_r:same_process_hal_file:s0
+/vendor/lib64/libmpbase\.so                                 u:object_r:same_process_hal_file:s0
+/vendor/lib64/libportrait_repair_ppl3_ocl\.so               u:object_r:same_process_hal_file:s0
+/vendor/lib64/libsdk_sr\.so                                 u:object_r:same_process_hal_file:s0
+/vendor/lib64/vendor\.mediatek\.hardware\.camera\.isphal@1\.[01]\.so u:object_r:same_process_hal_file:s0

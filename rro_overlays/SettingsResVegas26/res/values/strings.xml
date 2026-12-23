@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: 2026 Gavin-Guiii
+    SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Face unlock setup. These are empty in AOSP. -->
+    <string name="security_settings_face_enroll_education_message">On the next screen, center your face in the circle</string>
+    <string name="security_settings_face_enroll_education_message_accessibility">On the next screen, hold your phone at eye level</string>
+    <string name="security_settings_face_enroll_introduction_accessibility_expanded">When using Face Unlock, your face needs to be directly in front of your phone.</string>
+    <string name="security_settings_face_enroll_introduction_info_title">Keep in mind</string>
+    <string name="security_settings_face_enroll_introduction_info_looking">Looking at the phone can unlock it even when you don\u2019t intend to. Your phone can also be unlocked by someone who looks a lot like you, or if someone holds it up to your face.</string>
+    <string name="security_settings_face_enroll_introduction_info_less_secure">Using your face to unlock your phone is less secure than a fingerprint or a strong pattern, PIN, or password</string>
+    <string name="security_settings_face_enroll_introduction_info_glasses">Glasses or lightly tinted sunglasses are OK.</string>
+    <string name="security_settings_face_enroll_introduction_how_title">How it works</string>
+    <string name="security_settings_face_enroll_introduction_how_message">The front camera takes images of your face to create a face model. It can only unlock the phone, apps can\u2019t use it.</string>
+    <string name="security_settings_face_enroll_introduction_control_title">You\u2019re in control</string>
+    <string name="security_settings_face_enroll_introduction_control_message">You can delete your face model or turn off Face Unlock at any time in Settings. The face model stays on the phone until you delete it.</string>
+    <!-- The default text mentions purchases and apps -->
+    <string name="security_settings_face_enroll_introduction_message">Use your face to unlock your phone.</string>
+</resources>

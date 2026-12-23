@@ -1,0 +1,25 @@
+allow hal_audio_default input_device:dir search;
+allow hal_audio_default input_device:chr_file r_file_perms;
+
+# Speaker calibration
+allow hal_audio_default mnt_vendor_file:dir search;
+allow hal_audio_default persist_data_file:dir search;
+allow hal_audio_default persist_data_file:file r_file_perms;
+r_dir_file(hal_audio_default, persist_factory_file)
+
+r_dir_file(hal_audio_default, sysfs_batteryinfo)
+
+# Dolby
+allow hal_audio_default hal_dms_service:service_manager find;
+binder_call(hal_audio_default, hal_dms_default)
+binder_call(hal_dms_default, hal_audio_default)
+
+allow hal_audio_default fwk_sensor_hwservice:hwservice_manager find;
+
+set_prop(hal_audio_default, vendor_mot_audio_prop)
+
+# Voice calls
+allow hal_audio_default rild:unix_stream_socket connectto;
+
+allow hal_audio_default sysfs_aw_cali_re:file w_file_perms;
+r_dir_file(hal_audio_default, sysfs_input)

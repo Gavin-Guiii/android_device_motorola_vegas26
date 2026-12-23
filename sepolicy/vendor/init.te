@@ -1,3 +1,6 @@
 # init relabels the symlinks in /dev/block/by-name/ at boot
 allow init boot_block_device:lnk_file relabelto;
 allow init metadata_block_device:lnk_file relabelto;
+
+# Product persist partition
+allow init mnt_product_file:dir mounton;

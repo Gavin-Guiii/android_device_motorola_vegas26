@@ -46,12 +46,25 @@ TARGET_COPY_OUT_ODM := vendor/odm
 BOARD_SYSTEMIMAGE_FILE_SYSTEM_TYPE := erofs
 BOARD_SYSTEM_EXTIMAGE_FILE_SYSTEM_TYPE := erofs
 BOARD_PRODUCTIMAGE_FILE_SYSTEM_TYPE := erofs
+BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := erofs
 BOARD_VENDOR_DLKMIMAGE_FILE_SYSTEM_TYPE := erofs
 BOARD_SYSTEM_DLKMIMAGE_FILE_SYSTEM_TYPE := erofs
 
-# The stock vendor image is used as is
-VEGAS26_PREBUILT_IMAGES := vendor/motorola/vegas26/images
-BOARD_PREBUILT_VENDORIMAGE := $(VEGAS26_PREBUILT_IMAGES)/vendor.img
+# VINTF. The vendor repo has the fragments of the stock services.
+DEVICE_MANIFEST_FILE := $(DEVICE_PATH)/manifest.xml
+DEVICE_MATRIX_FILE := $(DEVICE_PATH)/compatibility_matrix.xml
+DEVICE_PRODUCT_COMPATIBILITY_MATRIX_FILE := $(DEVICE_PATH)/framework_compatibility_matrix.xml
+
+# Patch level of the stock vendor. Don't change it: KeyMint binds the keys to
+# it, and with another value /data may no longer decrypt, also after going back
+# to the stock vendor.
+VENDOR_SECURITY_PATCH := 2026-08-01
+
+# Stock vendor users and groups
+TARGET_FS_CONFIG_GEN := $(DEVICE_PATH)/config.fs
+
+# Stock vendor properties
+TARGET_VENDOR_PROP := $(DEVICE_PATH)/vendor.prop
 
 # Boot images, header v4, values from the stock images:
 #   boot         kernel only (see bootimg.mk)
@@ -93,6 +106,8 @@ TARGET_SCREEN_DENSITY := 390
 # Kernel: Motorola MMI-W1WEOS36.48-22-3-3-4-7 source with Google's
 # android13-5.15 GKI releases merged in
 TARGET_BOARD_PLATFORM := mt6835
+# ro.product.board, as on stock
+TARGET_BOOTLOADER_BOARD_NAME := vegas
 BOARD_KERNEL_IMAGE_NAME := Image.gz
 TARGET_KERNEL_SOURCE := kernel/motorola/vegas26
 TARGET_KERNEL_CONFIG := \
@@ -231,7 +246,8 @@ AB_OTA_PARTITIONS := \
 # AVB is off. Flash the stock vbmeta with verification disabled:
 #   fastboot --disable-verity --disable-verification flash vbmeta vbmeta.img
 
-# SELinux: the system uses the stock vendor policy, so sepolicy/vendor
-# only reaches recovery
-SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
+# SELinux. device/mediatek/sepolicy_vndr has the common MediaTek rules.
+include device/mediatek/sepolicy_vndr/SEPolicy.mk
+
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private

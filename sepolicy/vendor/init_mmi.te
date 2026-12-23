@@ -1,0 +1,30 @@
+# init.mmi.boot.sh, init.mmi.attest_model.sh and init.oem.hw.sh: hardware variant
+type init_mmi, domain;
+type init_mmi_exec, exec_type, file_type, vendor_file_type;
+
+init_daemon_domain(init_mmi)
+
+allow init_mmi vendor_shell_exec:file rx_file_perms;
+allow init_mmi vendor_toolbox_exec:file rx_file_perms;
+allow init_mmi kmsg_device:chr_file w_file_perms;
+
+# motobox parses vhw.xml
+allow init_mmi vendor_file:file rx_file_perms;
+
+# utags.ko
+allow init_mmi self:capability sys_module;
+allow init_mmi vendor_file:system module_load;
+allow init_mmi kernel:key search;
+
+allow init_mmi proc_bootinfo:file r_file_perms;
+allow init_mmi proc_cmdline:file r_file_perms;
+allow init_mmi proc_hwconf:dir r_dir_perms;
+allow init_mmi proc_hwconf:file rw_file_perms;
+
+allow init_mmi mnt_vendor_file:dir search;
+allow init_mmi persist_data_file:dir search;
+allow init_mmi persist_data_file:file r_file_perms;
+r_dir_file(init_mmi, persist_factory_file)
+
+set_prop(init_mmi, vendor_mot_hw_prop)
+set_prop(init_mmi, vendor_mot_iccid_prop)

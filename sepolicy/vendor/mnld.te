@@ -1,0 +1,2 @@
+# Sensors for dead reckoning
+allow mnld hf_manager_device:chr_file rw_file_perms;

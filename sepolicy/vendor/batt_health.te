@@ -1,0 +1,24 @@
+# Battery age and cycle count
+type batt_health, domain;
+type batt_health_exec, exec_type, file_type, vendor_file_type;
+
+init_daemon_domain(batt_health)
+
+allow batt_health self:netlink_kobject_uevent_socket create_socket_perms_no_ioctl;
+
+allow batt_health sysfs:dir r_dir_perms;
+r_dir_file(batt_health, sysfs_batteryinfo)
+allow batt_health sysfs_batteryinfo:file w_file_perms;
+r_dir_file(batt_health, sysfs_power_supply)
+r_dir_file(batt_health, sysfs_thermal)
+
+allow batt_health mnt_vendor_file:dir search;
+allow batt_health persist_data_file:dir search;
+allow batt_health persist_batt_file:dir rw_dir_perms;
+allow batt_health persist_batt_file:file create_file_perms;
+
+allow batt_health proc_hwconf:dir search;
+allow batt_health proc_hwconf:file rw_file_perms;
+
+# Probes for properties that only stock has
+dontaudit batt_health default_prop:file r_file_perms;

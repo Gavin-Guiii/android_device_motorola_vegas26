@@ -1,0 +1,33 @@
+# Data
+type fps_data_file, file_type, data_file_type;
+type imager_data_file, file_type, data_file_type;
+type tetras_data_file, file_type, data_file_type;
+type touchrec_data_file, file_type, data_file_type;
+type vendor_dolby_file, file_type, data_file_type;
+
+# Persist. The names are the stock ones: the labels are saved in the partition.
+type persist_batt_file, file_type;
+type persist_camera_file, file_type;
+type persist_factory_file, file_type;
+type persist_fps_file, file_type;
+type persist_goodix_file, file_type;
+type persist_mobicore_data_file, file_type;
+
+# Trustlet backup partition
+type mnt_vendor_trustlet_file, file_type;
+
+# Utags
+type proc_bootinfo, fs_type, proc_type;
+type proc_hwconf, fs_type, proc_type;
+
+# Speaker test buffer
+type proc_tiktap_buf, fs_type, proc_type;
+
+# Sysfs
+type sysfs_aw_cali_re, fs_type, sysfs_type;
+type sysfs_capsense, fs_type, sysfs_type;
+type sysfs_fpc, fs_type, sysfs_type;
+type sysfs_input, fs_type, sysfs_type;
+type sysfs_mmi_stow_class, fs_type, sysfs_type;
+type sysfs_panel_info, fs_type, sysfs_type;
+type sysfs_touchclass, fs_type, sysfs_type;

@@ -21,7 +21,7 @@ run the result on my own phone.
 | `init_boot` | generic ramdisk |
 | `vendor_boot` | DTB, modules, first-stage fstab, Lineage recovery |
 | `system`, `system_ext`, `product` | LineageOS |
-| `vendor` | stock image (Android 13, VNDK 33) |
+| `vendor` | built from stock blobs and AOSP, SELinux policy from source |
 | `dtbo`, `vbmeta`, firmware | stock, not touched |
 
 ## Build

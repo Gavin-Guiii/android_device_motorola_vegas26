@@ -183,13 +183,6 @@ PRODUCT_PACKAGES += \
     FMRadio \
     FMRadioResVegas26
 
-# Off-mode charging: the stock charger UI (MTK kpoc_charger) lives in Moto's
-# system image, so with ours the phone hangs on the bootloader's charge image.
-# Moto's init.mmi.rc then reboots with "reboot,tks-charger", a normal reboot,
-# so plugging in a powered-off phone boots Android instead.
-PRODUCT_SYSTEM_EXT_PROPERTIES += \
-    persist.sys.tksautoboot=1
-
 # USB accessory (AOA) IDs, needed by Android Auto. Stock sets them in system.
 PRODUCT_PACKAGES += \
     init.vegas26.usb.rc

@@ -23,6 +23,10 @@ system_ext/priv-app/MtkTelephonyAssist/MtkTelephonyAssist.apk
 vendor_dlkm/lib/modules/fpsgo.ko;EXTRACT_ONLY
 
 # Audio
+vendor/lib64/android.hardware.audio.common@7.0-util.so:vendor/lib64/android.hardware.audio.common@7.0-util-v33.so;FIX_SONAME
+vendor/lib64/android.hardware.audio.common@7.1-util.so:vendor/lib64/android.hardware.audio.common@7.1-util-v33.so;FIX_SONAME
+vendor/lib64/android.hardware.audio@7.0-util.so:vendor/lib64/android.hardware.audio@7.0-util-v33.so;FIX_SONAME
+vendor/lib64/android.hardware.audio@7.1-util.so:vendor/lib64/android.hardware.audio@7.1-util-v33.so;FIX_SONAME
 vendor/lib64/audioclient-types-aidl-cpp.so:vendor/lib64/audioclient-types-aidl-cpp-v33.so;FIX_SONAME
 vendor/lib64/libalsautils.so:vendor/lib64/libalsautils-v33.so;FIX_SONAME
 vendor/lib64/libaudioclient_aidl_conversion.so:vendor/lib64/libaudioclient_aidl_conversion-v33.so;FIX_SONAME

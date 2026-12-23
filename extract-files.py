@@ -48,6 +48,38 @@ lib_fixups: lib_fixups_user_type = {
 # Libraries whose C++ classes changed since Android 13. The blobs create such
 # objects themselves with the old size, so they need the old libraries.
 OLD_LIBS: Dict[str, Tuple[str, List[str]]] = {
+    # Android 17 has bigger structs in system/audio.h (codec_provenance,
+    # speaker_layout_channel_mask): the audio HAL crashed with Bluetooth audio
+    'android.hardware.audio.common@7.0-util.so': (
+        'android.hardware.audio.common@7.0-util-v33.so',
+        [
+            'vendor/lib64/android.hardware.audio@7.0-util-v33.so',
+            'vendor/lib64/hw/android.hardware.audio@7.0-impl-mediatek.so',
+            'vendor/lib64/hw/audio.primary.mediatek.so',
+            'vendor/lib64/libaudioprimarydevicehalifclient.so',
+        ],
+    ),
+    'android.hardware.audio.common@7.1-util.so': (
+        'android.hardware.audio.common@7.1-util-v33.so',
+        [
+            'vendor/lib64/android.hardware.audio@7.1-util-v33.so',
+            'vendor/lib64/hw/android.hardware.audio@7.1-impl-mediatek.so',
+            'vendor/lib64/hw/audio.primary.mediatek.so',
+            'vendor/lib64/libaudioprimarydevicehalifclient.so',
+        ],
+    ),
+    'android.hardware.audio@7.0-util.so': (
+        'android.hardware.audio@7.0-util-v33.so',
+        [
+            'vendor/lib64/hw/android.hardware.audio@7.0-impl-mediatek.so',
+        ],
+    ),
+    'android.hardware.audio@7.1-util.so': (
+        'android.hardware.audio@7.1-util-v33.so',
+        [
+            'vendor/lib64/hw/android.hardware.audio@7.1-impl-mediatek.so',
+        ],
+    ),
     'android.hardware.graphics.composer@2.1-resources.so': (
         'android.hardware.graphics.composer@2.1-resources-v33.so',
         [

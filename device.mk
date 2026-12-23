@@ -116,6 +116,7 @@ PRODUCT_PACKAGES += \
 # Features declared by the vendor partition
 PRODUCT_PACKAGES += \
     android.hardware.audio.low_latency.prebuilt.xml \
+    android.hardware.biometrics.face.prebuilt.xml \
     android.hardware.bluetooth_le.prebuilt.xml \
     android.hardware.hardware_keystore_V2.xml \
     android.hardware.sensor.accelerometer.prebuilt.xml \

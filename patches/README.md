@@ -4,32 +4,9 @@ These are not applied by the build. Apply them by hand after every `repo sync`:
 
 | Directory | Target repo | Apply |
 |---|---|---|
-| `device_lineage_sepolicy/` | `device/lineage/sepolicy` | in order: `git -C device/lineage/sepolicy apply <patch>` |
 | `packages_modules_Bluetooth/` | `packages/modules/Bluetooth` | `git -C packages/modules/Bluetooth apply <patch>` |
 | `frameworks_base/` | `frameworks/base` | `git -C frameworks/base apply <patch>` |
 | `packages_apps_FMRadio/` | `packages/apps/FMRadio` | `git -C packages/apps/FMRadio apply <patch>` |
-
-## device_lineage_sepolicy
-
-The Lineage common sepolicy assumes the device builds its own vendor
-sepolicy and labels some `vendor.*` properties. The stock Moto vendor labels
-the same properties differently. The common sepolicy is included last by
-`build/make/core/config.mk`, so the device tree can't override it.
-
-**0001-drop-vendor.camera.aux.packagelist**
-- Both Lineage and the stock vendor define `vendor.camera.aux.packagelist`.
-  init rejects duplicate prefixes (`Duplicate prefix match detected` →
-  `Failed to initialize property area`) and the device reboots.
-- Effect: the Moto camera HAL is fine; Lineage's aux camera exposure for
-  third-party apps is not available.
-
-**0002-drop-vendor.nfc-file_name-labels**
-- Lineage labels `persist.vendor.nfc.config_file_name` / `fw_file_name` as
-  `vendor_persist_nfc_prop`, overriding the stock prefix label
-  `vendor_mot_nfc_prop`. Moto's `vendor_nxpnfcinfo` can't set them, so the
-  NFC HAL (started by that property) never starts.
-- Dropping the Lineage labels lets the stock tool pick the right config, as
-  on stock.
 
 ## packages_modules_Bluetooth
 

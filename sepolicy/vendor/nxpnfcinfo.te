@@ -6,3 +6,4 @@ init_daemon_domain(nxpnfcinfo)
 
 allow nxpnfcinfo nfc_device:chr_file rw_file_perms;
 set_prop(nxpnfcinfo, vendor_mot_nfc_prop)
+set_prop(nxpnfcinfo, vendor_persist_nfc_prop)

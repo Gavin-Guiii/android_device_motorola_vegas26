@@ -53,6 +53,7 @@ BOARD_SYSTEM_DLKMIMAGE_FILE_SYSTEM_TYPE := erofs
 # VINTF. The vendor repo has the fragments of the stock services.
 DEVICE_MANIFEST_FILE := $(DEVICE_PATH)/manifest.xml
 DEVICE_MATRIX_FILE := $(DEVICE_PATH)/compatibility_matrix.xml
+DEVICE_PRODUCT_COMPATIBILITY_MATRIX_FILE := $(DEVICE_PATH)/framework_compatibility_matrix.xml
 
 # Patch level of the stock vendor. Don't change it: KeyMint binds the keys to
 # it, and with another value /data may no longer decrypt, also after going back

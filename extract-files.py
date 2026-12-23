@@ -128,6 +128,14 @@ OLD_LIBS: Dict[str, Tuple[str, List[str]]] = {
             'vendor/lib64/hw/android.hardware.audio@7.1-impl-mediatek.so',
         ],
     ),
+    # The current library takes an ANativeWindow, the face HAL passes a
+    # native_handle_t
+    'libcamera2ndk_vendor.so': (
+        'libcamera2ndk_vendor-v33.so',
+        [
+            'vendor/bin/hw/android.hardware.biometrics.face-service.face-isv',
+        ],
+    ),
     'libchrome.so': (
         'libchrome-v33.so',
         [
@@ -296,6 +304,7 @@ OLD_LIBS: Dict[str, Tuple[str, List[str]]] = {
         [
             'vendor/lib64/hw/sensors.mediatek.V2.0.so',
             'vendor/lib64/libaudioclient_aidl_conversion-v33.so',
+            'vendor/lib64/libcamera2ndk_vendor-v33.so',
             'vendor/lib64/libcodec2_mtk_c2store.so',
             'vendor/lib64/libcodec2_mtk_vdec.so',
             'vendor/lib64/libcodec2_mtk_venc.so',

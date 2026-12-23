@@ -5,7 +5,6 @@ com.fingerprints.extension::IFpcFingerprintAuthenticator                    u:ob
 com.motorola.hardware.biometric.fingerprint::IMotoFingerPrint               u:object_r:hal_fingerprint_hwservice:s0
 com.motorola.hardware.biometric.fingerprint::IMotoFingerPrintSensorTest     u:object_r:hal_fingerprint_hwservice:s0
 motorola.hardware.camera.provider::ICameraProvider                          u:object_r:hal_camera_hwservice:s0
-motorola.hardware.fdrcontrol::IFdrControl                                   u:object_r:hal_fdrcontrol_hwservice:s0
 motorola.hardware.health.storage::IMotStorage                               u:object_r:hal_motstorage_hwservice:s0
 motorola.hardware.input::IMotInput                                          u:object_r:hal_motinput_hwservice:s0
 motorola.hardware.wifi.hostapd::IHostapdMot                                 u:object_r:hal_wifi_hostapd_hwservice:s0

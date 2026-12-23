@@ -2186,10 +2186,8 @@ vendor/etc/md/plmn/TS25/9/01.txt
 vendor/etc/md/plmn/TS25/raw_ts25.txt
 
 # Motorola
-vendor/bin/hw/motorola.hardware.fdrcontrol@1.2-service
 vendor/bin/hw/motorola.hardware.input@1.1-service
-vendor/bin/motobox;SYMLINK=bootloaderlog,expat,fdrcontrol,fotacontrol,getconfig,masterclear,poweroffcontrol,ptf,setconfig,ufsgetsn
-vendor/etc/init/motorola.hardware.fdrcontrol@1.2-service.rc
+vendor/bin/motobox;SYMLINK=bootloaderlog,expat,fotacontrol,getconfig,poweroffcontrol,ptf,setconfig,ufsgetsn
 vendor/etc/init/motorola.hardware.input@1.1-service.rc
 vendor/etc/motorola/12m/Factory_SW_Logo.jpg
 vendor/etc/motorola/12m/fac_test_config.xml
@@ -2199,13 +2197,9 @@ vendor/etc/motorola/12m/tcmd_leds.cfg
 vendor/etc/motorola/tcmd/cid_template.dat
 vendor/etc/motorola/tcmd/cid_template.locked
 vendor/etc/motorola/tcmd/cid_template.unlocked
-vendor/etc/vintf/manifest/fdrcontrol_1.2_manifest.xml
 vendor/etc/vintf/manifest/motorola.hardware.input@1.1-service.xml
 vendor/lib64/libmotohid.so
 vendor/lib64/liboem_specific.so
-vendor/lib64/motorola.hardware.fdrcontrol@1.0.so
-vendor/lib64/motorola.hardware.fdrcontrol@1.1.so
-vendor/lib64/motorola.hardware.fdrcontrol@1.2.so
 vendor/lib64/motorola.hardware.input@1.0.so
 vendor/lib64/motorola.hardware.input@1.1.so
 vendor/lib64/motorola.hardware.tcmd@1.0.so

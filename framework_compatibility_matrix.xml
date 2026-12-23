@@ -71,14 +71,6 @@
             <instance>default</instance>
         </interface>
     </hal>
-    <hal format="hidl">
-        <name>motorola.hardware.fdrcontrol</name>
-        <version>1.2</version>
-        <interface>
-            <name>IFdrControl</name>
-            <instance>default</instance>
-        </interface>
-    </hal>
     <hal format="aidl">
         <name>motorola.hardware.haptic</name>
         <version>2</version>

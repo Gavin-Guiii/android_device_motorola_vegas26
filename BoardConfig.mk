@@ -13,7 +13,7 @@ TARGET_CPU_ABI := arm64-v8a
 # Same tuning as stock ART (dalvik.vm.isa.arm64.variant=cortex-a55)
 TARGET_CPU_VARIANT := cortex-a55
 
-# The stock vendor is frozen at Android 13 (vendor API 33)
+# The stock vendor blobs are from Android 13 (vendor API 33)
 BOARD_SHIPPING_API_LEVEL := 33
 
 # Dynamic partitions, values from the stock super.img metadata

@@ -4,8 +4,6 @@
 #
 
 # Virtual A/B with compression and userspace snapshots, as on stock.
-# Note: PRODUCT_VENDOR_PROPERTIES only reach the vendor partition, which is
-# stock, so they don't apply on the system (only in recovery).
 $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/android_t_baseline.mk)
 # fsck.f2fs, e2fsck and linker64 in vendor_boot, needed before /metadata is mounted
 $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/launch_with_vendor_ramdisk.mk)
@@ -20,7 +18,7 @@ PRODUCT_USE_DYNAMIC_PARTITIONS := true
 # Shipping API level 33, as Motorola builds it (stock overrides it to 36 at
 # the end of vendor build.prop). At 34 or lower the build includes the HIDL
 # base packages (hwservicemanager, hidl.allocator, ...) that the Android 13
-# vendor requires.
+# blobs require.
 PRODUCT_SHIPPING_API_LEVEL := 33
 PRODUCT_ODM_PROPERTIES += \
     ro.product.first_api_level=36
@@ -137,8 +135,8 @@ PRODUCT_PACKAGES += \
     android.software.verified_boot.prebuilt.xml \
     handheld_core_hardware.prebuilt.xml
 
-# Overlays. Stock keeps these in product, which is replaced. The overlays in
-# the stock vendor (brightness curve etc.) still apply.
+# Overlays. Stock keeps these in product. The ones that stock has in vendor
+# (brightness curve etc.) are in the vendor repo.
 PRODUCT_PACKAGES += \
     FrameworksResVegas26 \
     SystemUIResVegas26 \

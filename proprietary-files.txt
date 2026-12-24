@@ -34,7 +34,6 @@ vendor/lib64/libaudiofoundation.so:vendor/lib64/libaudiofoundation-v33.so;FIX_SO
 vendor/lib64/libmediautils_vendor.so:vendor/lib64/libmediautils_vendor-v33.so;FIX_SONAME
 vendor/lib64/libnbaio_mono.so:vendor/lib64/libnbaio_mono-v33.so;FIX_SONAME
 vendor/bin/audiocmdservice_atci
-vendor/bin/aw883xx_cali
 vendor/bin/hw/android.hardware.audio.service.mediatek
 vendor/bin/mt6660_calibration
 vendor/bin/rt5512_calibration
@@ -232,8 +231,6 @@ vendor/etc/audio_param/Volume_AudioParam.xml
 vendor/etc/audio_param/Volume_ParamUnitDesc.xml
 
 # Bluetooth and FM
-vendor/bin/autobt
-vendor/bin/bt_dump
 vendor/bin/hw/android.hardware.bluetooth@1.1-service-mediatek
 vendor/bin/hw/motorola.hardware.mtk.fm-service
 vendor/etc/bt_stack_debug.conf
@@ -856,7 +853,6 @@ vendor/lib64/mt6835/mtk000_mipi_raw_IdxMgr.so;SYMLINK=vendor/lib64/mtk000_mipi_r
 vendor/lib64/mt6835/mtk000_mipi_raw_tuning.so;SYMLINK=vendor/lib64/mtk000_mipi_raw_tuning.so
 
 # Debugging and factory
-vendor/bin/ated
 vendor/bin/meta_tst
 vendor/bin/mt6835/dumpfaultd.mt6835;SYMLINK=vendor/bin/dumpfaultd,vendor/bin/dumpfaultd.mt6835
 vendor/etc/factory.ini
@@ -2253,13 +2249,10 @@ vendor/lib64/vendor.mediatek.hardware.neuropilot.agent@1.2.so
 
 # NFC and secure element
 vendor/lib64/libchrome.so:vendor/lib64/libchrome-v33.so;FIX_SONAME
-vendor/bin/SN1X0__RF-On.txt
 vendor/bin/hw/android.hardware.secure_element@1.2-service-mediatek
 vendor/bin/hw/android.hardware.secure_element_snxxx@1.2-service;MODULE_SUFFIX=_vendor
 vendor/bin/hw/vendor.nxp.hardware.nfc@1.2-service
 vendor/bin/nxpnfcinfo
-vendor/bin/pnscr
-vendor/bin/pnscr_cal
 vendor/etc/init/android.hardware.secure_element@1.2-service-mediatek.rc
 vendor/etc/init/android.hardware.secure_element_snxxx@1.2-service.rc
 vendor/etc/init/vendor.nxp.hardware.nfc@1.2-service.rc
@@ -2405,7 +2398,6 @@ vendor/lib64/vendor.mediatek.hardware.power@2.0.so
 
 # Radio and IMS
 vendor/bin/atcid
-vendor/bin/batch
 vendor/bin/bip_ap
 vendor/bin/ccci_mdinit
 vendor/bin/ccci_rpcd
@@ -2581,7 +2573,6 @@ vendor/usr/keylayout/ReadyForAirRemote_Keyboard.kl
 vendor/usr/keylayout/uinput_nav.kl
 
 # Trustonic TEE
-vendor/bin/TBaseDeviceBinding
 vendor/bin/hw/android.hardware.security.keymint@2.0-service.trustonic
 vendor/bin/hw/vendor.trustonic.tee@1.1-service
 vendor/bin/mcDriverDaemon
@@ -2737,8 +2728,6 @@ vendor/bin/mtk_pkm_service
 vendor/bin/netdagent
 vendor/bin/netdc
 vendor/bin/stp_dump3
-vendor/bin/wifi_dump
-vendor/bin/wifitest
 vendor/bin/wlan_assistant
 vendor/bin/wmt_launcher
 vendor/bin/wmt_loader
@@ -2790,7 +2779,6 @@ vendor/lib64/vendor.mediatek.hardware.nwk_opt@1.0.so
 
 # Miscellaneous
 vendor/bin/chipinfo
-vendor/bin/kpreadwrite
 vendor/bin/mtk_plpath_utils_ota
 vendor/bin/mtkconverter
 vendor/etc/SwadCalib.bin

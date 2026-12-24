@@ -13,4 +13,7 @@ binder_call(hal_face_default, cameraserver)
 binder_call(cameraserver, hal_face_default)
 hal_client_domain(hal_face_default, hal_graphics_allocator)
 
+get_prop(hal_face_default, camera_config_prop)
 set_prop(hal_face_default, vendor_tetras_prop)
+# Looks for properties of the stock framework
+dontaudit hal_face_default default_prop:file r_file_perms;

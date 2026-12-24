@@ -39,8 +39,8 @@ them.
 ## packages_apps_FMRadio
 
 **0001-use-moto-fm-hal**
-- Problem: FMRadio opens `/dev/fm` itself, but on the stock vendor only
-  vendor domains may open it. The stock `motorola.hardware.mtk.fm-service`
+- Problem: FMRadio opens `/dev/fm` itself, but only vendor domains may
+  open it. The stock `motorola.hardware.mtk.fm-service`
   owns the device and only `platform_app` and `system_server` may call it.
 - Fix: a new `libfmjni` backend, `fmr_hal.cpp`, sends every `FMR_*` call to
   the Moto FM HAL (`motorola.hardware.mtk.fm.IFM/default`). It is selected
@@ -56,7 +56,7 @@ them.
   it in `rro_overlays/FMRadioResVegas26`, so FM works without wired
   headphones (weaker signal). The existing property
   `ro.vendor.builtin_fm_antenna_support` can't be used: it is a vendor
-  property and the stock vendor sepolicy doesn't let `platform_app` read it.
+  property that `platform_app` may not read.
 - Receive only: the MT6631 has no FM transmitter.
 
 ## frameworks_base

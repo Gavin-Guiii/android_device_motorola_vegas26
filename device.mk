@@ -24,11 +24,11 @@ PRODUCT_ODM_PROPERTIES += \
     ro.product.first_api_level=36
 
 # Device IDs the TEE knows, as in the stock vendor properties. Without them apps
-# ask KeyMint to attest our own names and get CANNOT_ATTEST_IDS. The model is
-# set by init.mmi.rc.
+# ask KeyMint to attest our own names and get CANNOT_ATTEST_IDS.
 PRODUCT_BRAND_FOR_ATTESTATION := motorola
 PRODUCT_DEVICE_FOR_ATTESTATION := vegas
 PRODUCT_MANUFACTURER_FOR_ATTESTATION := motorola
+PRODUCT_MODEL_FOR_ATTESTATION := vegas
 PRODUCT_NAME_FOR_ATTESTATION := vegas_og_vext
 
 # Properties the build adds to vendor that stock doesn't have. init.mmi.rc sets

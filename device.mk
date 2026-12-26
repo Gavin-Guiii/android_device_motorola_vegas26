@@ -202,13 +202,14 @@ PRODUCT_PACKAGES += \
     init.vegas26.usb.rc
 
 # Preferred network 26 (NR/LTE/GSM/WCDMA) for both SIM slots. Stock sets it in
-# product; without it the default is 0 (WCDMA preferred).
-PRODUCT_PRODUCT_PROPERTIES += \
+# product; without it the default is 0 (WCDMA preferred). This and the Bluetooth
+# and key provisioning properties below are in vendor, so GSIs get them too.
+PRODUCT_VENDOR_PROPERTIES += \
     ro.telephony.default_network=26,26
 
 # Bluetooth profiles. Since Android 13 each one is off unless enabled.
-# Stock sets them in system. Same list as stock.
-PRODUCT_PRODUCT_PROPERTIES += \
+# Stock sets them in system. Same list as stock; sap.server is in vendor.prop.
+PRODUCT_VENDOR_PROPERTIES += \
     bluetooth.profile.a2dp.source.enabled=true \
     bluetooth.profile.asha.central.enabled=true \
     bluetooth.profile.avrcp.target.enabled=true \
@@ -220,14 +221,13 @@ PRODUCT_PRODUCT_PROPERTIES += \
     bluetooth.profile.opp.enabled=true \
     bluetooth.profile.pan.nap.enabled=true \
     bluetooth.profile.pan.panu.enabled=true \
-    bluetooth.profile.pbap.server.enabled=true \
-    bluetooth.profile.sap.server.enabled=true
+    bluetooth.profile.pbap.server.enabled=true
 
 # Remote key provisioning: the TEE has no factory attestation keybox, keys
 # come from Google's RKP server (registered at the factory). Stock sets these
 # in product; without them keystore2 skips RKP and key attestation fails
 # (KeyMint error -38).
-PRODUCT_PRODUCT_PROPERTIES += \
+PRODUCT_VENDOR_PROPERTIES += \
     remote_provisioning.hostname=remoteprovisioning.googleapis.com \
     remote_provisioning.tee.rkp_only=1
 

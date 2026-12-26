@@ -472,6 +472,13 @@ blob_fixups: blob_fixups_user_type = {
     # Bluetooth audio uses the AOSP HAL. This one is loaded by name, if it exists
     'vendor/bin/hw/android.hardware.audio.service.mediatek': blob_fixup()
         .remove_needed('vendor.mediatek.hardware.bluetooth.audio-impl.so'),
+    # Without a value the feature counts as off, and MediaPlayer finds no decoder
+    # for portrait videos higher than 1440 (screen recordings: black preview)
+    'vendor/etc/media_codecs_c2.xml': blob_fixup()
+        .regex_replace(
+            '<Feature name="can-swap-width-height"/>',
+            '<Feature name="can-swap-width-height" required="true"/>',
+        ),
     # Game mode: waits for the MediaTek Bluetooth audio HAL, which is not used
     'vendor/etc/powerscntbl.xml': blob_fixup()
         .regex_replace(r'.*"PERF_RES_NET_BT_AUDIO_LOW_LATENCY".*\n', ''),

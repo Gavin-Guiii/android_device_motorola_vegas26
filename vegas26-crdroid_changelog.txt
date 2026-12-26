@@ -1,6 +1,13 @@
-crDroid-13.2-gapps-20261222
-- Fix slow charging with some PPS chargers
-- Boot into Android when charging a powered-off phone
+crDroid-13.2-gapps-20261226
+Big update: please back up your data and delete your face unlock before updating. You can enroll it again afterwards.
+
+- Build the vendor partition from source and extracted blobs
+- Remove unused Motorola services: wireless charging, factory tests, log collection
+- Use Motorola's face unlock implementation instead of crDroid's
+- Use LineageOS' charging control
+- Use the AOSP Bluetooth audio HAL
+- Fix charging while powered off
+- Update the kernel to 5.15.223 (android13-5.15-2026-12_r2)
 - Merge the latest crDroid changes
 
 Magisk/KernelSU: don't forget to tap "Install to inactive slot" before rebooting.

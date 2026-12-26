@@ -5,17 +5,6 @@
 -->
 <resources>
     <!--
-        Display cutout: the front camera hole (a circle).
-        Pixels, origin at the top center of the screen.
-        From the stock SystemUI config_frontBuiltInDisplayCutoutProtection
-        "M 503,67 a 37,37 ..." (origin top left): center (0,67), radius 37px.
-        Stock uses a larger 90x112px rectangle; this is the exact circle.
-    -->
-    <string translatable="false" name="config_mainBuiltInDisplayCutout">M 0,30 a 37,37 0 1 0 0,74 a 37,37 0 1 0 0,-74 Z</string>
-    <!-- Bounding rect of the circle above, reported to apps -->
-    <string translatable="false" name="config_mainBuiltInDisplayCutoutRectApproximation">M -37,30 L 37,30 L 37,104 L -37,104 Z</string>
-
-    <!--
         Doze. If config_dozeComponent is empty, doze is unavailable.
         Stock uses the AOSP DozeService.
     -->

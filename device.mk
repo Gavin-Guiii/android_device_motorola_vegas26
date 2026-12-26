@@ -136,8 +136,9 @@ PRODUCT_PACKAGES += \
     handheld_core_hardware.prebuilt.xml
 
 # Overlays. Stock keeps these in product. The ones that stock has in vendor
-# (brightness curve etc.) are in the vendor repo.
+# (brightness curve etc.) are in the vendor repo. DisplayResVegas26 is in vendor.
 PRODUCT_PACKAGES += \
+    DisplayResVegas26 \
     FrameworksResVegas26 \
     SystemUIResVegas26 \
     SettingsResVegas26 \

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 // Device config for framework-res (package android).
-// Installed to product, since vendor is the stock image.
+// Installed to product. The shape of the screen is in DisplayResVegas26.
 runtime_resource_overlay {
     name: "FrameworksResVegas26",
     product_specific: true,

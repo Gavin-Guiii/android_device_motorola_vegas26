@@ -486,6 +486,9 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libmnl.so', 'libmnl-mtk.so'),
     'vendor/etc/init/android.hardware.wifi.supplicant-service.rc': blob_fixup()
         .regex_replace('bin/hw/wpa_supplicant ', 'bin/hw/wpa_supplicant_mtk '),
+    # It has no SELinux label in the stock firmware either, so it never starts
+    'vendor/etc/init/hw/init.mmi.overlay.rc': blob_fixup()
+        .regex_replace(r'service vendor\.mot_vsync_psd .*\n(    .*\n)+\n', ''),
     (
         'vendor/lib64/libmtk-ril.so',
         'vendor/lib64/libmtkmipc-ril.so',

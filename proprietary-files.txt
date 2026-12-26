@@ -875,7 +875,6 @@ vendor/bin/hw/com.motorola.hardware.display.touch-service
 vendor/bin/hw/vendor.mediatek.hardware.mmlpq@V1-service
 vendor/bin/hw/vendor.mediatek.hardware.mms@1.7-service
 vendor/bin/hw/vendor.mediatek.hardware.pq_aidl-service
-vendor/bin/mot_vsync_psd
 vendor/etc/AbnormalDisplayLog_dynamic.xml
 vendor/etc/cust_color_0.xml
 vendor/etc/cust_color_1.xml

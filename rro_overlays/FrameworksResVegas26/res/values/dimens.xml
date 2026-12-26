@@ -17,19 +17,8 @@
         (SystemBarUtils: max(cutout safe inset top, status_bar_height_default)).
         Without it the bar is as tall as the cutout bottom (104px), so the camera
         hole (y 30-104px, center 67px) sits at the bottom edge. 134px = 2 x 67px
-        puts the hole in the middle. Landscape: see values-land.
+        puts the hole in the middle. Landscape: see values-land. The hole itself
+        is in DisplayResVegas26.
     -->
     <dimen name="status_bar_height_default">134px</dimen>
-
-    <!--
-        Rounded corner radius. Stock SystemUI sets it as real_rounded_corner_radius
-        (95px), a Moto name that AOSP doesn't use.
-    -->
-    <dimen name="rounded_corner_radius">95px</dimen>
-
-    <!--
-        Padding from the rounded corners (32px, as in the stock SystemUI overlay).
-        SystemUI reads it from the framework, so it is set here.
-    -->
-    <dimen name="rounded_corner_content_padding">32px</dimen>
 </resources>

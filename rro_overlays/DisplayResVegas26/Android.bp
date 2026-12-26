@@ -1,0 +1,9 @@
+// SPDX-FileCopyrightText: 2026 Gavin-Guiii
+// SPDX-License-Identifier: Apache-2.0
+
+// Shape of the screen (camera hole, rounded corners) for framework-res.
+// Installed to vendor, so GSIs get it too.
+runtime_resource_overlay {
+    name: "DisplayResVegas26",
+    vendor: true,
+}

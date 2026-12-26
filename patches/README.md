@@ -12,8 +12,8 @@ These are not applied by the build. Apply them by hand after every `repo sync`:
 
 Compared with the `lineage-24.0` branch: Lineage's `frameworks_base` patch is
 not needed: crDroid already catches the exception (`catch (e: Exception)` in
-`DeviceSettingServiceConnection.kt`). `frameworks_base` here is a different,
-crDroid-only patch. `vendor_gapps` is new.
+`DeviceSettingServiceConnection.kt`). The `frameworks_base` patches here are
+different, crDroid-only ones. `vendor_gapps` is new.
 
 ## vendor_gapps
 
@@ -75,6 +75,14 @@ them.
   - the charging string is published as `powerChargingStringFlow`, and
     `AxDynamicBarChipViewModel.kt` uses it, so the chip and the text match.
   - at the charge limit it is AOSP's "on hold to protect battery" text.
+
+**0002-dont-wait-for-rkpd-during-boot**
+- Problem: every boot waits 10 s. Without `ro.boot.vbmeta.digest`, crDroid's
+  `initBootHash()` creates an attested key to read the boot hash from the TEE.
+  This device only uses RKP keys, and `rkpd` can't be reached that early, so
+  `system_server` waits for keystore2's timeout, and then it fails anyway.
+- Fix: skip this step if `remote_provisioning.tee.rkp_only` is set. The rest
+  is the same as after the timeout.
 
 ## packages_apps_Settings
 

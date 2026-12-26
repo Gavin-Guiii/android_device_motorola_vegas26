@@ -1,0 +1,21 @@
+diff --git a/core/java/android/security/trickystore/AttestationUtils.java b/core/java/android/security/trickystore/AttestationUtils.java
+index d4b59b14a983..2f72e8f37941 100644
+--- a/core/java/android/security/trickystore/AttestationUtils.java
++++ b/core/java/android/security/trickystore/AttestationUtils.java
+@@ -238,8 +238,14 @@ public final class AttestationUtils {
+             return;
+         }
+ 
+-        Log.i(TAG, "initBootHash: No prop; attempting early TEE extraction");
+-        hash = extractBootHashFromTee();
++        // An RKP-only device needs rkpd for the attestation key, but rkpd can't be reached
++        // this early: keystore2 would block the boot until its 10 s timeout, then fail.
++        if (SystemProperties.getBoolean("remote_provisioning.tee.rkp_only", false)) {
++            Log.i(TAG, "initBootHash: No prop; RKP-only device, skipping early TEE extraction");
++        } else {
++            Log.i(TAG, "initBootHash: No prop; attempting early TEE extraction");
++            hash = extractBootHashFromTee();
++        }
+         sBootHashFallback = hash == null;
+         if (hash == null) {
+             Log.w(TAG, "initBootHash: No TEE digest, trying keybox-derived fallback");

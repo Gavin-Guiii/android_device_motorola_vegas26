@@ -190,13 +190,13 @@ PRODUCT_PACKAGES += \
     Vegas26Gestures \
     init.vegas26.gestures.rc
 
-# FM radio (receive only). FMRadio uses the stock Moto FM HAL instead of
-# /dev/fm, see fm/aidl and patches/packages_apps_FMRadio. It also works without
-# wired headphones (built-in antenna, weaker signal), see FMRadioResVegas26.
-$(call soong_config_set,libfmjni,vendor,motorola)
+# FM radio (receive only). It also works without wired headphones (built-in
+# antenna, weaker signal). The chip config is in system.prop.
 PRODUCT_PACKAGES += \
-    FMRadio \
-    FMRadioResVegas26
+    FMRadio
+
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.vendor.builtin_fm_antenna_support=1
 
 # USB accessory (AOA) IDs, needed by Android Auto. Stock sets them in system.
 PRODUCT_PACKAGES += \

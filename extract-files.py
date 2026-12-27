@@ -38,7 +38,6 @@ lib_fixups: lib_fixups_user_type = {
         'libarmnn',
         'libbt-vendor',
         'libformatter',
-        'motorola.hardware.mtk.fm-V1-ndk',
         'se_extn_client',
         'vendor.mediatek.hardware.videotelephony@1.0',
     ): lib_fixup_vendor_suffix,

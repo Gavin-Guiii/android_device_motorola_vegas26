@@ -8,5 +8,3 @@ allowxperm { platform_app_36 priv_app_36 } proc_mtk_jpeg:file ioctl {
     JPG_BRIDGE_DEC_IO_WAIT
     JPG_BRIDGE_DEC_IO_UNLOCK
 };
-
-get_prop(platform_app_36, vendor_fm_radio_app_prop)

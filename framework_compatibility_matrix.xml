@@ -88,13 +88,6 @@
         </interface>
     </hal>
     <hal format="aidl">
-        <name>motorola.hardware.mtk.fm</name>
-        <interface>
-            <name>IFM</name>
-            <instance>default</instance>
-        </interface>
-    </hal>
-    <hal format="aidl">
         <name>motorola.hardware.sarwifi</name>
         <interface>
             <name>IMtkWifi</name>

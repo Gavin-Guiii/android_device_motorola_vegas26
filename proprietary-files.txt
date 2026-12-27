@@ -232,14 +232,11 @@ vendor/etc/audio_param/Volume_ParamUnitDesc.xml
 
 # Bluetooth and FM
 vendor/bin/hw/android.hardware.bluetooth@1.1-service-mediatek
-vendor/bin/hw/motorola.hardware.mtk.fm-service
 vendor/etc/bt_stack_debug.conf
 vendor/etc/bt_stack_level6.conf
 vendor/etc/init/android.hardware.bluetooth@1.1-service-mediatek.rc
 vendor/etc/init/init.bt_drv.rc
 vendor/etc/init/init.fmradio_drv.rc
-vendor/etc/init/motorola.hardware.mtk.fm.service.rc
-vendor/etc/vintf/manifest/motorola.hardware.mtk.fm.service.xml
 vendor/firmware/BT_FW.cfg
 vendor/firmware/fm_cust.cfg
 vendor/firmware/mt6627_fm_v1_coeff.bin
@@ -265,7 +262,6 @@ vendor/lib64/libbluetooth_mtk_pure.so
 vendor/lib64/libbluetooth_relayer.so
 vendor/lib64/libbluetoothem_mtk.so
 vendor/lib64/libbt-vendor.so;MODULE_SUFFIX=_vendor
-vendor/lib64/motorola.hardware.mtk.fm-V1-ndk.so;MODULE_SUFFIX=_vendor
 
 # Camera
 vendor/bin/hw/motorola.hardware.camera.imgtuner.aidl-service

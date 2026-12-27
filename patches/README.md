@@ -6,14 +6,12 @@ These are not applied by the build. Apply them by hand after every `repo sync`:
 |---|---|---|
 | `vendor_gapps/` | `vendor/gapps` | **only when building with Google apps**: `git -C vendor/gapps apply <patch>` |
 | `packages_apps_FMRadio/` | `packages/apps/FMRadio` | `git -C packages/apps/FMRadio apply <patch>` |
-| `frameworks_base/` | `frameworks/base` | `git -C frameworks/base apply <patch>` |
 | `frameworks_opt_telephony/` | `frameworks/opt/telephony` | `git -C frameworks/opt/telephony apply <patch>` |
 | `packages_apps_Settings/` | `packages/apps/Settings` | `git -C packages/apps/Settings apply <patch>` |
 
 Compared with the `lineage-24.0` branch: Lineage's `frameworks_base` patch is
 not needed: crDroid already catches the exception (`catch (e: Exception)` in
-`DeviceSettingServiceConnection.kt`). The `frameworks_base` patches here are
-different, crDroid-only ones. `vendor_gapps` is new.
+`DeviceSettingServiceConnection.kt`). `vendor_gapps` is new.
 
 ## vendor_gapps
 
@@ -58,31 +56,6 @@ them.
   `ro.vendor.builtin_fm_antenna_support` can't be used: it is a vendor
   property that `platform_app` may not read.
 - Receive only: the MT6631 has no FM transmitter.
-
-## frameworks_base
-
-**0001-show-live-charging-info-on-lock-screen**
-- Problem: the lock screen charging info (current, W, V) shows the charger's
-  max capability (`EXTRA_MAX_CHARGING_CURRENT/VOLTAGE`), not the real power.
-  A charger that only gives 6 W can show 19 W or 29 W. The Dynamic Bar chip
-  only refreshed when the battery level changed, so it showed older values.
-- Fix, in `KeyguardIndicationController.java`:
-  - current from `BATTERY_PROPERTY_CURRENT_NOW` and battery voltage from
-    `EXTRA_VOLTAGE`, W = current × voltage (power into the battery, so 1-2 W
-    less than a USB meter shows);
-  - read every 5 s, using crDroid's existing poll (lock screen or AOD on,
-    plugged, not full), without `config_alternateFastchargeInfoUpdate`;
-  - the charging string is published as `powerChargingStringFlow`, and
-    `AxDynamicBarChipViewModel.kt` uses it, so the chip and the text match.
-  - at the charge limit it is AOSP's "on hold to protect battery" text.
-
-**0002-dont-wait-for-rkpd-during-boot**
-- Problem: every boot waits 10 s. Without `ro.boot.vbmeta.digest`, crDroid's
-  `initBootHash()` creates an attested key to read the boot hash from the TEE.
-  This device only uses RKP keys, and `rkpd` can't be reached that early, so
-  `system_server` waits for keystore2's timeout, and then it fails anyway.
-- Fix: skip this step if `remote_provisioning.tee.rkp_only` is set. The rest
-  is the same as after the timeout.
 
 ## packages_apps_Settings
 

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: 2026 Gavin-Guiii
+    SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Entry in Settings > Sound & vibration, also the page title -->
+    <string name="dolby_title">Dolby audio</string>
+    <string name="dolby_summary">Sound effect for speakers and headphones</string>
+
+    <string name="dolby_enable_title">Use Dolby audio</string>
+    <string name="dolby_profile_title">Profile</string>
+
+    <!-- Same order as dolby_profile_values -->
+    <string name="dolby_profile_dynamic">Dynamic</string>
+    <string name="dolby_profile_movie">Movie</string>
+    <string name="dolby_profile_music">Music</string>
+    <string name="dolby_profile_game">Game</string>
+    <string name="dolby_profile_voice">Voice</string>
+    <string-array name="dolby_profile_entries" translatable="false">
+        <item>@string/dolby_profile_dynamic</item>
+        <item>@string/dolby_profile_movie</item>
+        <item>@string/dolby_profile_music</item>
+        <item>@string/dolby_profile_game</item>
+        <item>@string/dolby_profile_voice</item>
+    </string-array>
+    <!-- Profile ids in /vendor/etc/dolby/dax-default.xml -->
+    <string-array name="dolby_profile_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>8</item>
+        <item>9</item>
+    </string-array>
+</resources>

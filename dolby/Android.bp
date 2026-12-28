@@ -1,0 +1,27 @@
+// SPDX-FileCopyrightText: 2026 Gavin-Guiii
+// SPDX-License-Identifier: Apache-2.0
+
+// Turns on the Dolby effect of the vendor partition (libswdap.so) and adds a
+// settings page for it. On the stock ROM Moto's own apps do this.
+android_app {
+    name: "Vegas26Dolby",
+
+    srcs: ["src/**/*.java"],
+
+    static_libs: [
+        "org.lineageos.settings.resources",
+    ],
+
+    // MODIFY_DEFAULT_AUDIO_EFFECTS and MODIFY_AUDIO_ROUTING are signature
+    // permissions
+    certificate: "platform",
+
+    // @hide APIs of AudioEffect and AudioManager
+    platform_apis: true,
+
+    system_ext_specific: true,
+
+    optimize: {
+        obfuscate: false,
+    },
+}

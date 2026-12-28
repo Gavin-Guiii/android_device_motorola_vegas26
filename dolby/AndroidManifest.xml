@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: 2026 Gavin-Guiii
+    SPDX-License-Identifier: Apache-2.0
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="vegas26.dolby">
+
+    <!-- Effects on the global output mix (audio session 0) -->
+    <uses-permission android:name="android.permission.MODIFY_DEFAULT_AUDIO_EFFECTS" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <!-- AudioManager.setAudioServerStateCallback() -->
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_ROUTING" />
+
+    <!--
+        persistent: the effect only lives as long as this process, so the
+        system starts it at boot and keeps it. No receiver or service needed.
+        directBootAware: works before the first unlock.
+    -->
+    <application
+        android:name=".DolbyApp"
+        android:label="@string/dolby_title"
+        android:allowBackup="false"
+        android:directBootAware="true"
+        android:persistent="true"
+        android:theme="@style/Theme.SubSettingsBase.Expressive">
+
+        <!-- Settings page, shown in Settings > Sound & vibration -->
+        <activity
+            android:name=".DolbySettingsActivity"
+            android:label="@string/dolby_title"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+            </intent-filter>
+            <meta-data
+                android:name="com.android.settings.category"
+                android:value="com.android.settings.category.ia.sound" />
+            <!-- In the Audio group, between Media (-100) and Prevent ringing (-80) -->
+            <meta-data
+                android:name="com.android.settings.group_key"
+                android:value="audio_category" />
+            <meta-data
+                android:name="com.android.settings.order"
+                android:value="-90" />
+            <meta-data
+                android:name="com.android.settings.summary"
+                android:resource="@string/dolby_summary" />
+        </activity>
+    </application>
+</manifest>

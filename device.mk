@@ -190,6 +190,11 @@ PRODUCT_PACKAGES += \
     Vegas26Gestures \
     init.vegas26.gestures.rc
 
+# Dolby audio: turns on the effect in the vendor partition, with a settings page
+# in Settings > Sound & vibration
+PRODUCT_PACKAGES += \
+    Vegas26Dolby
+
 # FM radio (receive only). It also works without wired headphones (built-in
 # antenna, weaker signal). The chip config is in system.prop.
 PRODUCT_PACKAGES += \

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: 2026 Gavin-Guiii
+    SPDX-License-Identifier: Apache-2.0
+-->
+<!-- Saved to the SharedPreferences that DolbyController listens to -->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:title="@string/dolby_title">
+
+    <SwitchPreferenceCompat
+        android:key="enabled"
+        android:title="@string/dolby_enable_title"
+        android:defaultValue="true" />
+
+    <ListPreference
+        android:key="profile"
+        android:title="@string/dolby_profile_title"
+        android:entries="@array/dolby_profile_entries"
+        android:entryValues="@array/dolby_profile_values"
+        android:defaultValue="0"
+        android:dependency="enabled"
+        app:useSimpleSummaryProvider="true" />
+
+</PreferenceScreen>

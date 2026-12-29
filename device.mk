@@ -199,6 +199,12 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     Vegas26Dolby
 
+# GPU overclock, off by default: settings page in Developer options, the rc
+# applies it. The frequencies and voltages are in the kernel's gpufreq_mt6835.c.
+PRODUCT_PACKAGES += \
+    Vegas26GpuOverclock \
+    init.vegas26.gpuoverclock.rc
+
 # FM radio (receive only). It also works without wired headphones (built-in
 # antenna, weaker signal). The chip config is in system.prop.
 PRODUCT_PACKAGES += \

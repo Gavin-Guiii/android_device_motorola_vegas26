@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: 2026 Gavin-Guiii
+# SPDX-License-Identifier: Apache-2.0
+
+# GPU overclock
+#
+# The settings page sets enabled and freq (MHz), init writes them to the GPU
+# driver, because system_app can't. 0 is the official maximum. The driver
+# refuses values that aren't in oc_available.
+#
+# Not applied in Android's safe mode (hold volume down while booting), so it can
+# be turned off there if the phone is too unstable.
+
+on property:sys.boot_completed=1 && property:ro.sys.safemode="" && property:persist.vegas26.gpu_oc.enabled=1 && property:persist.vegas26.gpu_oc.freq=*
+    write /sys/module/mtk_gpufreq_mt6835/parameters/oc_freq ${persist.vegas26.gpu_oc.freq}
+
+on property:sys.boot_completed=1 && property:persist.vegas26.gpu_oc.enabled=0
+    write /sys/module/mtk_gpufreq_mt6835/parameters/oc_freq 0

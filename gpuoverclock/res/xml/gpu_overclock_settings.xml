@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: 2026 Gavin-Guiii
+    SPDX-License-Identifier: Apache-2.0
+-->
+<!--
+    persistent="false": the values live only in system properties, read and
+    written by GpuOverclockFragment.
+-->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:title="@string/gpu_overclock_title">
+
+    <SwitchPreferenceCompat
+        android:key="enabled"
+        android:title="@string/enable_title"
+        android:persistent="false" />
+
+    <!-- The entries come from the kernel -->
+    <ListPreference
+        android:key="freq"
+        android:title="@string/freq_title"
+        android:persistent="false"
+        app:useSimpleSummaryProvider="true" />
+
+    <!-- What the kernel really uses now -->
+    <Preference
+        android:key="current"
+        android:title="@string/current_title"
+        android:selectable="false" />
+
+    <com.android.settingslib.widget.FooterPreference
+        android:key="warning"
+        android:title="@string/warning"
+        android:selectable="false" />
+
+</PreferenceScreen>

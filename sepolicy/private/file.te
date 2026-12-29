@@ -2,3 +2,6 @@
 # Stock labels the whole touch directory sysfs_touchclass, a vendor type we
 # can't use here, so this one file gets its own type. See genfs_contexts.
 type sysfs_vegas26_tap_gesture, fs_type, sysfs_type;
+
+# GPU overclock parameters of mtk_gpufreq_mt6835 (oc_*)
+type sysfs_vegas26_gpu_oc, fs_type, sysfs_type;

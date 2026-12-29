@@ -1,2 +1,5 @@
 # init.vegas26.gestures.rc writes the gesture switch from persist.vegas26.gesture.tap_mode
 allow init sysfs_vegas26_tap_gesture:file w_file_perms;
+
+# init.vegas26.gpuoverclock.rc writes oc_freq from persist.vegas26.gpu_oc.*
+allow init sysfs_vegas26_gpu_oc:file w_file_perms;

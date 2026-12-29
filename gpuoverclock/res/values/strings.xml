@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SPDX-FileCopyrightText: 2026 Gavin-Guiii
+    SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Entry in Settings > System > Developer options, also the page title -->
+    <string name="gpu_overclock_title">GPU overclock</string>
+    <string name="gpu_overclock_summary">Raise the maximum GPU frequency</string>
+
+    <string name="enable_title">Use GPU overclock</string>
+    <string name="freq_title">Maximum frequency</string>
+    <string name="freq_entry"><xliff:g xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" id="freq" example="1100">%1$d</xliff:g> MHz</string>
+    <string name="freq_entry_experimental"><xliff:g xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" id="freq" example="1300">%1$d</xliff:g> MHz (experimental)</string>
+
+    <string name="current_title">Current maximum</string>
+    <string name="current_summary"><xliff:g xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" id="freq" example="1072">%1$d</xliff:g> MHz, <xliff:g xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" id="volt" example="0.775">%2$s</xliff:g> V</string>
+
+    <string name="unsupported">Not available on this phone\'s chip</string>
+
+    <string name="warning">Runs the GPU above its official maximum. This can cause glitches, crashes and data loss, and uses more battery.\n\nIf the phone keeps crashing, hold volume down while it starts: overclocking is off in safe mode.</string>
+
+    <string name="confirm_title">Turn on GPU overclock?</string>
+    <string name="confirm_message">The phone can glitch, freeze or restart, and unsaved data can be lost. Start with a low frequency. Use at your own risk.</string>
+    <string name="confirm_ok">Turn on</string>
+</resources>

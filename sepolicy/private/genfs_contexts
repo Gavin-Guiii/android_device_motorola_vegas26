@@ -1,2 +1,6 @@
 # Longer than the stock "/devices/virtual/touchscreen" entry, so it wins
 genfscon sysfs /devices/virtual/touchscreen/primary/gesture u:object_r:sysfs_vegas26_tap_gesture:s0
+
+genfscon sysfs /module/mtk_gpufreq_mt6835/parameters/oc_available u:object_r:sysfs_vegas26_gpu_oc:s0
+genfscon sysfs /module/mtk_gpufreq_mt6835/parameters/oc_freq u:object_r:sysfs_vegas26_gpu_oc:s0
+genfscon sysfs /module/mtk_gpufreq_mt6835/parameters/oc_max_opp u:object_r:sysfs_vegas26_gpu_oc:s0

@@ -1,0 +1,34 @@
+// SPDX-FileCopyrightText: 2026 Gavin-Guiii
+// SPDX-License-Identifier: Apache-2.0
+
+// GPU overclock page in Settings > System > Developer options. The kernel
+// (gpufreq_mt6835.c) has the frequencies and voltages, this only picks one.
+android_app {
+    name: "Vegas26GpuOverclock",
+
+    srcs: ["src/**/*.java"],
+
+    static_libs: [
+        "org.lineageos.settings.resources",
+    ],
+
+    // sharedUserId="android.uid.system" needs the platform key
+    certificate: "platform",
+
+    // SystemProperties
+    platform_apis: true,
+
+    system_ext_specific: true,
+
+    optimize: {
+        obfuscate: false,
+    },
+}
+
+// Applies the setting to the kernel
+prebuilt_etc {
+    name: "init.vegas26.gpuoverclock.rc",
+    src: "init.vegas26.gpuoverclock.rc",
+    sub_dir: "init",
+    system_ext_specific: true,
+}

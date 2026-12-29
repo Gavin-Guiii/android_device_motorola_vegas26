@@ -1,3 +1,8 @@
 # Vegas26Gestures: the settings page sets the gesture properties and
 # GestureService reads them (set_prop includes read)
 set_prop(system_app, vegas26_gesture_prop)
+
+# Vegas26GpuOverclock: the settings page sets the overclock properties and
+# reads the available frequencies and the current maximum
+set_prop(system_app, vegas26_gpu_oc_prop)
+allow system_app sysfs_vegas26_gpu_oc:file r_file_perms;

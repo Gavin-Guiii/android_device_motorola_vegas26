@@ -5,3 +5,6 @@ system_internal_prop(vegas26_gesture_prop)
 # Same type and rules as stock system_ext. Without a label the write fails
 # and ImsService crashes.
 system_internal_prop(system_moto_ims_vt_prop)
+
+# GPU overclock settings, see gpuoverclock/init.vegas26.gpuoverclock.rc
+system_internal_prop(vegas26_gpu_oc_prop)

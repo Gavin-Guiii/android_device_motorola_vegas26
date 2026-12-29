@@ -1,7 +1,8 @@
 # Properties of the stock vendor partition, from vendor/build.prop of
 # W1WEOS36.48-22-3-3-4-7, except the ones that identify the build and the
 # ones that no program reads. Where stock sets a property twice, the last value
-# is used, as init does.
+# is used, as init does. The ART heap values (dalvik.vm.heap*) are the ones for
+# 8 GB RAM that stock sets outside vendor, its vendor has those for 2 GB.
 
 aaudio.mmap_exclusive_policy=0
 aaudio.mmap_policy=0
@@ -11,10 +12,11 @@ bluetooth.profile.sap.server.enabled=true
 camera.disable_zsl_mode=1
 dalvik.vm.dex2oat64.enabled=true
 dalvik.vm.heapgrowthlimit=256m
-dalvik.vm.heapmaxfree=8m
-dalvik.vm.heapminfree=512k
+dalvik.vm.heapmaxfree=32m
+dalvik.vm.heapminfree=8m
 dalvik.vm.heapsize=512m
-dalvik.vm.heaptargetutilization=0.75
+dalvik.vm.heapstartsize=16m
+dalvik.vm.heaptargetutilization=0.5
 dalvik.vm.isa.arm64.features=default
 dalvik.vm.isa.arm64.variant=cortex-a55
 debug.mediatek.disp_decompress=1

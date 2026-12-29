@@ -184,6 +184,18 @@ $(call soong_config_set,lineage_health,charging_control_charging_enabled,-1)
 $(call soong_config_set,lineage_health,charging_control_charging_disabled,50)
 $(call soong_config_set_bool,lineage_health,charging_control_supports_bypass,false)
 
+# ART heap for 8 GB RAM, same values as stock. vendor.prop has those for 2 GB,
+# which stock overrides outside vendor.
+PRODUCT_PRODUCT_PROPERTIES += \
+    dalvik.vm.heapstartsize=16m \
+    dalvik.vm.heaptargetutilization=0.5 \
+    dalvik.vm.heapminfree=8m \
+    dalvik.vm.heapmaxfree=32m
+
+# Multi-gen LRU: page reclaim with less CPU time, off by default in the kernel
+PRODUCT_PACKAGES += \
+    init.vegas26.mglru.rc
+
 # Tap / double tap to wake. SystemUI doze can't use the Moto gesture sensor,
 # so a small service handles it. The rc enables the touch gesture mode.
 PRODUCT_PACKAGES += \

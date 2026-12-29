@@ -18,7 +18,7 @@
         android:title="@string/dolby_profile_title"
         android:entries="@array/dolby_profile_entries"
         android:entryValues="@array/dolby_profile_values"
-        android:defaultValue="0"
+        android:defaultValue="2"
         android:dependency="enabled"
         app:useSimpleSummaryProvider="true" />
 

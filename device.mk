@@ -192,6 +192,10 @@ PRODUCT_PRODUCT_PROPERTIES += \
     dalvik.vm.heapminfree=8m \
     dalvik.vm.heapmaxfree=32m
 
+# Multi-gen LRU: page reclaim with less CPU time, off by default in the kernel
+PRODUCT_PACKAGES += \
+    init.vegas26.mglru.rc
+
 # Tap / double tap to wake. SystemUI doze can't use the Moto gesture sensor,
 # so a small service handles it. The rc enables the touch gesture mode.
 PRODUCT_PACKAGES += \

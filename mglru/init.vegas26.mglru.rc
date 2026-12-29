@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Gavin-Guiii
+# SPDX-License-Identifier: Apache-2.0
+
+# The kernel has CONFIG_LRU_GEN, but not CONFIG_LRU_GEN_ENABLED
+on init
+    write /sys/kernel/mm/lru_gen/enabled y

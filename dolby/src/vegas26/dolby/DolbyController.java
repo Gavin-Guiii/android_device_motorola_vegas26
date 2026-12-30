@@ -28,7 +28,7 @@ class DolbyController {
     private static final String KEY_ENABLED = "enabled";
     private static final boolean DEFAULT_ENABLED = true;
     private static final String KEY_PROFILE = "profile";
-    private static final String DEFAULT_PROFILE = "2";
+    private static final String DEFAULT_PROFILE = "0";
 
     private static final int MAX_RETRIES = 5;
     private static final int RETRY_DELAY_SECONDS = 3;

@@ -1,0 +1,62 @@
+diff --git a/services/audioflinger/Effects.cpp b/services/audioflinger/Effects.cpp
+index 727bd4f459..1a20dfdd78 100644
+--- a/services/audioflinger/Effects.cpp
++++ b/services/audioflinger/Effects.cpp
+@@ -1523,6 +1523,34 @@ status_t EffectModule::setAudioSource(audio_source_t source)
+     return status;
+ }
+ 
++// Dolby DAP reads the volume of the output it was created on. It has to be told
++// when it moves to another one, or it works with the wrong volume.
++static constexpr effect_uuid_t kDapType = { 0x46d279d9, 0x9be7, 0x453d, 0x9d7c,
++                                            { 0xef, 0x93, 0x7f, 0x67, 0x55, 0x87 } };
++static constexpr int32_t DAP_PARAM_SET_AUDIO_IO = 0x14;
++
++void EffectModule::sendDapOutput_l(audio_io_handle_t io)
++{
++    uint32_t buf32[sizeof(effect_param_t) / sizeof(uint32_t) + 2];
++    effect_param_t *p = (effect_param_t *)buf32;
++    p->psize = sizeof(int32_t);
++    p->vsize = sizeof(int32_t);
++    *(int32_t *)p->data = DAP_PARAM_SET_AUDIO_IO;
++    *((int32_t *)p->data + 1) = io;
++
++    status_t cmdStatus = NO_ERROR;
++    uint32_t size = sizeof(cmdStatus);
++    status_t status = mEffectInterface->command(EFFECT_CMD_SET_PARAM,
++                                                sizeof(buf32),
++                                                &buf32,
++                                                &size,
++                                                &cmdStatus);
++    if (status == NO_ERROR) {
++        status = cmdStatus;
++    }
++    ALOGW_IF(status != NO_ERROR, "%s io %d failed: %d", __func__, io, status);
++}
++
+ status_t EffectModule::setOffloaded_l(bool offloaded, audio_io_handle_t io)
+ {
+     audio_utils::lock_guard _l(mutex());
+@@ -1552,6 +1580,9 @@ status_t EffectModule::setOffloaded_l(bool offloaded, audio_io_handle_t io)
+         }
+         mOffloaded = false;
+     }
++    if (memcmp(&mDescriptor.type, &kDapType, sizeof(effect_uuid_t)) == 0) {
++        sendDapOutput_l(io);
++    }
+     ALOGV("%s offloaded %d io %d status %d", __func__, offloaded, io, status);
+     return status;
+ }
+diff --git a/services/audioflinger/Effects.h b/services/audioflinger/Effects.h
+index 17d440cac7..dbdfc0888e 100644
+--- a/services/audioflinger/Effects.h
++++ b/services/audioflinger/Effects.h
+@@ -256,6 +256,8 @@ protected:
+     sp<EffectHalInterface> mEffectInterface; // Effect module HAL
+ 
+ private:
++    // Tells Dolby DAP which output it is on
++    void sendDapOutput_l(audio_io_handle_t io) REQUIRES(audio_utils::EffectBase_Mutex);
+ 
+     // Maximum time allocated to effect engines to complete the turn off sequence
+     static const uint32_t MAX_DISABLE_TIME_MS = 10000;

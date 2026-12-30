@@ -4,10 +4,22 @@ These are not applied by the build. Apply them by hand after every `repo sync`:
 
 | Directory | Target repo | Apply |
 |---|---|---|
+| `frameworks_av/` | `frameworks/av` | `git -C frameworks/av apply <patch>` |
 | `frameworks_base/` | `frameworks/base` | `git -C frameworks/base apply <patch>` |
 | `frameworks_opt_telephony/` | `frameworks/opt/telephony` | `git -C frameworks/opt/telephony apply <patch>` |
 | `packages_apps_FMRadio/` | `packages/apps/FMRadio` | `git -C packages/apps/FMRadio apply <patch>` |
 | `packages_apps_Settings/` | `packages/apps/Settings` | `git -C packages/apps/Settings apply <patch>` |
+
+## frameworks_av
+
+**0001-tell-dolby-about-output-changes**
+- Problem: with the Dynamic Dolby profile, the volume of music goes up and down
+  on the speaker and wired headphones.
+- Cause: the Dolby effect needs the media volume, and only listens to the one of
+  the output it was created on. When Android moves it to another output (e.g.
+  from Bluetooth to the speaker), it keeps working with the old volume.
+- Fix: tell the effect about its new output, with a parameter that it already
+  supports. The stock audioserver does the same.
 
 ## frameworks_base
 

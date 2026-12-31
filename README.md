@@ -59,6 +59,7 @@ page only covers building crDroid.
    ```sh
    P=$PWD/device/motorola/vegas26/patches
    git -C frameworks/av              apply $P/frameworks_av/*.patch
+   git -C frameworks/base            apply $P/frameworks_base/*.patch
    git -C packages/apps/FMRadio      apply $P/packages_apps_FMRadio/*.patch
    git -C frameworks/opt/telephony   apply $P/frameworks_opt_telephony/*.patch
    git -C packages/apps/Settings     apply $P/packages_apps_Settings/*.patch

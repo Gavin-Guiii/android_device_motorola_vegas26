@@ -6,12 +6,13 @@ These are not applied by the build. Apply them by hand after every `repo sync`:
 |---|---|---|
 | `vendor_gapps/` | `vendor/gapps` | **only when building with Google apps**: `git -C vendor/gapps apply <patch>` |
 | `frameworks_av/` | `frameworks/av` | `git -C frameworks/av apply <patch>` |
+| `frameworks_base/` | `frameworks/base` | `git -C frameworks/base apply <patch>` |
 | `packages_apps_FMRadio/` | `packages/apps/FMRadio` | `git -C packages/apps/FMRadio apply <patch>` |
 | `frameworks_opt_telephony/` | `frameworks/opt/telephony` | `git -C frameworks/opt/telephony apply <patch>` |
 | `packages_apps_Settings/` | `packages/apps/Settings` | `git -C packages/apps/Settings apply <patch>` |
 
-Compared with the `lineage-24.0` branch: Lineage's `frameworks_base` patch is
-not needed: crDroid already catches the exception (`catch (e: Exception)` in
+Compared with the `lineage-24.0` branch: `frameworks_base/0001` is not needed:
+crDroid already catches the exception (`catch (e: Exception)` in
 `DeviceSettingServiceConnection.kt`). `vendor_gapps` is new.
 
 ## vendor_gapps
@@ -34,6 +35,18 @@ them.
   every module, listed or not). crDroid's copies are used. The certificate is
   identical; `google.xml` differs only in a few power save / location
   allowlist entries.
+
+## frameworks_base
+
+**0002-always-use-nonlinear-color-matrices**
+- Problem: with the Natural colors, Extra dim is much darker than with the
+  Saturated ones, and crDroid's Reality display engine tints the screen about
+  twice as much.
+- Cause: with Natural, Android calculates these color matrices for linear light.
+  This display always applies them to gamma encoded values.
+- Fix: always calculate them for gamma encoded values. Night Light uses the same
+  values for both. Display white balance needs linear light, but this phone
+  doesn't have it.
 
 ## frameworks_av
 

@@ -33,6 +33,15 @@ These are not applied by the build. Apply them by hand after every `repo sync`:
 - Fix: `DeviceSettingServiceConnection.kt` also catches `RuntimeException`
   and treats it as no config.
 
+**0002-always-use-nonlinear-color-matrices**
+- Problem: with the Natural colors, Extra dim is much darker than with the
+  Saturated ones.
+- Cause: with Natural, Android calculates its color matrix for linear light.
+  This display always applies it to gamma encoded values.
+- Fix: always calculate it for gamma encoded values. Night Light uses the same
+  values for both. Display white balance needs linear light, but this phone
+  doesn't have it.
+
 ## packages_apps_FMRadio
 
 **0001-match-driver-structs**

@@ -1,0 +1,24 @@
+diff --git a/services/core/java/com/android/server/display/color/DisplayTransformManager.java b/services/core/java/com/android/server/display/color/DisplayTransformManager.java
+index a4259984c3b8..f233332e4e18 100644
+--- a/services/core/java/com/android/server/display/color/DisplayTransformManager.java
++++ b/services/core/java/com/android/server/display/color/DisplayTransformManager.java
+@@ -253,15 +253,16 @@ public class DisplayTransformManager {
+      * Return true when the color matrix works in linear space.
+      */
+     public boolean needsLinearColorMatrix() {
+-        return SystemProperties.getInt(PERSISTENT_PROPERTY_DISPLAY_COLOR,
+-                DISPLAY_COLOR_UNMANAGED) != DISPLAY_COLOR_UNMANAGED;
++        // This display always applies the color matrix to gamma encoded values
++        return false;
+     }
+ 
+     /**
+      * Return true when the specified colorMode requires the color matrix to work in linear space.
+      */
+     public boolean needsLinearColorMatrix(int colorMode) {
+-        return colorMode != ColorDisplayManager.COLOR_MODE_SATURATED;
++        // This display always applies the color matrix to gamma encoded values
++        return false;
+     }
+ 
+     /**

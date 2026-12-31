@@ -9,14 +9,6 @@ runtime_resource_overlay {
     product_specific: true,
 }
 
-// crDroid-only Settings config, installed to product.
-runtime_resource_overlay {
-    name: "SettingsResVegas26crDroid",
-    resource_dirs: ["SettingsResVegas26crDroid/res"],
-    manifest: "SettingsResVegas26crDroid/AndroidManifest.xml",
-    product_specific: true,
-}
-
 // OTA updates: points the Updater to the ota branch of this repo
 runtime_resource_overlay {
     name: "UpdaterResVegas26crDroid",

@@ -8,11 +8,6 @@ PRODUCT_PACKAGES += \
     SystemUIResVegas26crDroid \
     init.vegas26.crdroid.rc
 
-# Hide the Reality display engine (most modes turn the screen white), see
-# SettingsResVegas26crDroid.
-PRODUCT_PACKAGES += \
-    SettingsResVegas26crDroid
-
 # OTA updates in the Updater: crDroid's server doesn't list vegas26, use the
 # ota branch of the device repo (vegas26-crdroid.json). The zips are on
 # GitHub Releases.
